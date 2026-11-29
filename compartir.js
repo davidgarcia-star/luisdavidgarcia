@@ -38,7 +38,7 @@
 
   var ov = document.createElement('div'); ov.className = 'shr-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Compartir');
   var t = encodeURIComponent(TEXTO + ' ' + URL_), u = encodeURIComponent(URL_);
-  ov.innerHTML = '<div class="shr-box"><h3>📤 Compartir ' + TITULO.replace(/</g, '&lt;') + '</h3><p>' + URL_ + '</p><div class="shr-grid">' +
+  ov.innerHTML = '<div class="shr-box"><h3>📤 Compartir ' + TITULO.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</h3><p>' + URL_.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</p><div class="shr-grid">' +
     '<a class="wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + t + '">💬 WhatsApp</a>' +
     '<a class="fb" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=' + u + '">👍 Facebook</a>' +
     '<a target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url=' + u + '&text=' + encodeURIComponent(TEXTO) + '">✈️ Telegram</a>' +

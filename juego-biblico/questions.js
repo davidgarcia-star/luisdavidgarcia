@@ -445,3 +445,11 @@ QUESTIONS.avanzado.push(
   Q("¿Qué profeta compró el campo de su primo en Anatot mientras Jerusalén estaba sitiada?", "Jeremías", "Isaías", "Ezequiel", "Amós", "Jeremías 32:6-9"),
   Q("¿Qué discípulo de Listra, hijo de una judía creyente y de padre griego, se unió a Pablo?", "Timoteo", "Tito", "Silas", "Lucas", "Hechos 16:1-3")
 );
+QUESTIONS.experto.push(
+  Q("¿Cuántos codos de largo debía medir el arca de Noé?", "300", "120", "500", "150", "Génesis 6:15"),
+  Q("¿Cuántos días estuvo Saulo en Damasco sin ver, y sin comer ni beber?", "Tres", "Siete", "Uno", "Cuarenta", "Hechos 9:9"),
+  Q("¿Debajo de qué árbol vio Jesús a Natanael antes de que Felipe lo llamara?", "Una higuera", "Un sicómoro", "Un olivo", "Una palmera", "Juan 1:48"),
+  Q("¿Cuántos panes tenían los discípulos cuando Jesús alimentó a cuatro mil hombres?", "Siete", "Cinco", "Doce", "Dos", "Mateo 15:34-38"),
+  Q("¿Cuántas veces al día se arrodillaba Daniel a orar, aun después del decreto del rey?", "Tres", "Dos", "Siete", "Una", "Daniel 6:10"),
+  Q("¿Cuántos profetas de Baal enfrentó Elías en el monte Carmelo?", "450", "300", "120", "70", "1 Reyes 18:22")
+);
