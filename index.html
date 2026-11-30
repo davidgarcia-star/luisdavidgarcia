@@ -222,9 +222,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&family=Newsreader:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&family=Newsreader:ital,wght@1,400;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&family=Newsreader:ital,wght@1,400;1,500&display=swap"></noscript>
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
 
     <script>document.documentElement.classList.add('js');</script>
 
@@ -1421,6 +1421,12 @@
         }
 
         .video iframe { display: block; width: 100%; height: 100%; border: 0; }
+        /* Carga rápida: se muestra la portada del video y YouTube solo se carga al tocar Reproducir */
+        .yt-facade { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #000; cursor: pointer; }
+        .yt-facade img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .yt-play { position: absolute; left: 50%; top: 50%; width: 72px; height: 50px; margin: -25px 0 0 -36px; border-radius: 14px; background: rgba(220, 0, 0, .92); box-shadow: 0 6px 22px rgba(0, 0, 0, .45); transition: transform .2s; }
+        .yt-play::after { content: ""; position: absolute; left: 29px; top: 15px; border-style: solid; border-width: 10px 0 10px 17px; border-color: transparent transparent transparent #fff; }
+        .yt-facade:hover .yt-play, .yt-facade:focus-visible .yt-play { transform: scale(1.1); }
 
         .sermon-main h3 {
             margin: 1.1rem 0 0;
@@ -3112,12 +3118,10 @@
             <div class="sermons">
                 <div class="sermon-main reveal" id="adoracion">
                     <div class="video">
-                        <iframe id="ytPlayer" src="https://www.youtube-nocookie.com/embed/7MFtXEr3aXk?enablejsapi=1&amp;rel=0"
-                                title="Adoración profética y espontánea: Ardiendo por el avivamiento"
-                                loading="lazy"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                referrerpolicy="strict-origin-when-cross-origin"
-                                allowfullscreen></iframe>
+                        <button type="button" id="ytFacade" class="yt-facade" data-id="7MFtXEr3aXk" aria-label="Reproducir video: Adoración profética y espontánea: Ardiendo por el avivamiento">
+                            <img src="https://i.ytimg.com/vi/7MFtXEr3aXk/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+                            <span class="yt-play" aria-hidden="true"></span>
+                        </button>
                     </div>
                     <h3>Adoración profética y espontánea: Ardiendo por el avivamiento</h3>
                     <p class="worship-note">Adoración de su autoría.</p>
@@ -3985,7 +3989,18 @@
                 }
             });
         };
-        window.addEventListener('load', function () {
+        // El reproductor de YouTube (muy pesado) solo se carga cuando la persona toca el video
+        var ytFacade = document.getElementById('ytFacade');
+        if (ytFacade) ytFacade.addEventListener('click', function () {
+            if (playing) turnOff(true);
+            var f = document.createElement('iframe');
+            f.id = 'ytPlayer';
+            f.src = 'https://www.youtube-nocookie.com/embed/' + ytFacade.getAttribute('data-id') + '?enablejsapi=1&rel=0&autoplay=1';
+            f.title = 'Adoración profética y espontánea: Ardiendo por el avivamiento';
+            f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            f.referrerPolicy = 'strict-origin-when-cross-origin';
+            f.allowFullscreen = true;
+            ytFacade.replaceWith(f);
             var s = document.createElement('script');
             s.src = 'https://www.youtube.com/iframe_api';
             s.async = true;
