@@ -433,7 +433,13 @@ QUESTIONS.intermedio.push(
   Q("¿A quién bautizó Felipe en el camino de Jerusalén a Gaza?", "A un eunuco etíope, funcionario de la reina Candace", "A un centurión romano", "A un rey de Egipto", "A un mercader de Tiro", "Hechos 8:26-38"),
   Q("¿Qué centurión romano recibió a Pedro en su casa de Cesarea?", "Cornelio", "Julio", "Claudio Lisias", "Félix", "Hechos 10:1, 24-25"),
   Q("¿Qué matrimonio mintió sobre el precio de un terreno vendido?", "Ananías y Safira", "Aquila y Priscila", "Zacarías y Elisabet", "Abraham y Sara", "Hechos 5:1-10"),
-  Q("¿En qué isla naufragó Pablo camino a Roma?", "Malta", "Chipre", "Creta", "Patmos", "Hechos 28:1")
+  Q("¿En qué isla naufragó Pablo camino a Roma?", "Malta", "Chipre", "Creta", "Patmos", "Hechos 28:1"),
+  /* Temporada de Navidad (diciembre 2026) */
+  Q("¿Qué emperador romano ordenó el censo por el que José y María fueron a Belén?", "César Augusto", "Tiberio César", "Claudio", "Nerón", "Lucas 2:1-4"),
+  Q("¿A qué país huyeron José, María y el niño cuando Herodes buscaba matarlo?", "A Egipto", "A Moab", "A Siria", "A Babilonia", "Mateo 2:13-14"),
+  Q("¿Qué hombre justo y piadoso tomó al niño Jesús en sus brazos en el templo y bendijo a Dios?", "Simeón", "Zacarías", "Nicodemo", "José de Arimatea", "Lucas 2:25-28"),
+  Q("¿Qué hizo la criatura en el vientre de Elisabet cuando oyó el saludo de María?", "Saltó de gozo", "Se quedó dormida", "No se movió", "Lloró", "Lucas 1:41-44"),
+  Q("¿Por qué Zacarías quedó mudo hasta que nació su hijo Juan?", "Porque no creyó las palabras del ángel Gabriel", "Porque desobedeció la ley", "Porque se burló del templo", "Porque habló mal de Elisabet", "Lucas 1:18-20")
 );
 QUESTIONS.avanzado.push(
   Q("¿Qué jefe del ejército fue ungido rey de Israel por un joven profeta enviado por Eliseo, para acabar con la casa de Acab?", "Jehú", "Hazael", "Omri", "Joram", "2 Reyes 9:1-10"),
