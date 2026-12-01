@@ -177,6 +177,10 @@ const QUESTIONS = {
     Q("¿Qué escriba escribió en un rollo las palabras que le dictó Jeremías?", "Baruc", "Esdras", "Safán", "Seraías", "Jeremías 36:4"),
     Q("¿Qué rey de Judá quemó en el brasero el rollo de Jeremías?", "Joacim", "Sedequías", "Josías", "Manasés", "Jeremías 36:22-23"),
     Q("¿Con qué rey de Israel fue Josafat a la batalla de Ramot de Galaad?", "Acab", "Jehú", "Omri", "Jeroboam", "1 Reyes 22:29-33"),
+    Q("¿Qué profeta anunció: «He aquí, una virgen concebirá y dará a luz un hijo, y le pondrá por nombre Emmanuel»?", "Isaías", "Jeremías", "Miqueas", "Malaquías", "Isaías 7:14"),
+    Q("Según Mateo 1:23, ¿qué significa el nombre Emmanuel?", "Dios con nosotros", "Dios salva", "Dios es fiel", "Príncipe de paz", "Mateo 1:23"),
+    Q("¿A qué grupo sacerdotal pertenecía Zacarías, el padre de Juan el Bautista?", "Abías", "Joiarib", "Jedaías", "Harim", "Lucas 1:5"),
+    Q("¿Cuánto tiempo se quedó María con Elisabet antes de volver a su casa?", "Unos tres meses", "Una semana", "Un mes", "Seis meses", "Lucas 1:56"),
   ],
 
   experto: [
