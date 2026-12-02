@@ -1,6 +1,6 @@
 # Biblia Raíces
 
-Traducción de la Biblia al español hecha directamente de los textos en sus idiomas originales (hebreo, arameo y griego), conservando su sentido original lo más fielmente posible. Cada capítulo indica su idioma y manuscrito de origen; las palabras clave muestran encima la palabra original. Incluye notas, audio y contador de visitantes.
+Traducción de la Biblia al español hecha directamente de los textos en sus idiomas originales (hebreo, arameo y griego), conservando su sentido original lo más fielmente posible. Cada capítulo indica su idioma y manuscrito de origen; las palabras clave muestran encima la palabra original. Incluye notas, audio, contador de visitantes y un fondo de manuscrito antiguo que cambia según el libro (rollo hebreo en el Antiguo Testamento, códice griego de cuatro columnas como el Sinaítico en el Nuevo).
 
 > **Estado:** versión de revisión. Está en la rama `biblia` y **no está enlazada en la página web** hasta que se apruebe.
 
