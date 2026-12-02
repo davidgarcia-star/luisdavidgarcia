@@ -207,9 +207,6 @@
     <select id="selLibro" aria-label="Libro"></select>
     <select id="selCap" aria-label="Capítulo"></select>
     <form id="formIr"><input id="ir" placeholder="Ir a: Juan 3:16" aria-label="Ir a un pasaje"></form>
-    <select id="selNombre" aria-label="Cómo mostrar el Nombre de Dios (YHWH)">
-      <option value="SEÑOR">Nombre: SEÑOR</option><option value="Yahveh">Nombre: Yahveh</option><option value="Jehová">Nombre: Jehová</option>
-    </select>
     <label class="chk"><input type="checkbox" id="chkNotas" checked> Notas</label>
     <label class="chk"><input type="checkbox" id="chkClaves" checked> Palabras originales</label>
     <button class="principal" id="btnPlay">🔊 Escuchar</button>
@@ -230,11 +227,10 @@ const guardar = (k,v)=>{ try{ localStorage.setItem("biblia-"+k, v); }catch(e){} 
 const leer = k => { try{ return localStorage.getItem("biblia-"+k); }catch(e){ return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const VD = "2026-12-02-1"; // versión de los datos: cambiarla cada vez que se actualicen (para que la caché del sitio traiga lo nuevo)
+const VD = "2026-12-02-2"; // versión de los datos: cambiarla cada vez que se actualicen (para que la caché del sitio traiga lo nuevo)
 let INDICE = [], CLAVES = {h:{},g:{}}, cache = {}, libro = null, cap = 1;
 let version = leer("version") || "moderno";
-let nombreDivino = leer("nombre") || "SEÑOR";
-$("selNombre").value = nombreDivino;
+let esHeb = true; // testamento del capítulo que se muestra (true = Antiguo, en hebreo)
 
 // ---------- Portada: un rollo y un códice reales sobre una mesa ----------
 // Texto real: Génesis 1:1-13 en hebreo sin vocales (como en los rollos), del Códice de Leningrado,
@@ -391,15 +387,28 @@ function dibujarEscena(){
 dibujarEscena();
 addEventListener("resize", dibujarEscena);
 
-// ---------- Nombre divino ----------
-function conNombre(t, marca){
-  if(nombreDivino!=="SEÑOR") return t.replace(/\{YHWH\}/g, marca);
-  return t.replace(/\bde \{YHWH\}/g,"del "+marca).replace(/\ba \{YHWH\}/g,"al "+marca)
-          .replace(/(^|[.;:!?¡¿«“(]\s*)\{YHWH\}/g,"$1El "+marca).replace(/(oh |Oh |el |El )\{YHWH\}/g,"$1"+marca)
-          .replace(/\{YHWH\}/g,"el "+marca);
+// ---------- Nombre de Dios según el manuscrito ----------
+// Antiguo Testamento: el Nombre יהוה (YHWH) del texto hebreo se escribe Yahweh.
+// Nuevo Testamento: como en el griego del Códice Sinaítico, Dios = Theós (Θεός) y Señor = Kýrios (Κύριος).
+const NOM_H = [[/(?<![\p{L}])(?:JAH|Jah)(?![\p{L}])/gu, "Yah", "יה (Yah), forma corta del Nombre en hebreo", "Yah"]];
+const NOM_G = [
+  [/SEÑOR DE SEÑORES/g, "KÝRIOS KYRÍŌN", "Κύριος κυρίων", "Kírios kiríon"],
+  [/(?<![\p{L}])Dios(?![\p{L}])/gu, "Theós", "Θεός", "Teós"],
+  [/(?<![\p{L}])Señor(?![\p{L}])/gu, "Kýrios", "Κύριος", "Kírios"]
+];
+const conYahweh = (t, marca) => t.replace(/\{YHWH\}/g, marca);
+const htmlTexto = t => conYahweh(esc(t), `<span class="yhwh" title="יהוה (YHWH), el Nombre de Dios en hebreo">Yahweh</span>`);
+// texto de los versículos: en el Nuevo Testamento, además, los nombres griegos
+function htmlVerso(t){
+  let h = htmlTexto(t);
+  for(const [rx, nom, gr] of (esHeb ? NOM_H : NOM_G)) h = h.replace(rx, `<span class="yhwh" title="${gr}${esHeb ? "" : " en el griego del manuscrito"}">${nom}</span>`);
+  return h;
 }
-const htmlTexto = t => conNombre(esc(t), `<span class="yhwh">${esc(nombreDivino)}</span>`);
-const vozTexto = t => conNombre(t, nombreDivino==="SEÑOR" ? "Señor" : nombreDivino).replace(/[«»“”"()\[\]]/g,"");
+function vozTexto(t){
+  t = conYahweh(t, "Yahvé");
+  for(const [rx, , , voz] of (esHeb ? NOM_H : NOM_G)) t = t.replace(rx, voz);
+  return t.replace(/[«»“”"()\[\]]/g,"");
+}
 
 // ---------- Palabras clave: original encima y pronunciación entre paréntesis ----------
 function prepararClaves(c){
@@ -407,7 +416,7 @@ function prepararClaves(c){
   return c;
 }
 function textoConClaves(t, ks, heb){
-  if(!ks || !ks.length) return htmlTexto(t);
+  if(!ks || !ks.length) return htmlVerso(t);
   const tabla = CLAVES[heb?"h":"g"], marcas=[], orden=Object.keys(tabla);
   for(const k of [...ks].sort((a,b)=>orden.indexOf(a)-orden.indexOf(b))){
     if(marcas.length>=2) break;
@@ -422,10 +431,10 @@ function textoConClaves(t, ks, heb){
   let h="", p=0;
   for(const x of marcas){
     const c=tabla[x.k];
-    h += htmlTexto(t.slice(p,x.ini)) + `<span class="clave" tabindex="0" role="button" data-k="${esc(x.k)}" data-t="${heb?"h":"g"}">${esc(t.slice(x.ini,x.fin))}<span class="orig"><bdi>${esc(c.o)}</bdi> (${esc(c.tr)})</span></span>`;
+    h += htmlVerso(t.slice(p,x.ini)) + `<span class="clave" tabindex="0" role="button" data-k="${esc(x.k)}" data-t="${heb?"h":"g"}">${esc(t.slice(x.ini,x.fin))}<span class="orig"><bdi>${esc(c.o)}</bdi> (${esc(c.tr)})</span></span>`;
     p=x.fin;
   }
-  return h + htmlTexto(t.slice(p));
+  return h + htmlVerso(t.slice(p));
 }
 function mostrarClave(t,k){
   const c=CLAVES[t][k]; if(!c) return;
@@ -491,7 +500,7 @@ async function pintar(){
   let datos;
   try{ datos = await cargarLibro(libro.id); }
   catch(e){ cont.innerHTML = '<p class="cargando">No se pudo cargar el libro. Revisa tu conexión.</p>'; return; }
-  const ch = datos.caps[cap-1], heb = datos.idioma!=="griego";
+  const ch = datos.caps[cap-1], heb = datos.idioma!=="griego"; esHeb = heb;
   fondo(datos, INDICE.findIndex(b=>b.id===libro.id));
   const hayMod = ch.versos.some(v=>v.m);
   const usaMod = version==="moderno" && hayMod;
@@ -504,9 +513,9 @@ async function pintar(){
     ? `<span class="sello s-ant">Versión antigua</span> Reina-Valera 1909 (dominio público, ortografía actualizada). Las notas † la comparan con los manuscritos más antiguos.`
     : `<span class="sello s-ant">Versión antigua</span> Reina-Valera 1909 corregida según el Códice Sinaítico: los versículos y frases que no están en él se quitaron del texto; lo que decía la Reina-Valera se ve en las notas †.`;
   let h = `<div class="titulo-cap"><h2>${esc(datos.nombre)} ${cap}</h2><div class="orig">${esc(datos.orig)}</div></div>
-    <div class="fuentes"><p>${linea1}</p><p><b>Idioma original:</b> ${esc(datos.idioma)} — ${ms}.</p></div>`;
+    <div class="fuentes"><p>${linea1}</p><p><b>Idioma original:</b> ${esc(datos.idioma)} — ${ms}.</p><p><b>Nombre de Dios:</b> ${heb ? "como en el hebreo, el Nombre יהוה (YHWH) se escribe <b>Yahweh</b>." : "como en el griego del manuscrito: <b>Theós</b> (Θεός) = Dios y <b>Kýrios</b> (Κύριος) = Señor."}</p></div>`;
   const tit = usaMod ? (ch.tituloM || ch.titulo) : ch.titulo;
-  if(tit) h += `<div class="titulo-salmo">${htmlTexto(tit)}</div>`;
+  if(tit) h += `<div class="titulo-salmo">${htmlVerso(tit)}</div>`;
   let grupo = [];
   const cerrarGrupo = ()=>{
     if(!grupo.length) return;
@@ -595,7 +604,6 @@ $("selLibro").onchange = e=>irA(e.target.value,1);
 $("selCap").onchange = e=>irA(libro.id, e.target.value);
 $("vMod").onclick = ()=>{ ponerVersion("moderno"); pintar(); };
 $("vAnt").onclick = ()=>{ ponerVersion("antiguo"); pintar(); };
-$("selNombre").onchange = e=>{ nombreDivino=e.target.value; guardar("nombre",nombreDivino); pintar(); };
 $("chkNotas").onchange = e=>{ cont.classList.toggle("ocultar-notas", !e.target.checked); guardar("notas", e.target.checked?"1":"0"); };
 if(leer("notas")==="0"){ $("chkNotas").checked=false; cont.classList.add("ocultar-notas"); }
 $("chkClaves").onchange = e=>{ cont.classList.toggle("sin-claves", !e.target.checked); guardar("claves", e.target.checked?"1":"0"); if(!e.target.checked) $("tarjeta").classList.remove("ver"); };

@@ -28,7 +28,7 @@ Texto hebreo del Códice de Leningrado (año 1008), comparado en las notas con l
 
 - Arriba se indica el idioma original y el manuscrito de donde viene.
 - En las palabras clave (espíritu, alma, gracia, pacto, fe…) aparece encima la palabra original con su pronunciación entre paréntesis, solo si esa palabra está de verdad en el original de ese versículo (máximo 2 por versículo). Al tocarla se ve su significado.
-- Notas (†), audio con la voz del dispositivo, búsqueda «Ir a», nombre de Dios a elegir (SEÑOR, Yahveh o Jehová), contador de visitantes y fondo de manuscrito antiguo que cambia según el libro.
+- Notas (†), audio con la voz del dispositivo, búsqueda «Ir a», nombre de Dios según el manuscrito (Antiguo Testamento: Yahweh; Nuevo Testamento: Theós y Kýrios, como en el griego), contador de visitantes y fondo de manuscrito antiguo que cambia según el libro.
 
 ## Fuentes y créditos
 

@@ -130,8 +130,15 @@
       if (r[k] === undefined) { r[k] = nube[k]; continue; }
       var a, b; try { a = JSON.parse(r[k]); b = JSON.parse(nube[k]); } catch (e) { r[k] = nubeNueva ? nube[k] : r[k]; continue; }
       // "Empezar desde cero" (BIBLIXIA 2): si un lado se reinició después que el otro, gana ese lado completo
-      var ra = (a && a.reinicio) || 0, rb = (b && b.reinicio) || 0;
-      var v = ra !== rb ? (ra > rb ? a : b) : unir(a, b, nubeNueva, null);
+      // Pero si el otro lado se jugó DESPUÉS de ese reinicio (prog = hora del último viaje terminado), sus viajes
+      // nuevos se conservan: antes un equipo sin la marca perdía todo lo que jugaba, una y otra vez.
+      var ra = (a && a.reinicio) || 0, rb = (b && b.reinicio) || 0, v;
+      if (ra === rb) v = unir(a, b, nubeNueva, null);
+      else {
+        var gana = ra > rb ? a : b, otro = ra > rb ? b : a, rG = Math.max(ra, rb);
+        if (((otro && otro.prog) || 0) > rG) { v = unir(a, b, nubeNueva, null); v.reinicio = rG; }
+        else v = gana;
+      }
       r[k] = typeof v === 'string' ? v : JSON.stringify(v);
     }
     return r;
@@ -154,7 +161,11 @@
       var local = avanceLocal(), tLocal = +leer(K_T) || 0;
       var unido = nube ? unirTodo(local, nube.datos, nube.t > tLocal) : local;
       var cambioLocal = !igual(unido, local);
-      if (cambioLocal) for (var k in unido) if (unido[k] !== local[k]) escribir(k, unido[k]);
+      if (cambioLocal) {
+        for (var k in unido) if (unido[k] !== local[k]) escribir(k, unido[k]);
+        // avisar al juego abierto para que use el avance unido y no lo pise con el que tiene en memoria
+        try { dispatchEvent(new CustomEvent('cuenta-avance')); } catch (e) {}
+      }
       var p = (!nube || !igual(unido, nube.datos)) ? subir(unido) : Promise.resolve();
       return p.then(function () { ultimaNube = unido; ultimoOk = Date.now(); errorMsg = ''; return cambioLocal; });
     }).catch(function (e) {
