@@ -143,6 +143,19 @@
   .sin-claves .clave .orig{display:none}.sin-claves .clave .es{text-decoration:none;display:inline}.sin-claves .clave{display:inline;cursor:auto}
   /* palabra original encima de cada palabra en español */
   .verso.inter{line-height:1.5}
+  /* cuadro con el comentario de Flavio Josefo debajo del versículo */
+  .josefo{margin:2px 0 18px 34px;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--dorado) 55%,transparent);
+    border-left:5px solid var(--dorado);background:color-mix(in srgb,var(--dorado) 9%,var(--papel));font-size:16.5px;line-height:1.55;box-shadow:0 4px 14px #0000000f}
+  .jf-cab{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+  .jf-ico{font-size:24px}
+  .jf-cab b{color:var(--acento)}
+  .jf-cab small{display:block;color:var(--suave);font-size:14px}
+  .jf-txt{margin:6px 0;font-style:italic}
+  .jf-nota{margin:6px 0;font-size:15px;color:var(--suave)}
+  .josefo details{margin-top:6px;font-size:15px}
+  .josefo summary{cursor:pointer;color:var(--acento)}
+  .jf-gr{font-family:"Noto Serif",serif;color:var(--suave);margin:6px 0 0}
+  @media(max-width:600px){.josefo{margin-left:0}}
   .il{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:3px .08em 9px;padding:0 2px;border-radius:6px;cursor:pointer}
   .il .io{display:flex;flex-direction:column;align-items:center;line-height:1.08;color:var(--dorado);white-space:nowrap;margin-bottom:1px}
   .il .io bdi{font-family:"Noto Serif Hebrew","Noto Serif",serif;font-size:16px}
@@ -317,6 +330,8 @@
       <dd>Costas y fronteras actuales: <i>Natural Earth</i> (dominio público). Los lugares están en las coordenadas de sus sitios arqueológicos o de su ubicación tradicional cuando el sitio exacto se discute.</dd>
       <dt>Genealogías<small>descendencia</small></dt>
       <dd>Tomadas de Génesis, Éxodo, Números, Rut, Samuel, Reyes, Crónicas, Esdras, Ester, Mateo 1 y Lucas 1–3, con la cita de cada personaje.</dd>
+      <dt>Flavio Josefo<small>comentarios históricos</small></dt>
+      <dd>Pasajes de <i>Antigüedades de los judíos</i> y <i>La guerra de los judíos</i> de Flavio Josefo (37–c. 100 d. C.), tomados del texto griego de la edición de B. Niese (1885–1895, Perseus Digital Library, CC BY-SA) y traducidos al español para esta Biblia, con la cita exacta de cada pasaje.</dd>
       <dt>Versión moderna<small>en progreso</small></dt>
       <dd>Traducción nueva, hecha directamente de los manuscritos con ayuda de inteligencia artificial (Claude, de Anthropic). Se completa capítulo por capítulo y está en revisión.</dd>
     </dl>
@@ -510,6 +525,24 @@ async function mostrarPalabra(vnum, w){
   tar.querySelector(".lx").innerHTML = h;
 }
 
+// ---------- Comentarios de Flavio Josefo (historiador judío del siglo I) ----------
+// datos/josefo.json: texto griego (edición de Niese) y su traducción al español, con la cita exacta de la obra.
+let JOSEFO = null;
+async function cargarJosefo(){
+  if(JOSEFO===null){ try{ const r = await fetch("datos/josefo.json?v="+VD); JOSEFO = r.ok ? await r.json() : false; }catch(e){ JOSEFO = false; } }
+  return JOSEFO;
+}
+function cuadroJosefo(J, ref){
+  if(!J || !J.ref[ref]) return "";
+  return J.ref[ref].map(i=>{ const c = J.c[i];
+    return `<aside class="josefo" aria-label="Comentario de Flavio Josefo">
+      <div class="jf-cab"><span class="jf-ico" aria-hidden="true">📜</span><div><b>Flavio Josefo</b>, historiador judío del siglo I<small><i>${esc(c.obra)}</i> ${esc(c.cita)} · ${esc(c.titulo)}</small></div></div>
+      <p class="jf-txt">«${esc(c.es)}»</p>
+      ${c.nota?`<p class="jf-nota">${esc(c.nota)}</p>`:""}
+      <details><summary>Texto original en griego (edición de B. Niese)</summary><p class="jf-gr" lang="grc">${esc(c.gr)}</p></details>
+    </aside>`; }).join("");
+}
+
 // ---------- Fondo de manuscrito antiguo según el libro ----------
 const GRUPOS = [[0,4,"#e8d3a9","#3a2c1a"],[5,16,"#ead9b4","#35291b"],[17,21,"#efd8c0","#3b2a22"],[22,26,"#e6c896","#3d2b16"],[27,38,"#dfd4a8","#33301c"],
   [39,42,"#efe2c2","#342b1d"],[43,43,"#e9dcc0","#30291f"],[44,56,"#e4dccb","#2d2a24"],[57,64,"#e7d9bd","#312a20"],[65,65,"#e2c3a4","#3a2219"]];
@@ -569,6 +602,7 @@ async function pintar(){
   catch(e){ cont.innerHTML = '<p class="cargando">No se pudo cargar el libro. Revisa tu conexión.</p>'; return; }
   const ch = datos.caps[cap-1], heb = datos.idioma!=="griego"; esHeb = heb;
   const ilDatos = $("chkClaves").checked ? await cargarIL(libro.id) : null;
+  const jos = await cargarJosefo();
   FILAS = new Map(((ilDatos && ilDatos.c[cap-1]) || []).filter(f=>f.length>2).map(f=>[f[0], f]));
   fondo(datos, INDICE.findIndex(b=>b.id===libro.id));
   const hayMod = ch.versos.some(v=>v.m);
@@ -602,7 +636,7 @@ async function pintar(){
     const txt = texto ? `<span class="txt">${inter || textoConClaves(texto, v.k, heb)}</span>` : `<span class="vacio">(En la Reina-Valera 1909 el texto de este versículo está unido al versículo vecino.)</span>`;
     const html = `<div class="verso${sin?" sin":""}${inter?" inter":""}" id="v${i}"><button class="num" data-i="${i}" title="Escuchar desde aquí">${v.v}</button>${txt}`
       + (notas?` <button class="mini" data-n="${i}" title="Notas">†</button><div class="notas" id="n${i}">${notas}</div>`:"")
-      + `</div>`;
+      + `</div>` + cuadroJosefo(jos, `${libro.id}.${cap}.${v.v}`);
     if(sin && !heb){ grupo.push({v:v.v, html}); return; }
     cerrarGrupo();
     h += html;
