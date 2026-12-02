@@ -19,8 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+Hebrew:wght@500&family=Noto+Serif:wght@500&display=swap" rel="stylesheet">
 <style>
   /* VOZ: solemne y cálida, como una Biblia de estudio antigua bien cuidada.
-     IDEA: un rollo y un códice antiguos; el título está escrito sobre el rollo.
-     IMAGEN: rollo con varas de madera, columnas hebreas a un lado y griegas al otro.
+     IDEA: un rollo y un códice antiguos, como fotografiados en un museo bajo una luz cálida.
+     IMAGEN: escena renderizada (herramientas/portada): rollo de pergamino con Isaías en hebreo y códice con el griego del Sinaítico.
      COLOR Y TIPO: azul marino y dorado de MIPROAA + pergamino; Cinzel (letras de inscripción) y Newsreader.
      DISEÑO: portada a pantalla completa; lector en una columna de pergamino. */
   :root{color-scheme:light dark;
@@ -39,19 +39,25 @@
   [hidden]{display:none!important}
 
   /* ---------- PORTADA ---------- */
-  .portada{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#1a3266 0%,var(--real) 35%,var(--noche) 75%);color:#f7ecd4;
-    padding:clamp(20px,4vw,48px) max(4vw,14px) 40px;text-align:center}
+  .portada{min-height:100vh;color:#f7ecd4;padding:clamp(20px,4vw,48px) max(4vw,14px) 40px;text-align:center;
+    background:radial-gradient(70% 34% at 50% 58%,rgba(255,190,110,.17),transparent 72%),
+      radial-gradient(ellipse at 50% 0%,#1a3266 0%,var(--real) 35%,var(--noche) 75%)}
   .logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
   .logo img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 2px #f4b73f80,0 6px 20px #0008;background:#fff}
   .logo span{font:600 14px/1.3 "Newsreader",serif;text-align:left;color:#e9d9b6;max-width:230px}
-  .titulo-portada{margin:6px auto 0;font:700 clamp(34px,7vw,80px)/1 "Cinzel",serif;letter-spacing:.05em;text-wrap:balance;
-    background:linear-gradient(180deg,#fff1c7 0%,#f4c55a 45%,#c98a1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 2px 0 #3a250a) drop-shadow(0 8px 18px #000a)}
-  .titulo-portada small{display:block;font-size:.36em;letter-spacing:.42em;margin:0 0 .18em .42em}
-  .lema-portada{margin:10px auto 0;font:italic 400 clamp(16px,2.2vw,22px)/1.35 "Newsreader",serif;color:#e9d9b6;max-width:820px}
-  .escena{max-width:1180px;margin:14px auto 0;aspect-ratio:1400/640}
-  .escena svg{display:block;width:100%;height:100%}
-  @media(max-width:700px){.escena{aspect-ratio:760/980;margin-top:10px}}
+  /* título en pan de oro: textura real de oro, sin brillos de caricatura */
+  .titulo-portada{margin:10px auto 0;font:600 clamp(31px,6.1vw,72px)/1.05 "Cinzel",Georgia,serif;letter-spacing:.07em;text-wrap:balance;
+    background:url(img/oro.jpg) 50% 42%/cover,#d6a64a;-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 1px 0 rgba(20,10,0,.75)) drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+  .titulo-portada small{display:flex;align-items:center;justify-content:center;gap:.8em;font-size:.3em;font-weight:700;letter-spacing:.6em;margin:0 0 .45em .6em}
+  .titulo-portada small::before,.titulo-portada small::after{content:"";flex:0 0 clamp(26px,7vw,96px);height:1px;background:linear-gradient(90deg,transparent,#d9ad55)}
+  .titulo-portada small::after{transform:scaleX(-1);margin-left:-.6em}
+  .lema-portada{margin:12px auto 0;font:italic 400 clamp(16px,2.2vw,22px)/1.35 "Newsreader",serif;color:#e9d9b6;max-width:820px}
+  .lema-portada::after{content:"◆";display:block;margin:12px auto 0;font:normal 9px/1 serif;color:#d9ad55;
+    background:linear-gradient(90deg,transparent,#c99a45 42%,transparent 42% 58%,#c99a45 58%,transparent) center/140px 1px no-repeat}
+  .escena{display:block;max-width:1180px;margin:clamp(6px,2vw,18px) auto 0}
+  .escena img{display:block;width:100%;height:auto;aspect-ratio:1673/584}
+  @media(max-width:700px){.escena img{aspect-ratio:1000/722}}
   .sub{margin:22px auto 6px;font:600 clamp(22px,3.6vw,38px)/1.15 "Cinzel",serif;color:var(--oro);letter-spacing:.03em;text-wrap:balance;max-width:900px}
   .mss{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px auto 22px;max-width:980px;padding:0;list-style:none}
   .mss li{border:1px solid #f4b73f66;border-radius:999px;padding:6px 14px;font-size:15px;background:#ffffff0d;color:#f7ecd4}
@@ -150,7 +156,13 @@
 
   <h1 class="titulo-portada" id="nombreBiblia"><small>BIBLIA</small>ROLLO Y CÓDICE</h1>
   <p class="lema-portada">De los rollos del Mar Muerto a los códices Sinaítico y de Leningrado</p>
-  <div class="escena" id="escena" role="img" aria-label="Un rollo con el texto hebreo de Génesis 1 y un códice abierto con el griego del Códice Sinaítico (Juan 1), sobre una mesa de madera"></div>
+  <picture class="escena">
+    <source media="(max-width:700px)" type="image/webp" srcset="img/escena-alta-600.webp 600w, img/escena-alta.webp 1000w" sizes="96vw">
+    <source media="(max-width:700px)" srcset="img/escena-alta.png">
+    <source type="image/webp" srcset="img/escena-ancha-1000.webp 1000w, img/escena-ancha.webp 1673w" sizes="(max-width:1240px) 94vw, 1180px">
+    <img src="img/escena-ancha.png" width="1673" height="584" fetchpriority="high" decoding="async"
+      alt="Un rollo de pergamino abierto con el texto hebreo de Isaías y, detrás, un códice abierto con el griego del Códice Sinaítico">
+  </picture>
 
   <p class="sub">Extraída de los manuscritos más antiguos</p>
   <ul class="mss">
@@ -231,161 +243,6 @@ const VD = "2026-12-02-2"; // versión de los datos: cambiarla cada vez que se a
 let INDICE = [], CLAVES = {h:{},g:{}}, cache = {}, libro = null, cap = 1;
 let version = leer("version") || "moderno";
 let esHeb = true; // testamento del capítulo que se muestra (true = Antiguo, en hebreo)
-
-// ---------- Portada: un rollo y un códice reales sobre una mesa ----------
-// Texto real: Génesis 1:1-13 en hebreo sin vocales (como en los rollos), del Códice de Leningrado,
-// y Juan 1:1-14 tal como lo escribió el copista del Códice Sinaítico (mayúsculas seguidas, nombres sagrados abreviados).
-const TXT_HEB = "בראשית ברא אלהים את השמים ואת הארץ והארץ היתה תהו ובהו וחשך על פני תהום ורוח אלהים מרחפת על פני המים ויאמר אלהים יהי אור ויהי אור וירא אלהים את האור כי טוב ויבדל אלהים בין האור ובין החשך ויקרא אלהים לאור יום ולחשך קרא לילה ויהי ערב ויהי בקר יום אחד ויאמר אלהים יהי רקיע בתוך המים ויהי מבדיל בין מים למים ויעש אלהים את הרקיע ויבדל בין המים אשר מתחת לרקיע ובין המים אשר מעל לרקיע ויהי כן ויקרא אלהים לרקיע שמים ויהי ערב ויהי בקר יום שני ויאמר אלהים יקוו המים מתחת השמים אל מקום אחד ותראה היבשה ויהי כן ויקרא אלהים ליבשה ארץ ולמקוה המים קרא ימים וירא אלהים כי טוב ויאמר אלהים תדשא הארץ דשא עשב מזריע זרע עץ פרי עשה פרי למינו אשר זרעו בו על הארץ ויהי כן ותוצא הארץ דשא עשב מזריע זרע למינהו ועץ עשה פרי אשר זרעו בו למינהו וירא אלהים כי טוב ויהי ערב ויהי בקר יום שלישי";
-const TXT_GR = "ΕΝΑΡΧΗΗΝΟΛΟΓΟϹΚΑΙΟΛΟΓΟϹΗΝΠΡΟϹΤΟΝΘΝΚΑΙΘϹΗΝΟΛΟΓΟϹΟΥΤΟϹΗΝΕΝΑΡΧΗΠΡΟϹΤΟΝΘΝΠΑΝΤΑΔΙΑΥΤΟΥΕΓΕΝΕΤΟΚΑΙΧΩΡΙϹΑΥΤΟΥΕΓΕΝΕΤΟΟΥΔΕΝΟΓΕΓΟΝΕΝΕΝΑΥΤΩΖΩΗΕϹΤΙΝΚΑΙΗΖΩΗΗΝΤΟΦΩϹΤΩΝΑΝΘΡΩΠΩΝΚΑΙΤΟΦΩϹΕΝΤΗϹΚΟΤΙΑΦΑΙΝΕΙΚΑΙΗϹΚΟΤΙΑΑΥΤΟΟΥΚΑΤΕΛΑΒΕΝΕΓΕΝΕΤΟΑΝΘΡΩΠΟϹΑΠΕϹΤΑΛΜΕΝΟϹΠΑΡΑΘΥΗΝΟΝΟΜΑΑΥΤΩΙΩΑΝΝΗϹΟΥΤΟϹΗΛΘΕΝΕΙϹΜΑΡΤΥΡΙΑΝΙΝΑΜΑΡΤΥΡΗϹΗΠΕΡΙΤΟΥΦΩΤΟϹΙΝΑΠΑΝΤΕϹΠΙϹΤΕΥϹΩϹΙΝΔΙΑΥΤΟΥΟΥΚΗΝΕΚΙΝΟϹΤΟΦΩϹΑΛΛΙΝΑΜΑΡΤΥΡΗϹΗΠΕΡΙΤΟΥΦΩΤΟϹΗΝΤΟΦΩϹΤΟΑΛΗΘΕΙΝΟΝΟΦΩΤΙΖΕΙΠΑΝΤΑΑΝΘΡΩΠΟΝΕΡΧΟΜΕΝΟΝΕΙϹΤΟΝΚΟϹΜΟΝΕΝΤΩΚΟϹΜΩΗΝΚΑΙΟΚΟϹΜΟϹΔΙΑΥΤΟΝΕΓΕΝΕΤΟΚΑΙΟΚΟϹΜΟϹΑΥΤΟΝΟΥΚΕΓΝΩΕΙϹΤΑΙΔΙΑΗΛΘΕΝΚΑΙΟΙΙΔΙΟΙΑΥΤΟΝΟΥΠΑΡΕΛΑΒΟΝΟϹΟΙΔΕΕΛΑΒΟΝΑΥΤΟΝΕΔΩΚΕΝΑΥΤΟΙϹΕΞΟΥϹΙΑΝΤΕΚΝΑΘΥΓΕΝΕϹΘΕΤΟΙϹΠΙϹΤΕΥΟΥϹΙΝΕΙϹΤΟΟΝΟΜΑΑΥΤΟΥΟΙΟΥΚΕΞΑΙΜΑΤΩΝΟΥΔΕΕΚΘΕΛΗΜΑΤΟϹϹΑΡΚΟϹΟΥΔΕΘΕΛΗΜΑΤΟϹΑΝΔΡΟϹΑΛΛΕΚΘΥΕΓΕΝΝΗΕΝΓΘΗϹΑΝΚΑΙΟΛΟΓΟϹϹΑΡΞΕΓΕΝΕΤΟΚΑΙΕϹΚΗΝΩϹΕΝΕΝΗΜΙΝΚΑΙΕΘΕΑϹΑΜΕΘΑΤΗΝΔΟΞΑΝΑΥΤΟΥΔΟΞΑΝΩϹΜΟΝΟΓΕΝΟΥϹΠΑΡΑΠΑΤΡΟϹΠΛΗΡΗϹΧΑΡΙΤΟϹΚΑΙΑΛΗΘΙΑϹ";
-function partirPalabras(texto, max){ const out=[]; let l=""; for(const p of texto.split(" ")){ if((l+" "+p).trim().length>max){ out.push(l.trim()); l=p; } else l+=" "+p; } if(l.trim()) out.push(l.trim()); return out; }
-function partirLetras(texto, n){ const out=[]; for(let i=0;i<texto.length;i+=n) out.push(texto.slice(i,i+n)); return out; }
-function defsEscena(){
-  return `<defs>
-    <linearGradient id="gPerg" x1="0" x2="1"><stop offset="0" stop-color="#d9bf88"/><stop offset=".12" stop-color="#ead7aa"/><stop offset=".5" stop-color="#f3e5c3"/><stop offset=".88" stop-color="#e8d2a2"/><stop offset="1" stop-color="#d4b67c"/></linearGradient>
-    <linearGradient id="gRollo" x1="0" x2="1"><stop offset="0" stop-color="#8a6431"/><stop offset=".22" stop-color="#cfae74"/><stop offset=".45" stop-color="#f6e7c4"/><stop offset=".6" stop-color="#ecd5a3"/><stop offset=".85" stop-color="#b48a51"/><stop offset="1" stop-color="#6e4a1f"/></linearGradient>
-    <linearGradient id="gVara" x1="0" x2="1"><stop offset="0" stop-color="#2a1506"/><stop offset=".3" stop-color="#7d4a1f"/><stop offset=".5" stop-color="#c2864b"/><stop offset=".68" stop-color="#7a451b"/><stop offset="1" stop-color="#241104"/></linearGradient>
-    <radialGradient id="gPomo" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#d9a066"/><stop offset=".45" stop-color="#8b5426"/><stop offset="1" stop-color="#2a1406"/></radialGradient>
-    <linearGradient id="gPagina" x1="0" x2="1"><stop offset="0" stop-color="#e3cc98"/><stop offset=".25" stop-color="#f1e1bb"/><stop offset=".5" stop-color="#e9d4a4"/><stop offset=".75" stop-color="#f1e1bb"/><stop offset="1" stop-color="#e0c890"/></linearGradient>
-    <linearGradient id="gLomo" x1="0" x2="1"><stop offset="0" stop-color="#3c230c" stop-opacity="0"/><stop offset=".42" stop-color="#3c230c" stop-opacity=".18"/><stop offset=".5" stop-color="#2a1606" stop-opacity=".55"/><stop offset=".58" stop-color="#3c230c" stop-opacity=".18"/><stop offset="1" stop-color="#3c230c" stop-opacity="0"/></linearGradient>
-    <linearGradient id="gCuero" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a2e14"/><stop offset=".5" stop-color="#3f1d0b"/><stop offset="1" stop-color="#2b1306"/></linearGradient>
-    <linearGradient id="gCinta" x1="0" x2="1"><stop offset="0" stop-color="#5a0f12"/><stop offset=".5" stop-color="#a3262b"/><stop offset="1" stop-color="#4a0b0e"/></linearGradient>
-    <linearGradient id="gMesa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4a2c16"/><stop offset="1" stop-color="#2c170a"/></linearGradient>
-    <radialGradient id="gLuz" cx=".38" cy=".28" r=".75"><stop offset="0" stop-color="#ffd58a" stop-opacity=".55"/><stop offset=".55" stop-color="#ffb347" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-    <radialGradient id="gVineta" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
-    <radialGradient id="gMascara" cx=".5" cy=".5" r=".62"><stop offset=".72" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-    <mask id="mMesa"><rect width="100%" height="100%" fill="url(#gMascara)"/></mask>
-    <filter id="fPerg" x="-3%" y="-6%" width="106%" height="112%">
-      <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="5" result="tr"/>
-      <feDisplacementMap in="SourceGraphic" in2="tr" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="2" result="g"/>
-      <feColorMatrix in="g" values="0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .08 0 0 0 .2 0" result="g2"/>
-      <feComposite in="g2" in2="d" operator="in" result="grano"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="8" result="m"/>
-      <feColorMatrix in="m" values="0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .12 1.6 0 0 0 -.68" result="m2"/>
-      <feGaussianBlur in="m2" stdDeviation="2" result="m3"/>
-      <feComposite in="m3" in2="d" operator="in" result="manchas"/>
-      <feColorMatrix in="d" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="a"/>
-      <feGaussianBlur in="a" stdDeviation="9" result="ab"/>
-      <feComposite in="a" in2="ab" operator="arithmetic" k2="1" k3="-1" result="borde"/>
-      <feFlood flood-color="#6a4013" flood-opacity=".9"/><feComposite in2="borde" operator="in" result="quemado"/>
-      <feMerge><feMergeNode in="d"/><feMergeNode in="manchas"/><feMergeNode in="grano"/><feMergeNode in="quemado"/></feMerge>
-    </filter>
-    <filter id="fGrano" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9" result="g"/>
-      <feColorMatrix in="g" values="0 0 0 0 .25 0 0 0 0 .16 0 0 0 0 .06 0 0 0 .25 0" result="g2"/>
-      <feComposite in="g2" in2="SourceGraphic" operator="in" result="gr"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gr"/></feMerge>
-    </filter>
-    <filter id="fMadera" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".25 .012" numOctaves="3" seed="3" result="t"/>
-      <feColorMatrix in="t" values="0 0 0 0 .12 0 0 0 0 .06 0 0 0 0 .02 1.4 0 0 0 -.5" result="t2"/>
-      <feComposite in="t2" in2="SourceGraphic" operator="in" result="vetas"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="vetas"/></feMerge>
-    </filter>
-    <filter id="fMesa" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency=".004 .06" numOctaves="4" seed="11" result="t"/>
-      <feColorMatrix in="t" values="0 0 0 0 .1 0 0 0 0 .05 0 0 0 0 .01 1.5 0 0 0 -.55" result="t2"/>
-      <feComposite in="t2" in2="SourceGraphic" operator="in" result="vetas"/>
-      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="g"/>
-      <feColorMatrix in="g" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0" result="g2"/>
-      <feComposite in="g2" in2="SourceGraphic" operator="in" result="gr"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="vetas"/><feMergeNode in="gr"/></feMerge>
-    </filter>
-    <filter id="fTinta" x="-2%" y="-2%" width="104%" height="104%">
-      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="6" result="t"/>
-      <feDisplacementMap in="SourceGraphic" in2="t" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feGaussianBlur in="d" stdDeviation=".25"/>
-    </filter>
-    <filter id="fSombra" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
-    <filter id="fSombraC" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-  </defs>`;
-}
-function rolloSVG(W,H){
-  const r=42, cL=48, cR=W-48, y0=26, y1=H-26, x0=cL+8, x1=cR-8;
-  let s=7; const az=()=>((s=(s*16807)%2147483647)/2147483647);
-  let arriba=`M${x0},${y0}`, abajo="";
-  for(let x=x0;x<=x1;x+=18) arriba+=` L${x.toFixed(1)},${(y0+2.4*Math.sin(x*.021)+az()*1.6).toFixed(1)}`;
-  for(let x=x1;x>=x0;x-=18) abajo+=` L${x.toFixed(1)},${(y1+2.2*Math.sin(x*.017+1)+az()*1.6).toFixed(1)}`;
-  const hoja = arriba+` L${x1},${y1}`+abajo+" Z";
-  // texto hebreo en dos columnas, justificado como en los rollos (la primera columna es la de la derecha)
-  const lh=21, fs=15.5, margen=48, sep=40, cw=((x1-x0)-2*margen-sep)/2, n=Math.floor((y1-y0-70)/lh);
-  const lineas=partirPalabras(TXT_HEB, 31);
-  let txt="", k=0;
-  for(let col=0; col<2; col++){
-    const xr = x1-margen-col*(cw+sep);
-    for(let i=0;i<n && k<lineas.length;i++,k++){
-      const y=y0+46+i*lh, ult = k===lineas.length-1;
-      txt+=`<text x="${xr.toFixed(1)}" y="${y}" direction="rtl" text-anchor="start" ${ult?"":`textLength="${cw.toFixed(1)}" lengthAdjust="spacing"`}>${lineas[k]}</text>`;
-    }
-  }
-  const rollo = cx => `
-    <rect x="${cx-r}" y="14" width="${2*r}" height="${H-28}" fill="url(#gRollo)"/>
-    <ellipse cx="${cx}" cy="${H-14}" rx="${r}" ry="${r*.26}" fill="url(#gRollo)"/>
-    <rect x="${cx-r}" y="14" width="${2*r}" height="${H-28}" fill="#000" opacity="0" filter="url(#fGrano)"/>
-    <ellipse cx="${cx}" cy="14" rx="${r}" ry="${r*.26}" fill="#dcc391" stroke="#a07a45" stroke-width="1.2"/>
-    ${[.78,.56,.36].map(f=>`<ellipse cx="${cx}" cy="14" rx="${(r*f).toFixed(1)}" ry="${(r*.26*f).toFixed(1)}" fill="none" stroke="#a5804b" stroke-width="1.1" opacity=".85"/>`).join("")}
-    <g filter="url(#fMadera)">
-      <rect x="${cx-9}" y="-30" width="18" height="46" fill="url(#gVara)"/>
-      <ellipse cx="${cx}" cy="3" rx="27" ry="7.5" fill="url(#gVara)"/>
-      <ellipse cx="${cx}" cy="-36" rx="15" ry="15" fill="url(#gPomo)"/>
-      <ellipse cx="${cx}" cy="-21" rx="11" ry="4" fill="url(#gVara)"/>
-      <ellipse cx="${cx}" cy="${H-3}" rx="27" ry="7.5" fill="url(#gVara)"/>
-      <path d="M${cx-11},${H} L${cx+11},${H} L${cx+13},${H+40} Q${cx},${H+46} ${cx-13},${H+40} Z" fill="url(#gVara)"/>
-      <ellipse cx="${cx}" cy="${H+48}" rx="14" ry="11" fill="url(#gPomo)"/>
-    </g>`;
-  return `<g>
-    <rect x="18" y="40" width="${W-30}" height="${H-10}" rx="30" fill="#000" opacity=".45" filter="url(#fSombra)" transform="translate(12,22)"/>
-    <path d="${hoja}" fill="url(#gPerg)" filter="url(#fPerg)"/>
-    <g fill="#d4b07a" opacity=".5">${Array.from({length:n},(_,i)=>`<rect x="${x0+margen-6}" y="${y0+51+i*lh}" width="${x1-x0-2*margen+12}" height=".7"/>`).join("")}</g>
-    <g fill="#2a1708" opacity=".86" font-size="${fs}" font-family="'Noto Serif Hebrew','Taamey Frank CLM','David',serif" filter="url(#fTinta)">${txt}</g>
-    <rect x="${cL+r-4}" y="${y0}" width="34" height="${y1-y0}" fill="#3a220a" opacity=".22"/>
-    <rect x="${cR-r-30}" y="${y0}" width="34" height="${y1-y0}" fill="#3a220a" opacity=".22"/>
-    ${rollo(cL)}${rollo(cR)}
-  </g>`;
-}
-function codiceSVG(W,H){
-  const g=W/2, lh=16.6, fs=12, n=Math.floor((H-70)/lh), mx=30, sep=16, cw=(g-2*mx-sep)/2, porLinea=11;
-  const lineas = partirLetras(TXT_GR, porLinea);
-  let k=0, txt="";
-  for(let p=0;p<2;p++) for(let c=0;c<2;c++){
-    const x = p*g + mx + c*(cw+sep) + (p?4:-4);
-    for(let i=0;i<n && k<lineas.length;i++,k++){
-      const y=40+i*lh, largo = cw*lineas[k].length/porLinea;
-      txt+=`<text x="${x.toFixed(1)}" y="${y}" textLength="${largo.toFixed(1)}" lengthAdjust="spacingAndGlyphs">${lineas[k]}</text>`;
-    }
-  }
-  const izq=`M6,16 C${W*.18},4 ${W*.36},2 ${g-3},18 L${g-3},${H-4} C${W*.36},${H-14} ${W*.18},${H-10} 6,${H-2} Z`;
-  const der=`M${W-6},16 C${W*.82},4 ${W*.64},2 ${g+3},18 L${g+3},${H-4} C${W*.64},${H-14} ${W*.82},${H-10} ${W-6},${H-2} Z`;
-  const bordes = [1,2,3,4].map(i=>`<path d="M${6-i*1.6},${16+i*1.4} L${6-i*1.6},${H-2+i*1.2} L${g},${H-4+i*1.5}" fill="none" stroke="${i%2?"#d8c089":"#a88c58"}" stroke-width="1.2"/><path d="M${W-6+i*1.6},${16+i*1.4} L${W-6+i*1.6},${H-2+i*1.2} L${g},${H-4+i*1.5}" fill="none" stroke="${i%2?"#d8c089":"#a88c58"}" stroke-width="1.2"/>`).join("");
-  return `<g>
-    <rect x="-10" y="0" width="${W+20}" height="${H+30}" rx="16" fill="#000" opacity=".45" filter="url(#fSombra)" transform="translate(14,20)"/>
-    <rect x="-18" y="-12" width="${W+36}" height="${H+30}" rx="10" fill="url(#gCuero)" filter="url(#fGrano)"/>
-    <rect x="-18" y="-12" width="${W+36}" height="${H+30}" rx="10" fill="none" stroke="#8a5a2c" stroke-opacity=".5" stroke-width="2"/>
-    ${bordes}
-    <path d="${izq}" fill="url(#gPagina)" filter="url(#fGrano)"/>
-    <path d="${der}" fill="url(#gPagina)" filter="url(#fGrano)"/>
-    <rect x="${g-80}" y="6" width="160" height="${H}" fill="url(#gLomo)"/>
-    <g fill="#2a1608" opacity=".88" font-size="${fs}" font-family="'Noto Serif','Times New Roman',serif" letter-spacing=".5" filter="url(#fTinta)">${txt}</g>
-    <path d="M${g-4},${H-8} C${g+2},${H+20} ${g+16},${H+40} ${g+10},${H+74} L${g+22},${H+70} C${g+26},${H+36} ${g+12},${H+16} ${g+8},${H-8} Z" fill="url(#gCinta)"/>
-  </g>`;
-}
-let escenaModo = "";
-function dibujarEscena(){
-  const caja = document.getElementById("escena"); if(!caja) return;
-  const alto = matchMedia("(max-width:700px)").matches;
-  const modo = alto ? "alto" : "ancho";
-  if(modo === escenaModo) return; escenaModo = modo;
-  const VW = alto ? 760 : 1400, VH = alto ? 980 : 640;
-  const rollo = alto ? `<g transform="translate(26,70) rotate(-2.5 352 176) scale(.82)">${rolloSVG(860,430)}</g>`
-                     : `<g transform="translate(46,112) rotate(-2.5 410 210)">${rolloSVG(820,420)}</g>`;
-  const codice = alto ? `<g transform="translate(118,530) rotate(3.5 258 198) scale(1.1)">${codiceSVG(470,360)}</g>`
-                      : `<g transform="translate(906,168) rotate(4 216 166) scale(.92)">${codiceSVG(470,360)}</g>`;
-  caja.innerHTML = `<svg viewBox="0 0 ${VW} ${VH}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defsEscena()}
-    ${rollo}${codice}
-  </svg>`;
-}
-dibujarEscena();
-addEventListener("resize", dibujarEscena);
 
 // ---------- Nombre de Dios según el manuscrito ----------
 // Antiguo Testamento: el Nombre יהוה (YHWH) del texto hebreo se escribe Yahweh.

@@ -56,3 +56,16 @@ biblia/
 ```
 
 Para regenerar los datos: clonar `openscriptures/morphhb`, `itsee-birmingham/codex-sinaiticus` y `scrollmapper/bible_databases` (SpaRV.json) junto a los archivos de `herramientas/`, ejecutar `python3 construir.py ../datos`, y cambiar el número `VD` en `index.html` para que la caché del sitio traiga los datos nuevos.
+
+## Portada
+
+La imagen de la portada (el rollo y el códice) es una escena renderizada con un pequeño trazador de rayos en Python
+(`herramientas/portada/`): pergamino, cuero, sombras suaves y luz cálida calculados a mano, sin fotos de terceros.
+El rollo lleva el texto hebreo real de Isaías 51–55 (Códice de Leningrado, sin vocales, como en los rollos) y el códice,
+en cuatro columnas como el Sinaítico, el final de Lucas y el comienzo de Juan tal como los escribió su copista.
+
+```
+cd herramientas/portada
+python3 textos_portada.py   # extrae los textos
+python3 render.py ancho && python3 render.py alto && python3 exportar.py
+```
