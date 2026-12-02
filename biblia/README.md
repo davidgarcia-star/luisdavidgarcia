@@ -30,12 +30,21 @@ Texto hebreo del Códice de Leningrado (año 1008), comparado en las notas con l
 - En las palabras clave (espíritu, alma, gracia, pacto, fe…) aparece encima la palabra original con su pronunciación entre paréntesis, solo si esa palabra está de verdad en el original de ese versículo (máximo 2 por versículo). Al tocarla se ve su significado.
 - Notas (†), audio con la voz del dispositivo, búsqueda «Ir a», nombre de Dios según el manuscrito (Antiguo Testamento: Yahweh; Nuevo Testamento: Theós y Kýrios, como en el griego), contador de visitantes y fondo de manuscrito antiguo que cambia según el libro.
 
+## Herramientas de la portada
+
+- **🗺️ Mapas bíblicos: entonces y hoy** — tres mapas (el mundo del Antiguo Testamento, Israel en tiempos de Jesús y los viajes de Pablo). A un lado la tierra con sus nombres bíblicos y al otro el mismo lugar hoy, con su nombre moderno y su país. Se pueden ver lado a lado o alternar, y acercar.
+- **🌳 Buscar descendencia** — personajes de la A a la Z con buscador; para cada uno, su origen completo (de padre en padre hasta Adán cuando la Biblia lo registra), su familia y su descendencia, con citas.
+- **📖 Diccionario hebreo · arameo · griego** — todas las palabras originales del lector (personajes, lugares, pueblos, nombres de Dios y palabras), con filtros por idioma y categoría, en orden A–Z, bíblico (primera aparición) o según el alfabeto original.
+
+Enlaces directos: `#mapas`, `#descendencia`, `#diccionario`.
+
 ## Fuentes y créditos
 
 - **Códice Sinaítico:** transcripción del *Codex Sinaiticus Project* (Biblioteca Británica, Biblioteca de la Universidad de Leipzig, Biblioteca Nacional de Rusia y monasterio de Santa Catalina; transcripción del Instituto para la Investigación Textual del Nuevo Testamento, Münster, y la Universidad de Birmingham), licencia CC BY-NC-SA 3.0 — [github.com/itsee-birmingham/codex-sinaiticus](https://github.com/itsee-birmingham/codex-sinaiticus).
 - **Códice de Leningrado:** *Westminster Leningrad Codex* (dominio público) y *Open Scriptures Hebrew Bible* (CC BY 4.0).
 - **Reina-Valera 1909:** dominio público, texto digital del proyecto *bible_databases* (scrollmapper).
-- **Números Strong:** James Strong (1890), dominio público.
+- **Números Strong:** James Strong (1890), dominio público; palabra original de cada término tomada de *openscriptures/strongs*.
+- **Mapas:** costas y fronteras de *Natural Earth* (dominio público), vía *datasets/geo-countries*.
 - **Versión moderna:** traducción hecha con ayuda de inteligencia artificial (Claude, de Anthropic); en revisión.
 
 ## Estructura
@@ -43,6 +52,7 @@ Texto hebreo del Códice de Leningrado (año 1008), comparado en las notas con l
 ```
 biblia/
 ├── index.html              portada + lector
+├── extras.js               mapas comparados, buscar descendencia y diccionario
 ├── img/                    logo de MIPROAA y portada para compartir
 ├── datos/                  indice.json, claves.json y un archivo por libro (66)
 └── herramientas/
@@ -52,10 +62,13 @@ biblia/
     ├── variantes.py        correcciones de la Reina-Valera según el Sinaítico (comprobadas)
     ├── moderna.json        ← AQUÍ va la versión moderna, capítulo por capítulo
     ├── notas_manuscritos.json  notas (Sinaítico, papiros, Qumrán…)
-    └── claves.json         palabras clave en hebreo y griego
+    ├── claves.json         palabras clave curadas en hebreo y griego
+    ├── vocabulario.py      vocabulario ampliado (unas 800 palabras: verbos, nombres, personajes, lugares)
+    ├── mapas.py            genera datos/mapas.json (mapas comparados)
+    └── genealogia.py       genera datos/genealogia.json (personajes y su descendencia)
 ```
 
-Para regenerar los datos: clonar `openscriptures/morphhb`, `itsee-birmingham/codex-sinaiticus` y `scrollmapper/bible_databases` (SpaRV.json) junto a los archivos de `herramientas/`, ejecutar `python3 construir.py ../datos`, y cambiar el número `VD` en `index.html` para que la caché del sitio traiga los datos nuevos.
+Para regenerar los datos: clonar `openscriptures/morphhb`, `itsee-birmingham/codex-sinaiticus`, `morphgnt/sblgnt`, `openscriptures/strongs`, `datasets/geo-countries` y `scrollmapper/bible_databases` (SpaRV.json, en la carpeta `sm/`) junto a los archivos de `herramientas/`, ejecutar `python3 construir.py ../datos`, `python3 mapas.py ../datos/mapas.json` y `python3 genealogia.py ../datos/genealogia.json`, y cambiar el número `VD` en `index.html` para que la caché del sitio traiga los datos nuevos.
 
 ## Portada
 

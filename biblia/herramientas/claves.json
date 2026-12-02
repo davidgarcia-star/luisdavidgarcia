@@ -17,7 +17,7 @@
    "o": "נֶפֶשׁ",
    "tr": "néfesh",
    "s": "alma, vida, el ser entero",
-   "re": "almas?|vidas?|personas?"
+   "re": "alma|almas|persona|personas|vida|vidas"
   },
   "2617": {
    "o": "חֶסֶד",
@@ -59,7 +59,7 @@
    "o": "שָׁלוֹם",
    "tr": "shalom",
    "s": "paz, bienestar completo",
-   "re": "paz"
+   "re": "paz|paz|bien|salud|salvo"
   },
   "6666": {
    "o": "צְדָקָה",
@@ -149,7 +149,7 @@
    "o": "בָּרַךְ",
    "tr": "barak",
    "s": "bendecir",
-   "re": "bend(?:ij|ec|ic|it)\\w*"
+   "re": "bend(?:ij|ec|ic|it)\\w*|bend(?:ij|ec|ic|it)\\w*|arrodill\\w*"
   },
   "2167": {
    "o": "זָמַר",
@@ -167,25 +167,25 @@
    "o": "לֵב",
    "tr": "lev",
    "s": "corazón: mente, voluntad, el centro de la persona",
-   "re": "corazón|corazones"
+   "re": "corazón|corazones|corazón|corazones|ánimo|entendimiento"
   },
   "3824": {
    "o": "לֵבָב",
    "tr": "levav",
    "s": "corazón: mente, voluntad",
-   "re": "corazón|corazones"
+   "re": "corazón|corazones|corazón|corazones|ánimo"
   },
   "2416": {
    "o": "חַי",
    "tr": "jai",
    "s": "vida, viviente",
-   "re": "vidas?|vivientes?"
+   "re": "vidas?|vivientes?|viv\\w*"
   },
   "8085": {
    "o": "שָׁמַע",
    "tr": "shemá",
    "s": "oír y obedecer",
-   "re": "oye|oíd|escucha|escuchad|oír"
+   "re": "oye|oíd|escucha|escuchad|oír|oy\\w*|o[íi]\\w*|oig\\w*|escuch\\w*|obedec\\w*|oído"
   }
  },
  "g": {

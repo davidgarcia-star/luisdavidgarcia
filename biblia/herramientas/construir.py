@@ -154,7 +154,21 @@ def griego(idx):
     return datos
 
 CLAVES = json.load(open(f"{F}/claves.json"))
+# Vocabulario ampliado (vocabulario.py): la palabra original se toma del diccionario de Strong (openscriptures/strongs)
+import vocabulario
+def _strong(ruta):
+    t = open(ruta, encoding="utf-8").read()
+    return json.loads(t[t.index("{"):t.rindex("}")+1])
+_H = _strong(f"{F}/strongs/hebrew/strongs-hebrew-dictionary.js"); _G = _strong(f"{F}/strongs/greek/strongs-greek-dictionary.js")
+_vh, _va, _vg = vocabulario.entradas(_H, _G)
+CURADAS = {t: list(CLAVES[t]) for t in ("h", "g")}
+_g_n = {str(v["n"]) for v in CLAVES["g"].values()}
+for k, v in _vh.items(): CLAVES["h"].setdefault(k, v)
+for k, v in _va.items(): CLAVES["h"].setdefault(k, v)
+for k, v in _vg.items():
+    if str(v["n"]) not in _g_n: CLAVES["g"].setdefault(k, v)
 STRONG_G = {str(v["n"]): k for k, v in CLAVES["g"].items()}
+USO = collections.Counter(); PRIMERA = {}
 import sinaitico
 from variantes import VARIANTES
 SIN = sinaitico.leer(f"{F}/codex-sinaiticus/sinaiticus_full_v195.xml")
@@ -220,11 +234,14 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
             if at:
                 w = fuente.get((c, v)) or []
                 for x in w:
+                    arameo = x[2][:1] == "A"
                     for lem in x[1].split("/"):
                         k = re.sub(r"\D","",lem)
                         if k: frec_h[k] += 1
                         if k == "1254": crear = True
-                        if claves_ok and k in CLAVES["h"] and k not in ks: ks.append(k)
+                        if arameo and k: k = "a" + k
+                        # cada palabra tantas veces como aparece en el manuscrito de este versículo
+                        if claves_ok and k in CLAVES["h"] and k != "3068": ks.append(k)  # el Nombre ya se muestra como Yahweh
                 if not w and clave_ref in VERSIF: o["n"] = [VERSIF[clave_ref]]
                 sv = None
             else:
@@ -233,7 +250,7 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
                     crear = "2936" in sv["strongs"]
                     for n in sv["strongs"]:
                         k = STRONG_G.get(n)
-                        if k and k not in ks: ks.append(k)
+                        if k: ks.append(k)
                 elif clave_ref in VERSIF:
                     o["n"] = [VERSIF[clave_ref]]
                 else:
@@ -250,7 +267,11 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
                 tit, t = titulo_salmo(t)
                 if tit: tit = moderno(tit)
             o["t"] = moderno(t, crear)
-            if ks: o["k"] = ks
+            if ks:
+                o["k"] = ks
+                for k in ks:
+                    USO[k] += 1
+                    PRIMERA.setdefault(k, f"{nombre} {c}:{v}")
             # notas sobre manuscritos (comprobadas con los datos cuando es posible)
             # El Códice Sinaítico manda: donde la Reina-Valera difiere, se corrige según él
             var = VARIANTES.get(clave_ref)
@@ -298,6 +319,42 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
     resumen.append({"id": lid, "nombre": nombre, "caps": len(caps), "at": at,
                     "mod": sorted(int(k) for k in MODERNA.get(lid, {}))})
 json.dump(resumen, open(f"{OUT}/indice.json","w",encoding="utf-8"), ensure_ascii=False, separators=(",",":"))
+# Palabras originales para el lector y el diccionario: p = prioridad (primero las curadas, luego las menos
+# frecuentes, que son las más específicas), nv = veces que aparece, pr = primera aparición en la Biblia
+def lema_es(k, e):
+    """Palabra en español para el diccionario: el nombre (personas, lugares) o el primer significado."""
+    FIJOS = {"3068": "Yahweh", "1471": "Nación (gentiles)", "ἔθνος": "Nación (gentiles)"}
+    if k in FIJOS: return FIJOS[k]
+    if e.get("c", "palabra") != "palabra":
+        d, a = 0, e["re"]
+        for i, ch in enumerate(a):
+            if ch in "([": d += 1
+            elif ch in ")]": d -= 1
+            elif ch == "|" and not d: a = a[:i]; break
+        a = re.sub(r"\(\?:[^)]*\)\??", "", a); a = re.sub(r"\[([^\]])[^\]]*\]", r"\1", a)
+        a = a.replace("\\w*", "").replace("\\w+", ""); a = re.sub(r".\?", "", a)
+        a = re.sub(r"[^\w\s\-áéíóúñüÁÉÍÓÚÑ]", "", a).strip()
+        if a: return a[0].upper() + a[1:]
+    for seg in re.split(r"[:;,(]", e["s"]):
+        seg = seg.replace("«", "").replace("»", "").strip()
+        if seg: return seg
+    return e["tr"]
+salida = {}
+for t in ("h", "g"):
+    tabla = {}
+    orden = CURADAS[t] + sorted((k for k in CLAVES[t] if k not in CURADAS[t]), key=lambda k: (USO[k], k))
+    for i, k in enumerate(orden):
+        e = dict(CLAVES[t][k]); e["p"] = i
+        if t == "g": e.setdefault("o", k)
+        e.setdefault("c", "palabra")
+        e["es"] = lema_es(k, e)
+        if k in CURADAS[t]: e["cur"] = 1   # palabras clave escogidas a mano (se resaltan en el interlineal)
+        if USO[k]: e["nv"] = USO[k]; e["pr"] = PRIMERA[k]
+        if k == "3068": e["nv"] = frec_h["3068"]; e["pr"] = "Génesis 2:4"; e["re"] = "(?!)"
+        tabla[k] = e
+    salida[t] = tabla
+json.dump(salida, open(f"{OUT}/claves.json","w",encoding="utf-8"), ensure_ascii=False, separators=(",",":"))
+print("Palabras originales:", {t: len(salida[t]) for t in salida}, "sin usar:", [k for t in salida for k in salida[t] if not USO[k]][:40])
 print("Capítulos sin palabras clave (numeración distinta):", len(SIN_CLAVES), SIN_CLAVES)
 print("Correcciones NO confirmadas por el manuscrito (no se aplicaron):", RECHAZADAS)
 print("Correcciones cuyo texto no se encontró en la Reina-Valera:", NO_ENCONTRADO)
