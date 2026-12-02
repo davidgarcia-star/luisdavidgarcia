@@ -133,6 +133,18 @@
   .clave .orig bdi{font-family:"Noto Serif Hebrew","Noto Serif",serif;font-size:14px}
   .clave:hover .orig,.clave:focus .orig{color:var(--acento)}
   .sin-claves .clave .orig{display:none}.sin-claves .clave{border-bottom:none}
+  /* palabra original encima de cada palabra en español */
+  .verso.inter{line-height:1.5}
+  .il{display:inline-flex;flex-direction:column;align-items:center;vertical-align:bottom;margin:3px .08em 9px;padding:0 2px;border-radius:6px;cursor:pointer}
+  .il .io{display:flex;flex-direction:column;align-items:center;line-height:1.08;color:var(--dorado);white-space:nowrap;margin-bottom:1px}
+  .il .io bdi{font-family:"Noto Serif Hebrew","Noto Serif",serif;font-size:16px}
+  .il .io small{font-size:11.5px;color:var(--suave);font-style:italic;letter-spacing:.01em}
+  .il .ie{border-top:1px dotted color-mix(in srgb,var(--dorado) 55%,transparent);padding-top:1px}
+  .il:hover,.il:focus-visible{background:var(--resalte)}
+  .il.k .io{color:var(--acento)}.il.k .io bdi{font-weight:700}
+  #tarjeta .lx{margin-top:6px;display:grid;gap:5px;font-size:16px;line-height:1.45}
+  #tarjeta .lx b{color:var(--acento)}
+  #tarjeta .lx a{color:var(--acento)}
   .ocultar-notas .mini,.ocultar-notas .notas{display:none!important}
   .yhwh{font-variant:small-caps;letter-spacing:.03em}
   .nav{display:flex;justify-content:space-between;margin-top:26px;gap:8px}
@@ -239,7 +251,7 @@ const guardar = (k,v)=>{ try{ localStorage.setItem("biblia-"+k, v); }catch(e){} 
 const leer = k => { try{ return localStorage.getItem("biblia-"+k); }catch(e){ return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const VD = "2026-12-02-2"; // versión de los datos: cambiarla cada vez que se actualicen (para que la caché del sitio traiga lo nuevo)
+const VD = "2026-12-02-3"; // versión de los datos: cambiarla cada vez que se actualicen (para que la caché del sitio traiga lo nuevo)
 let INDICE = [], CLAVES = {h:{},g:{}}, cache = {}, libro = null, cap = 1;
 let version = leer("version") || "moderno";
 let esHeb = true; // testamento del capítulo que se muestra (true = Antiguo, en hebreo)
@@ -300,6 +312,75 @@ function mostrarClave(t,k){
   $("tarjeta").querySelector("button").onclick=()=>$("tarjeta").classList.remove("ver");
 }
 
+// ---------- Palabra original encima de cada palabra (toda la Biblia) ----------
+// Datos en datos/il/<libro>.json: por versículo, las palabras originales usadas [forma, pronunciación, Strong, arameo|escrito]
+// y los tramos del texto español [inicio, fin, palabra] que traduce cada una. Alineación automática (ver herramientas/interlineal.py).
+const IL = {}, LEX = {};
+let FILAS = new Map();
+async function cargarIL(id){
+  if(!(id in IL)){ try{ const r = await fetch("datos/il/"+id+".json?v="+VD); IL[id] = r.ok ? await r.json() : null; }catch(e){ IL[id] = null; } }
+  return IL[id];
+}
+async function cargarLex(t){
+  if(!LEX[t]){ const r = await fetch("datos/il/lex-"+t+".json?v="+VD); if(!r.ok) throw new Error("léxico"); LEX[t] = await r.json(); }
+  return LEX[t];
+}
+function claveDe(strong){
+  if(strong[0]==="H") return CLAVES.h[strong.slice(1)] || null;
+  const n = Number(strong.slice(1)); return Object.values(CLAVES.g).find(c=>c.n===n) || null;
+}
+function textoInterlineal(t, fila, usaM, heb){
+  const segs = usaM ? fila[3] : fila[2], ws = fila[1];
+  if(!segs || !segs.length) return null;
+  // los signos de puntuación se pegan a la palabra vecina (así no quedan sueltos entre columnas)
+  const partes = []; let p = 0;
+  for(const [s,e,w] of segs){
+    if(s < p || e > t.length || !ws[w]) return null;
+    partes.push({hueco: t.slice(p,s), s, e, w}); p = e;
+  }
+  const final = t.slice(p);
+  partes.forEach((q,i)=>{
+    const m = q.hueco.match(/^[^\s«“(¡¿\[]+/);
+    if(m && i>0){ partes[i-1].tras = (partes[i-1].tras||"") + m[0]; q.hueco = q.hueco.slice(m[0].length); }
+    const n = q.hueco.match(/[«“(¡¿\[]+$/);
+    if(n){ q.ante = n[0]; q.hueco = q.hueco.slice(0, -n[0].length); }
+  });
+  let resto = final;
+  const mf = final.match(/^[^\s«“(¡¿\[]+/);
+  if(mf && partes.length){ partes[partes.length-1].tras = (partes[partes.length-1].tras||"") + mf[0]; resto = final.slice(mf[0].length); }
+  let h = "";
+  for(const q of partes){
+    const x = ws[q.w];
+    const lang = heb ? (x[3]===1 ? "arc" : "he") : "grc";
+    h += htmlVerso(q.hueco) + `<span class="il${claveDe(x[2]||"")?" k":""}" tabindex="0" role="button" data-v="${fila[0]}" data-w="${q.w}"><span class="io"><bdi lang="${lang}">${esc(x[0])}</bdi><small>(${esc(x[1])})</small></span><span class="ie">${htmlVerso((q.ante||"") + t.slice(q.s,q.e) + (q.tras||""))}</span></span>`;
+  }
+  return h + htmlVerso(resto);
+}
+async function mostrarPalabra(vnum, w){
+  const fila = FILAS.get(Number(vnum)); if(!fila) return;
+  const x = fila[1][w]; if(!x) return;
+  const t = (x[2]||"H")[0]==="H" ? "h" : "g";
+  const idioma = t==="h" ? (x[3]===1 ? "arameo" : "hebreo") : "griego";
+  const tar = $("tarjeta");
+  tar.innerHTML = `<button aria-label="Cerrar">✕</button><div class="o" dir="${t==="h"?"rtl":"ltr"}">${esc(x[0])}</div><div class="tr">Pronunciación: ${esc(x[1])} · ${idioma}</div><div class="lx"><div>Cargando…</div></div>`;
+  tar.classList.add("ver");
+  tar.querySelector("button").onclick = ()=>tar.classList.remove("ver");
+  let lex; try{ lex = await cargarLex(t); }catch(e){ tar.querySelector(".lx").innerHTML = "<div>No se pudo cargar el diccionario.</div>"; return; }
+  const e = lex[x[2]] || {};
+  if((e.o||[]).some(r=>r[0]!==(t==="h"?"H":"G"))) { try{ await cargarLex(t==="h"?"g":"h"); }catch(_){} }
+  let h = "";
+  if(e.l) h += `<div><b>Palabra de diccionario:</b> <bdi>${esc(e.l)}</bdi> (${esc(e.p||"")})</div>`;
+  if(e.s) h += `<div><b>${e.t==="p"?"Personaje":e.t==="l"?"Lugar":e.t==="g"?"Pueblo":"Significado"}:</b> ${esc(e.s)}</div>`;
+  const c = claveDe(x[2]||""); if(c) h += `<div>${esc(c.s)}</div>`;
+  const orig = (e.o||[]).map(r=>{ const L = LEX[r[0]==="H"?"h":"g"]; const q = L && L[r]; return q ? `<bdi>${esc(q.l)}</bdi> (${esc(q.p)})${q.s?` «${esc(q.s)}»`:""}` : esc(r); });
+  if(e.on || orig.length) h += `<div><b>Origen:</b> ${e.on ? esc(e.on)+(orig.length?": ":"") : "viene de "}${orig.join(" y ")}.</div>`;
+  if(t==="g" && x[3] && typeof x[3]==="string") h += `<div><b>Así lo escribió el copista del Sinaítico:</b> ${esc(x[3].toUpperCase())}</div>`;
+  if(e.a) h += `<div>Palabra aramea (el idioma de partes de Daniel y Esdras).</div>`;
+  h += `<div class="tr">${e.n?`Aparece ${e.n} veces en la Biblia · `:""}Strong ${esc(x[2]||"—")}</div>`;
+  if(x[2]) h += `<div><a href="diccionario.html#${esc(x[2])}">Ver en el diccionario →</a></div>`;
+  tar.querySelector(".lx").innerHTML = h;
+}
+
 // ---------- Fondo de manuscrito antiguo según el libro ----------
 const GRUPOS = [[0,4,"#e8d3a9","#3a2c1a"],[5,16,"#ead9b4","#35291b"],[17,21,"#efd8c0","#3b2a22"],[22,26,"#e6c896","#3d2b16"],[27,38,"#dfd4a8","#33301c"],
   [39,42,"#efe2c2","#342b1d"],[43,43,"#e9dcc0","#30291f"],[44,56,"#e4dccb","#2d2a24"],[57,64,"#e7d9bd","#312a20"],[65,65,"#e2c3a4","#3a2219"]];
@@ -358,6 +439,8 @@ async function pintar(){
   try{ datos = await cargarLibro(libro.id); }
   catch(e){ cont.innerHTML = '<p class="cargando">No se pudo cargar el libro. Revisa tu conexión.</p>'; return; }
   const ch = datos.caps[cap-1], heb = datos.idioma!=="griego"; esHeb = heb;
+  const ilDatos = $("chkClaves").checked ? await cargarIL(libro.id) : null;
+  FILAS = new Map(((ilDatos && ilDatos.c[cap-1]) || []).filter(f=>f.length>2).map(f=>[f[0], f]));
   fondo(datos, INDICE.findIndex(b=>b.id===libro.id));
   const hayMod = ch.versos.some(v=>v.m);
   const usaMod = version==="moderno" && hayMod;
@@ -385,8 +468,10 @@ async function pintar(){
     const notasArr = usaMod && v.m ? (v.nm||[]) : (v.n||[]);
     const notas = notasArr.map(x=>`<p>${htmlTexto(x)}</p>`).join("");
     const sin = v.sin && !(usaMod && v.m);
-    const txt = texto ? `<span class="txt">${textoConClaves(texto, v.k, heb)}</span>` : `<span class="vacio">(En la Reina-Valera 1909 el texto de este versículo está unido al versículo vecino.)</span>`;
-    const html = `<div class="verso${sin?" sin":""}" id="v${i}"><button class="num" data-i="${i}" title="Escuchar desde aquí">${v.v}</button>${txt}`
+    const fila = FILAS.get(v.v);
+    const inter = texto && fila ? textoInterlineal(texto, fila, usaMod && v.m, heb) : null;
+    const txt = texto ? `<span class="txt">${inter || textoConClaves(texto, v.k, heb)}</span>` : `<span class="vacio">(En la Reina-Valera 1909 el texto de este versículo está unido al versículo vecino.)</span>`;
+    const html = `<div class="verso${sin?" sin":""}${inter?" inter":""}" id="v${i}"><button class="num" data-i="${i}" title="Escuchar desde aquí">${v.v}</button>${txt}`
       + (notas?` <button class="mini" data-n="${i}" title="Notas">†</button><div class="notas" id="n${i}">${notas}</div>`:"")
       + `</div>`;
     if(sin && !heb){ grupo.push({v:v.v, html}); return; }
@@ -410,11 +495,16 @@ async function pintar(){
 cont.addEventListener("click", e=>{
   const a=e.target.closest("a[data-ir]"); if(a){ e.preventDefault(); const m=a.dataset.ir.match(/^(.+)-(\d+)$/); irA(m[1],m[2]); return; }
   const r=e.target.closest(".clave"); if(r){ mostrarClave(r.dataset.t, r.dataset.k); return; }
+  const il=e.target.closest(".il"); if(il){ mostrarPalabra(il.dataset.v, Number(il.dataset.w)); return; }
   const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.n!==undefined) $("n"+b.dataset.n).classList.toggle("ver");
   if(b.dataset.i!==undefined) reproducir(Number(b.dataset.i));
 });
-cont.addEventListener("keydown", e=>{ const r=e.target.closest&&e.target.closest(".clave"); if(r && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); mostrarClave(r.dataset.t, r.dataset.k); } });
+cont.addEventListener("keydown", e=>{
+  if(!(e.key==="Enter"||e.key===" ") || !e.target.closest) return;
+  const r=e.target.closest(".clave"); if(r){ e.preventDefault(); mostrarClave(r.dataset.t, r.dataset.k); return; }
+  const il=e.target.closest(".il"); if(il){ e.preventDefault(); mostrarPalabra(il.dataset.v, Number(il.dataset.w)); }
+});
 
 function separarEtiquetas(){
   cont.querySelectorAll(".verso").forEach(v=>{
@@ -463,7 +553,7 @@ $("vMod").onclick = ()=>{ ponerVersion("moderno"); pintar(); };
 $("vAnt").onclick = ()=>{ ponerVersion("antiguo"); pintar(); };
 $("chkNotas").onchange = e=>{ cont.classList.toggle("ocultar-notas", !e.target.checked); guardar("notas", e.target.checked?"1":"0"); };
 if(leer("notas")==="0"){ $("chkNotas").checked=false; cont.classList.add("ocultar-notas"); }
-$("chkClaves").onchange = e=>{ cont.classList.toggle("sin-claves", !e.target.checked); guardar("claves", e.target.checked?"1":"0"); if(!e.target.checked) $("tarjeta").classList.remove("ver"); };
+$("chkClaves").onchange = e=>{ cont.classList.toggle("sin-claves", !e.target.checked); guardar("claves", e.target.checked?"1":"0"); if(!e.target.checked) $("tarjeta").classList.remove("ver"); if(libro) pintar(); };
 if(leer("claves")==="0"){ $("chkClaves").checked=false; cont.classList.add("sin-claves"); }
 $("btnPortada").onclick = mostrarPortada;
 function abrirUltimo(){ const u=leer("ultimo"), m=u&&u.match(/^(.+)-(\d+)$/); irA(m?m[1]:"genesis", m?m[2]:1); }
