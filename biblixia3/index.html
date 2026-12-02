@@ -121,6 +121,8 @@ h2{font-family:Georgia,"Times New Roman",serif;color:var(--gold);margin:8px 0 12
  <h2>BIBLIXIA 3 está bloqueado</h2>
  <p style="text-align:center;max-width:460px;line-height:1.55">Para jugar <b>BIBLIXIA 3 – La Carrera de la Fe</b> primero debes aprobar <b>al menos un viaje en cada nivel</b> de <b>BIBLIXIA 2</b>: Básico, Intermedio y Avanzado (llevar a un personaje a tiempo).</p>
  <p id="lockProg" style="text-align:center;color:#d9b45a;font-weight:650;margin:2px 0 10px"></p>
+ <p id="lockUser" style="text-align:center;max-width:460px;line-height:1.5;font-size:14px;margin:0 0 10px;opacity:.9"></p>
+ <button class="btn pri" id="lockLogin">Entrar con mi usuario</button>
  <button class="btn pri" id="goB2">Ir a BIBLIXIA 2</button>
  <button class="btn" id="lockOut">Salir</button>
 </div>
@@ -1767,11 +1769,27 @@ async function boot(){
  const pc=paintParch(512,256,false).toDataURL('image/jpeg',.82);document.getElementById('vBox').style.backgroundImage=`url(${pc})`;
  setLoading(true,null,.7);await nextFrame();
  buildShowcase(Math.min(WORLDS.length-1,Math.floor(prog.un/4)));state='menu';setLoading(false);
- if(PROTEGIDO&&!b3Abierto()){document.getElementById('lockProg').textContent=b2Niveles().map(([n,ok])=>(ok?'✅ ':'⬜ ')+n).join('   ');showScreen('sLock')}else{if(!PROTEGIDO)document.getElementById('banner').style.display='block';showScreen('sMenu')}
+ entrada();
  last=performance.now();requestAnimationFrame(frame)}
+/* Entrada: primero se pide el usuario (igual que en los demás juegos, con cuenta.js). Al entrar se baja
+   el avance de BIBLIXIA 2 desde la nube y, si ya aprobó un viaje de cada nivel, BIBLIXIA 3 se desbloquea. */
+const cuentaPidiendo=()=>!!document.querySelector('.cta-intro.on,.cta-fondo.on');
+function pintarLock(){document.getElementById('lockProg').textContent=b2Niveles().map(([n,ok])=>(ok?'✅ ':'⬜ ')+n).join('   ');
+ const u=window.CuentaJugador&&CuentaJugador.usuario,lu=document.getElementById('lockUser'),lb=document.getElementById('lockLogin');
+ lu.innerHTML=u?'Conectado como <b>'+String(u).replace(/[&<>"]/g,'')+'</b>. Aún te falta aprobar los niveles marcados en BIBLIXIA 2.':'¿Ya aprobaste BIBLIXIA 2 en otro teléfono o computadora? Entra con tu usuario y se desbloquea.';
+ lb.style.display=(u||!window.CuentaJugador)?'none':''}
+function entrada(){
+ if(!PROTEGIDO){document.getElementById('banner').style.display='block';showScreen('sMenu');return}
+ if(cuentaPidiendo()){showScreen(null);document.getElementById('fsBtn').style.display='none';setTimeout(entrada,300);return}
+ if(b3Abierto()){showScreen('sMenu');return}
+ pintarLock();showScreen('sLock');
+ const vigilar=setInterval(()=>{const lk=document.getElementById('sLock');if(!lk.classList.contains('on')){clearInterval(vigilar);return}
+  if(b3Abierto()){clearInterval(vigilar);AU.fx&&AU.fx('click');showScreen('sMenu')}else pintarLock()},800)}
+document.getElementById('lockLogin').onclick=()=>{if(window.CuentaJugador){CuentaJugador.abrir();document.getElementById('sLock').classList.remove('on');setTimeout(entrada,300)}};
 boot().catch(e=>{console.error(e);setLoading(false);const n=document.getElementById('noGL');n.querySelector('p').textContent='Error al iniciar: '+e.message;n.classList.add('on')});
 
 </script>
+<script src="../cuenta.js?v=10" data-pantallas="#sLock,#sMenu"></script>
 <script src="../compartir.js?v=3" data-titulo="BIBLIXIA 3" data-url="https://davidgarcia-star.github.io/luisdavidgarcia/biblixia3/" data-en="#sMenu"></script>
 <script>/* Caché para abrir más rápido desde la segunda visita */if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../sw.js').catch(function(){})},1500)})}</script>
 </body>
