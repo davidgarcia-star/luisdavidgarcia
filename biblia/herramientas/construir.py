@@ -54,6 +54,9 @@ assert len(LIBROS) == 66
 
 # ---------- Español: Reina-Valera 1909 con ortografía actual ----------
 RV = json.load(open(f"{F}/sm/formats/json/SpaRV.json"))["books"]
+# arreglo de la numeración de versículos de la Reina-Valera 1909 (versículos vacíos, unidos o corridos), guiado por la de 1865
+import versificacion
+for _c in versificacion.arreglar(RV, json.load(open(f"{F}/sm/formats/json/SpaRV1865.json"))["books"]): print("Numeración arreglada:", _c)
 REEMPL = [(r"\bá\b","a"),(r"\bÁ\b","A"),(r"\bé\b","e"),(r"\bó\b","o"),(r"\bú\b","u"),
   (r"\bfué\b","fue"),(r"\bFué\b","Fue"),(r"\bfuí\b","fui"),(r"\bdió\b","dio"),(r"\bDió\b","Dio"),
   (r"\bvió\b","vio"),(r"\bVió\b","Vio"),(r"\bví\b","vi"),(r"\btí\b","ti"),

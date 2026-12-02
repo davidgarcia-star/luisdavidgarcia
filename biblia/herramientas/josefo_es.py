@@ -29,7 +29,7 @@ j(["1reyes.6.1"], ANT, 8, 61, None, "Cuándo se comenzó el templo de Salomón",
   "La Biblia (1 Reyes 6:1) dice 480 años desde la salida de Egipto; Josefo da otra cifra.")
 j(["2reyes.2.11"], ANT, 9, 28, None, "Elías desaparece de entre los hombres",
   "En ese tiempo Elías desapareció de entre los hombres, y nadie supo hasta hoy cómo fue su fin. Dejó como discípulo a Eliseo, como ya dijimos. Sobre Elías y sobre Enoc, que vivió antes del diluvio, está escrito en los libros sagrados que desaparecieron, y nadie conoce su muerte.")
-j(["jonas.2.11"], ANT, 9, 213, None, "Jonás y el monstruo marino",
+j(["jonas.2.10"], ANT, 9, 213, None, "Jonás y el monstruo marino",
   "La tormenta se calmó; y se cuenta que él, tragado por el monstruo marino durante tres días y otras tantas noches, fue arrojado vivo a la orilla del Ponto Euxino, sin ningún daño en su cuerpo.",
   "El Ponto Euxino es el mar Negro. La Biblia solo dice que el pez lo vomitó «en tierra».")
 j(["daniel.9.25"], ANT, 10, 267, 268, "Daniel, profeta que fijaba los tiempos",

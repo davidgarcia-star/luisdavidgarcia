@@ -377,7 +377,7 @@ const guardar = (k,v)=>{ try{ localStorage.setItem("biblia-"+k, v); }catch(e){} 
 const leer = k => { try{ return localStorage.getItem("biblia-"+k); }catch(e){ return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const VD = "2026-12-02-5"; // versión de los datos: cambiarla cada vez que se actualicen (para que la caché del sitio traiga lo nuevo)
+const VD = "2026-12-02-7"; // versión de los datos: cambiarla cada vez que se actualicen (para que la caché del sitio traiga lo nuevo)
 let INDICE = [], CLAVES = {h:{},g:{}}, cache = {}, libro = null, cap = 1;
 let version = leer("version") || "moderno";
 let esHeb = true; // testamento del capítulo que se muestra (true = Antiguo, en hebreo)
@@ -816,6 +816,6 @@ window.Biblia = {
 };
 }
 </script>
-<script src="extras.js?v=2026-12-02-5"></script>
+<script src="extras.js?v=2026-12-02-7"></script>
 </body>
 </html>

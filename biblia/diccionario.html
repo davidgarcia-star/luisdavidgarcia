@@ -77,7 +77,7 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const VD = "2026-12-02-3";
+const VD = "2026-12-02-7";
 const ALEF = "אבגדהוזחטיכלמנסעפצקרשת".split("");
 const GRIEGO = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ".split("");
 const FIN = {"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
@@ -99,9 +99,12 @@ async function cargar(t){
   if(!LEX[t]){
     const r = await fetch("datos/il/lex-"+t+".json?v="+VD);
     const d = await r.json();
-    LEX[t] = Object.entries(d).map(([k,e])=>Object.assign(e,{k}));
+    const todas = Object.entries(d).map(([k,e])=>Object.assign(e,{k}));
+    LEX[t] = todas.filter(e=>!e.x);   // las raíces que no aparecen solas en la Biblia no se listan, pero sí se pueden abrir desde «Origen»
+    LEX[t]._raices = todas;
     LEX[t].forEach(e=>{ e._k = clave(e, t); });
-    LEX[t]._por = Object.fromEntries(LEX[t].map(e=>[e.k,e]));
+    LEX[t]._por = Object.fromEntries(LEX[t]._raices.map(e=>[e.k,e]));
+    LEX[t]._raices.forEach(e=>{ e._k = clave(e, t); });
   }
   return LEX[t];
 }
@@ -167,6 +170,11 @@ $("lista").addEventListener("click", e=>{ const a=e.target.closest("a[data-k]");
 async function irA(k){
   const t = k[0]==="H"?"h":"g"; await cargar(t);
   const e = LEX[t]._por[k]; if(!e) return;
+  if(e.x){ // raíz que no aparece sola en la Biblia: mostrarla sola
+    idioma = t==="g" ? "g" : "h"; document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.l===idioma));
+    $("lista").innerHTML = tarjeta(e).replace('<div class="det">','<div class="det"><span>Raíz que no aparece sola en la Biblia; de ella vienen otras palabras.</span>');
+    $("info").textContent = "Raíz de origen"; $("mas").hidden = true; return;
+  }
   idioma = t==="g" ? "g" : (e.a ? "a" : "h"); letra = e._k[0]; busca=""; $("q").value=""; tipo=""; $("tipo").value="";
   document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.l===idioma));
   abc(); lista = filtrar(); vistos = 0; $("lista").innerHTML="";

@@ -23,6 +23,13 @@ for par in ns["G"].replace("\n", "").split("|"):
     p = par.strip().split(" ", 1)
     if len(p) == 2: GL_G[IL.base_gr(p[0])] = p[1].strip()
 USOS = json.load(open(f"{F}/usos.json", encoding="utf-8"))
+# significados escritos a mano (palabras clave y vocabulario de la Biblia): tienen prioridad sobre los sacados de la alineación
+try:
+    _cl = json.load(open(os.path.join(DATOS, "claves.json"), encoding="utf-8"))
+    ESCRITO = {"H" + k: v["s"] for k, v in _cl.get("h", {}).items() if v.get("s")}
+    ESCRITO.update({"G" + str(v["n"]): v["s"] for v in _cl.get("g", {}).values() if v.get("s") and v.get("n")})
+except Exception:
+    ESCRITO = {}
 VACIAS = set("el la los las lo un una unos unas de del a al en por para con sin y e ni o u que se su sus mi mis tu tus le les me te nos os es".split())
 
 LUGAR = re.compile(r"\b(capital|Palestine|city|town|place|region|district|province|island|river|brook|stream|mountain|mount|hill|valley|desert|wilderness|land|country|sea|lake|well|fountain|spring|village|plain|gate|tower|pool|station|harbor|haven)\b", re.I)
@@ -79,8 +86,10 @@ def main():
                 if len(fila) < 2: continue
                 for w in fila[1]:
                     if w[2] and w[2] not in primera: primera[w[2]] = f"{lid}.{ci+1}.{fila[0]}"
+    todos = {}
     for lang, SD, GL in (("h", SH, GL_H), ("g", SG, GL_G)):
         lex = {}
+        todos[lang] = lex
         for k, d in SD.items():
             if not veces[lang].get(k) and k not in primera: continue
             lema = d.get("lemma", "")
@@ -103,8 +112,14 @@ def main():
             else:
                 sig = GL.get(k) if lang == "h" else GL.get(IL.base_gr(lema))
                 deriv = False
-                if not sig and us: sig = ", ".join(list(dict.fromkeys(us))[:4]); deriv = True
+                if not sig and us:
+                    # solo las traducciones frecuentes (así no se cuelan palabras de una alineación dudosa)
+                    tot = sum(cuenta_l.values()); top = cuenta_l.most_common(1)[0][1]
+                    buenas = [w for w, n in cuenta_l.most_common() if (n >= 2 and n >= 0.2 * top) or (n == top and tot <= 3)]
+                    sig = ", ".join(buenas[:4] if tot > 3 else buenas[:2]); deriv = True
             nota, refs = origen(d, lang == "h")
+            if t not in ("p", "l", "g") and k in ESCRITO:
+                sig = ESCRITO[k]; deriv = False
             e = {"l": lema, "p": pr, "s": sig or ""}
             if t not in ("p", "l", "g") and deriv: e["rv"] = 1
             if nota: e["on"] = nota
@@ -114,8 +129,25 @@ def main():
             if veces[lang].get(k): e["n"] = veces[lang][k]
             if k in primera: e["r"] = primera[k]
             lex[k] = e
+    # raíces citadas como origen que no aparecen solas en la Biblia: se añaden para que el origen siempre se pueda mostrar
+    for _ in range(2):
+        for lang in ("h", "g"):
+            for e in list(todos[lang].values()):
+                for r in e.get("o", []):
+                    t2 = "h" if r.startswith("H") else "g"
+                    if r in todos[t2]: continue
+                    d = (SH if t2 == "h" else SG).get(r)
+                    if not d: continue
+                    lema = d.get("lemma", "")
+                    x = {"l": lema, "p": pronuncia.heb(lema) if t2 == "h" else pronuncia.gr(lema), "s": (GL_H.get(r) if t2 == "h" else GL_G.get(IL.base_gr(lema))) or "", "x": 1}
+                    nota, refs = origen(d, t2 == "h")
+                    if nota: x["on"] = nota
+                    if refs: x["o"] = refs
+                    todos[t2][r] = x
+    for lang in ("h", "g"):
+        lex = todos[lang]
         json.dump(lex, open(os.path.join(DATOS, "il", f"lex-{lang}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-        print(lang, len(lex), sum(1 for e in lex.values() if e["s"]), sum(1 for e in lex.values() if e.get("t") == "p"), sum(1 for e in lex.values() if e.get("t") == "l"), sum(1 for e in lex.values() if e.get("a")))
+        print(lang, len(lex), "con significado:", sum(1 for e in lex.values() if e["s"]), "raíces añadidas:", sum(1 for e in lex.values() if e.get("x")))
 
 if __name__ == "__main__":
     main()
