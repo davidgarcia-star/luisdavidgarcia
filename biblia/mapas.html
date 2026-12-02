@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapas bíblicos: el mapa antiguo y el mapa actual · Biblia Rollo y Códice</title>
-<meta name="description" content="Compara los mapas de la Biblia, de Génesis a Apocalipsis: cada lugar con su nombre antiguo, su nombre actual, el país de hoy y el mapa moderno.">
+<title>Mapas bíblicos: el lugar antiguo y el lugar hoy · Biblia Rollo y Códice</title>
+<meta name="description" content="Mapas de la Biblia de Génesis a Apocalipsis sobre relieve, satélite o mapa actual: cada lugar con su nombre bíblico, su nombre de hoy, el país, la distancia de los viajes y la cita bíblica.">
 <link rel="icon" href="img/logo-miproaa.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+Hebrew:wght@400;600&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
@@ -12,59 +12,107 @@
 <style>
   :root{color-scheme:light dark;--noche:#08132D;--real:#10224A;--oro:#F4B73F;
     --fondo:light-dark(#f6f0e4,#1b1611);--papel:light-dark(#fffaf0,#241d16);--tinta:light-dark(#2b2118,#efe4d2);
-    --suave:light-dark(#6f5f52,#b8a790);--acento:light-dark(#8a3b12,#e7a46c);--dorado:light-dark(#8f6510,#e0b85e);--linea:light-dark(#e3d6bf,#3a3026);--resalte:light-dark(#fbe7b5,#4a3a1c)}
+    --suave:light-dark(#6f5f52,#b8a790);--acento:light-dark(#8a3b12,#e7a46c);--dorado:light-dark(#8f6510,#e0b85e);--linea:light-dark(#e3d6bf,#3a3026);
+    --chip:light-dark(#f3e7cf,#30271d);--resalte:light-dark(#fbe7b5,#4a3a1c);--era:#8a3b12}
   *{box-sizing:border-box;min-width:0}
-  body{margin:0;background:var(--fondo);color:var(--tinta);font:18px/1.5 "Newsreader",Georgia,serif}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.5 "Newsreader",Georgia,serif}
   a{color:var(--acento)}
-  button,input,select{font:inherit;font-size:16px;border:1px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta);padding:8px 12px;min-height:44px}
+  button,input,select{font:inherit;font-size:15px;border:1px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta);padding:7px 12px;min-height:42px}
   button{cursor:pointer}
   :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
-  header{background:radial-gradient(70% 120% at 50% 0%,#1a3266,var(--real) 45%,var(--noche));color:#f7ecd4;padding:18px max(4vw,14px) 22px;text-align:center;position:relative}
-  header .volver{position:absolute;left:max(3vw,10px);top:14px;color:#f7ecd4;text-decoration:none;border:1px solid #ffffff40;border-radius:10px;padding:6px 12px;font-size:15px}
-  h1{margin:26px 0 4px;font:600 clamp(26px,5vw,48px)/1.1 "Cinzel",serif;letter-spacing:.05em;background:url(img/oro.jpg) 50% 40%/cover,#d6a64a;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px #0008)}
-  header p{margin:4px auto 0;max-width:820px;color:#e9d9b6;font-style:italic}
-  .barra{background:var(--papel);border-bottom:1px solid var(--linea);padding:10px max(3vw,10px);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-  #mapa{max-width:440px;flex:1 1 300px}
-  #buscar{flex:1 1 220px;max-width:340px}
-  .vista{display:none;border:1px solid var(--linea);border-radius:12px;overflow:hidden}
-  .vista button{border:none;border-radius:0;font-weight:600}
-  .vista button[aria-pressed=true]{background:var(--acento);color:#fff}
-  .info{max-width:1200px;margin:10px auto 0;padding:0 max(3vw,10px);color:var(--suave);font-size:16px;text-align:center}
-  .mapas{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:1400px;margin:10px auto;padding:0 max(2vw,8px)}
-  .marco{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--linea);box-shadow:0 8px 24px #0002}
-  .marco h2{position:absolute;z-index:500;top:8px;left:50%;transform:translateX(-50%);margin:0;padding:4px 14px;border-radius:999px;font:700 15px "Cinzel",serif;letter-spacing:.05em;white-space:nowrap;pointer-events:none}
-  .ant h2{background:#f3e3bf;color:#5a3610;border:1px solid #b88b4a}
-  .act h2{background:#10224A;color:#F4B73F}
-  .m{height:min(66vh,620px);background:#e9dcc0}
-  .ant .leaflet-tile-pane{filter:sepia(.8) saturate(.55) hue-rotate(-8deg) contrast(1.02) brightness(1.02)}
-  .ant .m::after{content:"";position:absolute;inset:0;z-index:450;pointer-events:none;box-shadow:inset 0 0 90px rgba(120,80,30,.55);
-    background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(110,70,25,.25))}
-  .et{background:transparent;border:none;box-shadow:none;padding:0;font-weight:700;white-space:nowrap}
-  .et::before{display:none}
-  .et-ant{font:700 14px "Cinzel",serif;color:#4a2a0a;text-shadow:0 0 3px #f6e8c8,0 0 6px #f6e8c8,0 0 2px #f6e8c8}
-  .et-act{font:600 13px system-ui,sans-serif;color:#10224A;text-shadow:0 0 3px #fff,0 0 5px #fff,0 0 2px #fff}
-  .num{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#8a3b12;color:#fff;font:700 12px system-ui,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px #0006}
-  .act .num{background:#10224A}
-  .leaflet-popup-content{font:16px/1.45 "Newsreader",serif}
-  .leaflet-popup-content b{color:#8a3b12}
-  .pop-o{font:600 18px "Noto Serif Hebrew","Noto Serif",serif;color:#8f6510}
-  table{width:100%;border-collapse:collapse;background:var(--papel);border-radius:14px;overflow:hidden;font-size:16px}
-  th,td{padding:8px 10px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
-  th{background:var(--real);color:#F4B73F;font:700 14px "Cinzel",serif;letter-spacing:.03em;position:sticky;top:0}
+  header{background:radial-gradient(70% 140% at 50% 0%,#1a3266,var(--real) 45%,var(--noche));color:#f7ecd4;padding:12px max(3vw,12px) 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header .volver{color:#f7ecd4;text-decoration:none;border:1px solid #ffffff40;border-radius:10px;padding:6px 12px;font-size:15px}
+  h1{margin:0;font:600 clamp(22px,3.4vw,34px)/1.1 "Cinzel",serif;letter-spacing:.05em;background:url(img/oro.jpg) 50% 40%/cover,#d6a64a;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px #0008)}
+  header p{margin:0;flex:1 1 320px;color:#e9d9b6;font-style:italic;font-size:15px}
+  .app{display:grid;grid-template-columns:330px 1fr;gap:0;min-height:calc(100vh - 70px)}
+  aside{background:var(--papel);border-right:1px solid var(--linea);padding:12px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 70px);position:sticky;top:0;overflow:auto}
+  #buscar{width:100%}
+  .eras{display:flex;flex-wrap:wrap;gap:5px}
+  .eras button{min-height:32px;padding:2px 10px;border-radius:999px;font-size:13px;background:var(--chip)}
+  .eras button[aria-pressed=true]{background:var(--real);color:var(--oro);border-color:var(--real)}
+  .lista-mapas{display:flex;flex-direction:column;gap:6px}
+  .lista-mapas button{text-align:left;display:grid;grid-template-columns:6px 1fr;gap:10px;padding:8px 10px;border-radius:12px;min-height:0;background:var(--fondo)}
+  .lista-mapas button .bar{border-radius:3px;background:var(--c)}
+  .lista-mapas button b{display:block;font-size:16px;line-height:1.25}
+  .lista-mapas button small{color:var(--suave);font-size:13px}
+  .lista-mapas button[aria-current=true]{background:var(--resalte);border-color:var(--oro);box-shadow:0 2px 8px #0002}
+  .lista-mapas h3{margin:8px 0 0;font:700 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+  main{padding:12px max(1.5vw,8px) 40px;display:flex;flex-direction:column;gap:12px}
+  .mapas{display:grid;grid-template-columns:1fr;gap:10px}
+  body.comparar .mapas{grid-template-columns:1fr 1fr}
+  .marco{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--linea);box-shadow:0 10px 28px #0003;background:#d9cfb8}
+  .m{height:min(72vh,700px)}
+  body.comparar .m{height:min(66vh,620px)}
+  .marco .rotulo{position:absolute;z-index:500;bottom:26px;left:10px;margin:0;padding:4px 14px;border-radius:999px;font:700 14px "Cinzel",serif;letter-spacing:.05em;white-space:nowrap;pointer-events:none;box-shadow:0 2px 8px #0003}
+  .rotulo.ant{background:#f3e3bf;color:#5a3610;border:1px solid #b88b4a}
+  .rotulo.act{background:#10224A;color:#F4B73F}
+  #marcoB{display:none} body.comparar #marcoB{display:block}
+  body:not(.comparar) .rotulo{display:none}
+  .sepia .leaflet-tile-pane{filter:sepia(.75) saturate(.6) hue-rotate(-10deg) contrast(1.04) brightness(1.03)}
+  .sepia .m::after{content:"";position:absolute;inset:0;z-index:450;pointer-events:none;box-shadow:inset 0 0 110px rgba(120,80,30,.5)}
+  /* controles sobre el mapa */
+  .ctrl{background:color-mix(in srgb,var(--papel) 92%,transparent);backdrop-filter:blur(6px);border-radius:12px;box-shadow:0 2px 12px #0004;padding:6px;display:flex;flex-direction:column;gap:6px;font:14px system-ui,sans-serif}
+  .ctrl .grupo{display:flex;border:1px solid var(--linea);border-radius:9px;overflow:hidden}
+  .ctrl .grupo button{border:none;border-radius:0;min-height:34px;padding:4px 9px;font:600 13px system-ui,sans-serif;background:transparent}
+  .ctrl .grupo button[aria-pressed=true]{background:var(--acento);color:#fff}
+  .ctrl select,.ctrl>button{min-height:34px;padding:4px 8px;font:600 13px system-ui,sans-serif}
+  body.comparar .ctrl .solo1{display:none}
+  .ctrl small{color:var(--suave);font-size:11px;text-transform:uppercase;letter-spacing:.06em;padding-left:2px}
+  /* etiquetas */
+  .leaflet-tooltip.et{background:transparent;border:none;box-shadow:none;padding:0;white-space:nowrap}
+  .leaflet-tooltip.et::before{display:none}
+  .et .b{display:block;font:700 15px "Cinzel",serif;color:#3d220a;text-shadow:0 0 3px #fff6e0,0 0 6px #fff6e0,0 0 2px #fff6e0,0 0 9px #fff6e0}
+  .et .h{display:block;font:600 12.5px system-ui,sans-serif;color:#10224A;text-shadow:0 0 3px #fff,0 0 5px #fff,0 0 2px #fff}
+  .et.solo-h .h{font-size:14px}
+  .oscuro .et .b{color:#fff3d6;text-shadow:0 0 3px #000,0 0 6px #000,0 0 2px #000}
+  .oscuro .et .h{color:#ffe08a;text-shadow:0 0 3px #000,0 0 5px #000}
+  .num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--era);color:#fff;font:700 13px system-ui,sans-serif;border:2.5px solid #fff;box-shadow:0 2px 6px #0007;transition:transform .2s}
+  .num.activo{transform:scale(1.35);background:#F4B73F;color:#1c1405}
+  .flechita{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid var(--era);filter:drop-shadow(0 0 2px #fff)}
+  .viajero{font-size:26px;filter:drop-shadow(0 2px 3px #0008)}
+  .ruta-anim{stroke-dasharray:10 8;animation:fluir 1.4s linear infinite}
+  @keyframes fluir{to{stroke-dashoffset:-18}}
+  .leaflet-popup-content{font:16px/1.45 "Newsreader",serif;margin:12px 14px}
+  .pop-t{font:700 18px "Cinzel",serif;color:#8a3b12}
+  .pop-o{font:600 19px "Noto Serif Hebrew","Noto Serif",serif;color:#8f6510}
+  .pop-hoy{background:#10224A;color:#F4B73F;border-radius:8px;padding:4px 8px;margin:6px 0;font:600 14px system-ui,sans-serif}
+  .seg{font-size:13px;color:var(--suave)}
+  .seg.s3{color:#2d6a2d}.seg.s2{color:#9a6a00}.seg.s1{color:#a33}
+  /* panel de información */
+  .tarjeta{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:14px 18px;box-shadow:0 4px 14px #0001}
+  .tarjeta h2{margin:0;font:700 clamp(20px,2.6vw,28px) "Cinzel",serif;color:var(--dorado)}
+  .tarjeta .ref{color:var(--suave);font-style:italic}
+  .tarjeta .desc{margin:6px 0 0}
+  .resumen{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+  .resumen span{background:var(--chip);border-radius:999px;padding:3px 12px;font-size:14px}
+  .resumen button{border-radius:999px;background:var(--acento);color:#fff;border:none;font-weight:600}
+  .paradas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+  .paradas li button{width:100%;text-align:left;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--papel);border-radius:12px;padding:8px 10px;min-height:0}
+  .paradas li button.activo{background:var(--resalte);border-color:var(--oro)}
+  .paradas .n{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--era);color:#fff;font:700 13px system-ui,sans-serif}
+  .paradas b{font-size:16px}
+  .paradas .hoy{display:block;font-size:14px}
+  .paradas .km{display:block;font-size:12.5px;color:var(--suave)}
+  .tabla-todos{max-height:520px;overflow:auto;border:1px solid var(--linea);border-radius:12px}
+  table{width:100%;border-collapse:collapse;background:var(--papel);font-size:15px}
+  th,td{padding:7px 10px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+  th{background:var(--real);color:#F4B73F;font:700 13px "Cinzel",serif;letter-spacing:.03em;position:sticky;top:0;z-index:1}
   tr:hover td{background:var(--resalte)}
   td .o{font-family:"Noto Serif Hebrew","Noto Serif",serif;color:var(--dorado)}
   td button{border:none;background:none;padding:0;min-height:0;color:var(--acento);text-decoration:underline;font-size:inherit;text-align:left}
-  .tabla{max-width:1200px;margin:16px auto 50px;padding:0 max(2vw,8px)}
-  .tabla h3{font:700 22px "Cinzel",serif;color:var(--dorado);text-align:center;margin:10px 0}
-  .seg{font-size:13px;color:var(--suave)}
-  .nota{font-size:14px;color:var(--suave);text-align:center;max-width:960px;margin:0 auto 40px;padding:0 14px}
-  @media(max-width:820px){
-    .mapas{grid-template-columns:1fr}
-    .m{height:46vh}
-    .vista{display:inline-flex}
-    body.solo-ant .act, body.solo-act .ant{display:none}
-    body.solo-ant .ant .m, body.solo-act .act .m{height:64vh}
-    table{font-size:15px} .ocultar-cel{display:none}
+  .nota{font-size:13.5px;color:var(--suave);max-width:1000px}
+  .leyenda{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--suave)}
+  .leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .marco:fullscreen .m{height:100vh}
+  @media(max-width:960px){
+    .app{grid-template-columns:1fr}
+    aside{position:static;max-height:none;border-right:none;border-bottom:1px solid var(--linea)}
+    .lista-mapas{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+    .lista-mapas h3{display:none}
+    .lista-mapas button{flex:0 0 230px}
+    body.comparar .mapas{grid-template-columns:1fr}
+    .m,body.comparar .m{height:58vh}
+    .ocultar-cel{display:none}
   }
 </style>
 </head>
@@ -72,144 +120,305 @@
 <header>
   <a class="volver" href="./">← Biblia</a>
   <h1>Mapas bíblicos</h1>
-  <p>Compara cada lugar de la Biblia en dos mapas: a la izquierda, el mapa antiguo con su nombre bíblico; a la derecha, el mapa de hoy con su nombre actual y el país donde está. Los dos mapas se mueven juntos.</p>
+  <p>Cada lugar de la Biblia en su posición real: su nombre bíblico, su nombre de hoy y el país donde está. Elige un mapa, el fondo (relieve, satélite o mapa actual) y recorre los viajes paso a paso.</p>
 </header>
-<div class="barra">
-  <select id="mapa" aria-label="Elegir mapa"></select>
-  <input id="buscar" type="search" list="lugaresLista" placeholder="Buscar un lugar: Betel, Éfeso…" aria-label="Buscar un lugar">
-  <datalist id="lugaresLista"></datalist>
-  <div class="vista" role="group" aria-label="Qué mapa ver">
-    <button data-v="" aria-pressed="true">Comparar</button><button data-v="solo-ant" aria-pressed="false">Antiguo</button><button data-v="solo-act" aria-pressed="false">Actual</button>
-  </div>
+<div class="app">
+  <aside>
+    <input id="buscar" type="search" list="lugaresLista" placeholder="Buscar un lugar: Betel, Éfeso, Nazaret…" aria-label="Buscar un lugar" autocomplete="off">
+    <datalist id="lugaresLista"></datalist>
+    <div class="eras" id="eras" role="group" aria-label="Época"></div>
+    <div class="lista-mapas" id="listaMapas"></div>
+  </aside>
+  <main>
+    <div class="mapas">
+      <div class="marco" id="marcoA"><p class="rotulo ant">📜 Nombre bíblico</p><div class="m" id="mA"></div></div>
+      <div class="marco" id="marcoB"><p class="rotulo act">🌍 Nombre de hoy</p><div class="m" id="mB"></div></div>
+    </div>
+    <div class="tarjeta" id="tarjeta"></div>
+    <ol class="paradas" id="paradas"></ol>
+    <div id="todos"></div>
+    <p class="nota">Fuentes: identificación de los lugares según <i>OpenBible.info Bible Geocoding Data</i> (CC BY 4.0), basada en atlas académicos y excavaciones; cada lugar indica qué tan segura es la identificación (<span class="seg s3">segura</span>, <span class="seg s2">probable</span> o <span class="seg s1">posible</span>). Personas y lugares cotejados con TIPNR de STEPBible.org (CC BY 4.0). País de hoy según Natural Earth. Nombres bíblicos en español según la Reina-Valera. Fondos: relieve y satélite © Esri (fuentes: Esri, USGS, NOAA, Maxar, Earthstar Geographics); mapa actual © OpenStreetMap y © CARTO. Algunos lugares no tienen ubicación segura (por ejemplo el Edén o el monte Sinaí): se muestran como «posible» o «probable».</p>
+  </main>
 </div>
-<p class="info" id="desc"></p>
-<div class="mapas">
-  <div class="marco ant"><h2>Mapa antiguo</h2><div class="m" id="mAnt"></div></div>
-  <div class="marco act"><h2>Mapa actual</h2><div class="m" id="mAct"></div></div>
-</div>
-<section class="tabla">
-  <h3 id="tTabla">Nombre antiguo y nombre actual</h3>
-  <table><thead><tr><th>#</th><th>Nombre en la Biblia</th><th class="ocultar-cel">Original</th><th>Nombre actual</th><th>País hoy</th><th class="ocultar-cel">Primera mención</th></tr></thead><tbody id="filas"></tbody></table>
-</section>
-<p class="nota">Fuentes: <i>OpenBible.info Bible Geocoding Data</i> (CC BY 4.0) para las identificaciones de los lugares; mapas © OpenStreetMap y © CARTO; países según Natural Earth. Nombres en español según la Reina-Valera. Algunos lugares tienen una ubicación probable o discutida (por ejemplo el Edén o el monte Sinaí); en la tabla se indica qué tan segura es la identificación.</p>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const VD = "2026-12-02-7";
-// Mapas destacados, de Génesis a Apocalipsis. ruta = se unen con una línea en ese orden.
+const VD = "2026-12-02-8";
+const ERAS = {
+  o:{n:"Orígenes", c:"#7a5c2e"}, p:{n:"Patriarcas", c:"#9b4a14"}, e:{n:"Éxodo y conquista", c:"#b5651d"},
+  r:{n:"Jueces y reyes", c:"#7b2d5e"}, x:{n:"Profetas y exilio", c:"#3f5f8a"}, j:{n:"Jesús", c:"#1f6f5c"}, i:{n:"La iglesia", c:"#2c4a9a"}, t:{n:"Todos", c:"#555"}
+};
+// Mapas de Génesis a Apocalipsis. ruta = viaje en ese orden (se une con línea y flechas).
 const MAPAS = [
-  {t:"El Edén y sus ríos", ref:"Génesis 2:8-14", d:"La Biblia nombra cuatro ríos que salían del Edén. Hoy se conocen el Tigris y el Éufrates; la ubicación del Edén y de los otros dos ríos es incierta.", l:["Eden 1","Pishon","Gihon 1","Tigris","Euphrates"]},
-  {t:"Del arca a la torre de Babel", ref:"Génesis 8–11", d:"El arca se detuvo en los montes de Ararat; después los hombres se reunieron en la llanura de Sinar.", l:["Ararat","Shinar","Babylon 1","Ur 1","Nineveh"]},
-  {t:"El viaje de Abraham", ref:"Génesis 11–22", ruta:true, d:"De Ur de los caldeos a Harán, y de allí a la tierra prometida, Egipto y de vuelta a Canaán.", l:["Ur 1","Haran","Shechem","Bethel 1","Ai 1","Egypt","Bethel 1","Hebron","Gerar","Beersheba 1","Moriah"]},
-  {t:"Jacob y José", ref:"Génesis 28–50", ruta:true, d:"Jacob huye a Harán, vuelve a Canaán; José es vendido en Dotán y llevado a Egipto, donde Israel se establece en Gosén.", l:["Beersheba 1","Bethel 1","Haran","Penuel","Succoth 1","Shechem","Bethlehem 1","Hebron","Dothan","Goshen 1"]},
-  {t:"El Éxodo", ref:"Éxodo 12 – Josué 3", ruta:true, d:"La salida de Egipto, el paso del mar Rojo, el monte Sinaí, los años en el desierto y la llegada frente a Jericó. Varias etapas tienen ubicación probable.", l:["Rameses","Succoth 2","Etham","Pi-hahiroth","Red Sea 1","Marah","Elim","Rephidim","Mount Sinai","Kadesh-barnea","Mount Nebo","Jericho 1"]},
-  {t:"La conquista de Canaán", ref:"Josué", d:"Las principales ciudades de la conquista y el reparto de la tierra entre las tribus.", l:["Gilgal 1","Jericho 1","Ai 1","Gibeon","Lachish","Hebron","Hazor 1","Megiddo","Shechem","Shiloh"]},
-  {t:"Jueces, Rut y Samuel", ref:"Jueces – 1 Samuel", d:"Lugares del tiempo de los jueces, la historia de Rut y los días de Samuel y Saúl.", l:["Shiloh","Ramah","Bethlehem 1","Gibeah","Mizpah","Gath 1","Ashdod","Ekron","Gaza","Endor","Mount Gilboa"]},
-  {t:"El reino de David y Salomón", ref:"2 Samuel – 1 Reyes 11", d:"Desde Hebrón y Jerusalén, el reino unido llegó de Dan a Beerseba y hasta Ezión-geber en el mar Rojo.", l:["Hebron","Jerusalem","Bethlehem 1","Gath 1","Rabbah 1","Damascus","Tyre","Megiddo","Hazor 1","Gezer","Dan","Beersheba 1","Ezion-geber"]},
-  {t:"Reino dividido: Israel (norte) y Judá (sur)", ref:"1 Reyes 12 – 2 Reyes 17", d:"Las capitales y santuarios del reino del norte (Samaria, Siquem, Tirsa, Betel, Dan) y del reino del sur (Jerusalén).", l:["Samaria 1","Shechem","Tirzah","Bethel 1","Dan","Jezreel 2","Megiddo","Jerusalem","Lachish","Hebron","Beersheba 1"]},
-  {t:"Elías y Eliseo", ref:"1 Reyes 17 – 2 Reyes 13", d:"El arroyo de Querit, Sarepta, el monte Carmelo, el Horeb y los viajes de Eliseo.", l:["Cherith","Zarephath","Mount Carmel","Jezreel 2","Mount Horeb","Jericho 1","Jordan","Shunem","Dothan","Samaria 1","Damascus"]},
-  {t:"Asiria, Babilonia y Persia: el exilio", ref:"2 Reyes 17–25; Esdras; Ester; Daniel", d:"Samaria cayó ante Asiria (722 a. C.) y Jerusalén ante Babilonia (586 a. C.); los persas permitieron el regreso.", l:["Samaria 1","Nineveh","Babylon 1","Susa","Jerusalem","Haran","Damascus"]},
-  {t:"La vida de Jesús", ref:"Mateo – Juan", d:"Desde Belén y Nazaret, el ministerio en Galilea, el viaje a Jerusalén, la cruz y la resurrección.", l:["Bethlehem 1","Nazareth","Cana","Capernaum","Bethsaida 1","Sea of Galilee","Nain","Caesarea Philippi","Sychar","Jericho 1","Bethany 1","Jerusalem","Gethsemane","Golgotha","Emmaus","Jordan"]},
-  {t:"Primer viaje de Pablo", ref:"Hechos 13–14", ruta:true, d:"Pablo y Bernabé salen de Antioquía de Siria hacia Chipre y Asia Menor.", l:["Antioch 1","Seleucia","Salamis","Paphos","Perga","Antioch 2","Iconium","Lystra","Derbe","Lystra","Iconium","Antioch 2","Perga","Attalia","Antioch 1"]},
-  {t:"Segundo viaje de Pablo", ref:"Hechos 15:36 – 18:22", ruta:true, d:"El evangelio llega a Europa: Filipos, Tesalónica, Berea, Atenas y Corinto.", l:["Antioch 1","Tarsus","Derbe","Lystra","Iconium","Troas","Neapolis","Philippi","Amphipolis","Apollonia","Thessalonica","Berea","Athens","Corinth","Cenchreae","Ephesus","Caesarea","Jerusalem","Antioch 1"]},
-  {t:"Tercer viaje de Pablo", ref:"Hechos 18:23 – 21:17", ruta:true, d:"Tres años en Éfeso, visita a Macedonia y Grecia, y regreso a Jerusalén.", l:["Antioch 1","Ephesus","Philippi","Corinth","Philippi","Troas","Assos","Mitylene","Miletus","Rhodes 1","Tyre","Ptolemais","Caesarea","Jerusalem"]},
-  {t:"Viaje de Pablo a Roma", ref:"Hechos 27–28", ruta:true, d:"Preso, Pablo viaja por mar; naufraga en Malta y llega a Roma.", l:["Caesarea","Sidon","Myra","Fair Havens","Malta","Syracuse","Rhegium","Puteoli","Rome"]},
-  {t:"Las siete iglesias del Apocalipsis", ref:"Apocalipsis 1–3", d:"Juan recibió la revelación en la isla de Patmos y escribió a siete iglesias de Asia.", l:["Patmos","Ephesus","Smyrna","Pergamum","Thyatira","Sardis","Philadelphia","Laodicea"]},
-  {t:"Todos los lugares de la Biblia", todos:true, d:"Todos los lugares identificados de la Biblia. Toca un punto para ver su nombre antiguo y el actual, o búscalo arriba."}
+  {e:"o", t:"El Edén y sus ríos", ref:"Génesis 2:8-14", d:"La Biblia nombra cuatro ríos que salían del Edén. Hoy se conocen el Tigris y el Éufrates; la ubicación del Edén y de los otros dos ríos es incierta (identificación «posible»).", l:["Eden 1","Pishon","Gihon 1","Tigris","Euphrates"]},
+  {e:"o", t:"Del arca a la torre de Babel", ref:"Génesis 8–11", d:"El arca se detuvo en los montes de Ararat; después los hombres se reunieron en la llanura de Sinar, donde se edificó Babel.", l:["Ararat","Shinar","Babylon 1","Ur 1","Nineveh"]},
+  {e:"p", t:"El viaje de Abraham", ref:"Génesis 11–22", ruta:true, d:"De Ur de los caldeos a Harán, y de allí a la tierra prometida, Egipto y de vuelta a Canaán.", l:["Ur 1","Haran","Shechem","Bethel 1","Ai 1","Egypt","Bethel 1","Hebron","Gerar","Beersheba 1","Moriah"]},
+  {e:"p", t:"Jacob y José", ref:"Génesis 28–50", ruta:true, d:"Jacob huye a Harán y vuelve a Canaán; José es vendido en Dotán y llevado a Egipto, donde Israel se establece en Gosén.", l:["Beersheba 1","Bethel 1","Haran","Penuel","Succoth 1","Shechem","Bethlehem 1","Hebron","Dothan","Goshen 1"]},
+  {e:"e", t:"El Éxodo", ref:"Éxodo 12 – Josué 3", ruta:true, d:"La salida de Egipto, el paso del mar Rojo, el monte Sinaí, los años en el desierto y la llegada frente a Jericó. Varias etapas tienen ubicación solo probable.", l:["Rameses","Succoth 2","Etham","Pi-hahiroth","Red Sea 1","Marah","Elim","Rephidim","Mount Sinai","Kadesh-barnea","Mount Nebo","Jericho 1"]},
+  {e:"e", t:"La conquista de Canaán", ref:"Josué", d:"Las principales ciudades de la conquista y el reparto de la tierra entre las tribus.", l:["Gilgal 1","Jericho 1","Ai 1","Gibeon","Lachish","Hebron","Hazor 1","Megiddo","Shechem","Shiloh"]},
+  {e:"r", t:"Jueces, Rut y Samuel", ref:"Jueces – 1 Samuel", d:"Lugares del tiempo de los jueces, la historia de Rut y los días de Samuel y Saúl.", l:["Shiloh","Ramah 1","Bethlehem 1","Gibeah 1","Mizpah 3","Gath 1","Ashdod","Ekron","Gaza","En-dor","Mount Gilboa"]},
+  {e:"r", t:"El reino de David y Salomón", ref:"2 Samuel – 1 Reyes 11", d:"Desde Hebrón y Jerusalén, el reino unido llegó de Dan a Beerseba y hasta Ezión-geber, junto al mar Rojo.", l:["Hebron","Jerusalem","Bethlehem 1","Gath 1","Rabbah 1","Damascus","Tyre","Megiddo","Hazor 1","Gezer","Dan","Beersheba 1","Ezion-geber"]},
+  {e:"r", t:"Reino dividido: Israel y Judá", ref:"1 Reyes 12 – 2 Reyes 17", d:"Capitales y santuarios del reino del norte (Samaria, Siquem, Tirsa, Betel, Dan) y del reino del sur (Jerusalén).", l:["Samaria 1","Shechem","Tirzah","Bethel 1","Dan","Jezreel 2","Megiddo","Jerusalem","Lachish","Hebron","Beersheba 1"]},
+  {e:"x", t:"Elías y Eliseo", ref:"1 Reyes 17 – 2 Reyes 13", d:"El arroyo de Querit, Sarepta, el monte Carmelo, el Horeb y los viajes de Eliseo.", l:["Cherith","Zarephath","Mount Carmel","Jezreel 2","Mount Horeb","Jericho 1","Jordan","Shunem","Dothan","Samaria 1","Damascus"]},
+  {e:"x", t:"Asiria, Babilonia y Persia: el exilio", ref:"2 Reyes 17–25; Esdras; Ester; Daniel", d:"Samaria cayó ante Asiria (722 a. C.) y Jerusalén ante Babilonia (586 a. C.); los persas permitieron el regreso (538 a. C.).", l:["Samaria 1","Nineveh","Babylon 1","Susa","Jerusalem","Haran","Damascus"]},
+  {e:"j", t:"La vida de Jesús", ref:"Mateo – Juan", d:"Desde Belén y Nazaret, el ministerio en Galilea, el viaje a Jerusalén, la cruz y la resurrección.", l:["Bethlehem 1","Nazareth","Cana","Capernaum","Bethsaida 1","Sea of Galilee","Nain","Caesarea Philippi","Sychar","Jericho 1","Bethany 1","Jerusalem","Gethsemane","Golgotha","Emmaus","Jordan"]},
+  {e:"i", t:"Primer viaje de Pablo", ref:"Hechos 13–14", ruta:true, d:"Pablo y Bernabé salen de Antioquía de Siria hacia Chipre y Asia Menor, y regresan.", l:["Antioch 1","Seleucia","Salamis","Paphos","Perga","Antioch 2","Iconium","Lystra","Derbe","Lystra","Iconium","Antioch 2","Perga","Attalia","Antioch 1"]},
+  {e:"i", t:"Segundo viaje de Pablo", ref:"Hechos 15:36 – 18:22", ruta:true, d:"El evangelio llega a Europa: Filipos, Tesalónica, Berea, Atenas y Corinto.", l:["Antioch 1","Tarsus","Derbe","Lystra","Iconium","Troas","Neapolis","Philippi","Amphipolis","Apollonia","Thessalonica","Berea","Athens","Corinth","Cenchreae","Ephesus","Caesarea","Jerusalem","Antioch 1"]},
+  {e:"i", t:"Tercer viaje de Pablo", ref:"Hechos 18:23 – 21:17", ruta:true, d:"Tres años en Éfeso, visita a Macedonia y Grecia, y regreso a Jerusalén.", l:["Antioch 1","Ephesus","Philippi","Corinth","Philippi","Troas","Assos","Mitylene","Miletus","Rhodes 1","Tyre","Ptolemais","Caesarea","Jerusalem"]},
+  {e:"i", t:"Viaje de Pablo a Roma", ref:"Hechos 27–28", ruta:true, d:"Preso, Pablo viaja por mar; naufraga en Malta y llega a Roma.", l:["Caesarea","Sidon","Myra","Fair Havens","Malta","Syracuse","Rhegium","Puteoli","Rome"]},
+  {e:"i", t:"Las siete iglesias del Apocalipsis", ref:"Apocalipsis 1–3", d:"Juan recibió la revelación en la isla de Patmos y escribió a siete iglesias de Asia, en el orden en que un mensajero las recorrería.", ruta:true, l:["Patmos","Ephesus","Smyrna","Pergamum","Thyatira","Sardis","Philadelphia","Laodicea"]},
+  {e:"t", t:"Todos los lugares de la Biblia", todos:true, d:"Todos los lugares identificados de la Biblia. Acerca el mapa para ver los nombres; toca un punto para ver su nombre antiguo y el de hoy."}
 ];
-let L = [], LIBROS = {}, capas = [], porNombre = {};
-if(!window.L){
-  document.querySelector(".mapas").innerHTML = '<p class="info">No se pudieron cargar los mapas (revisa tu conexión a internet). La tabla de nombres sí está disponible abajo.</p>';
-  window.L = null;
+const FONDOS = {
+  relieve: {n:"Relieve antiguo", url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}", max:13, atr:"Relieve © Esri (Esri, USGS, NOAA)", sepia:true},
+  satelite:{n:"Satélite", url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", max:18, atr:"Imagen © Esri, Maxar, Earthstar Geographics", oscuro:true},
+  fisico: {n:"Tierra y mar", url:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", max:18, atr:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/">CARTO</a>', sepia:true},
+  actual: {n:"Mapa actual", url:"https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", max:18, atr:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/">CARTO</a>'}
+};
+const SEG = {3:"identificación segura", 2:"identificación probable", 1:"identificación posible"};
+let L = [], LIBROS = {}, porNombre = {}, actual = 0, era = "", fondo = "relieve", nombres = "ambos", capas = [], marcas = [], puntosRuta = [], unicos = [], animando = null;
+try{ fondo = localStorage.getItem("mapa-fondo") || fondo; nombres = localStorage.getItem("mapa-nombres") || nombres; }catch(e){}
+
+if(!window.L){ document.querySelector(".mapas").innerHTML = '<p class="tarjeta">No se pudieron cargar los mapas (revisa tu conexión a internet). La lista de lugares sí está disponible abajo.</p>'; }
+const LL = window.L;
+function crearMapa(id){
+  const m = LL.map(id, {zoomSnap:.25, worldCopyJump:true, zoomControl:true, preferCanvas:false}).setView([31.8,35.2], 7);
+  m._fondo = null; return m;
 }
-const ant = window.L && L_mapa("mAnt", "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png", '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · © <a href="https://carto.com/">CARTO</a>');
-const act = window.L && L_mapa("mAct", "https://tile.openstreetmap.org/{z}/{x}/{y}.png", '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>');
-function L_mapa(id, url, atr){
-  const m = window.L.map(id, {zoomSnap:.25, worldCopyJump:true}).setView([31.8,35.2], 7);
-  window.L.tileLayer(url, {maxZoom:17, subdomains:"abcd", attribution:atr}).addTo(m);
-  return m;
+const A = LL && crearMapa("mA"), B = LL && crearMapa("mB");
+function ponerFondo(m, clave){
+  const f = FONDOS[clave];
+  if(m._fondo) m._fondo.remove();
+  m._fondo = LL.tileLayer(f.url, {maxNativeZoom:f.max, maxZoom:18, subdomains:"abcd", attribution:f.atr, crossOrigin:true}).addTo(m);
+  const marco = m.getContainer().closest(".marco");
+  marco.classList.toggle("sepia", !!f.sepia); marco.classList.toggle("oscuro", !!f.oscuro);
 }
 let moviendo = false;
-function sincronizar(a, b){ a.on("move zoom", ()=>{ if(moviendo) return; moviendo = true; b.setView(a.getCenter(), a.getZoom(), {animate:false}); moviendo = false; }); }
-if(ant){ sincronizar(ant, act); sincronizar(act, ant); }
+function sincronizar(a, b){ a.on("move zoom", ()=>{ if(moviendo || !document.body.classList.contains("comparar")) return; moviendo = true; b.setView(a.getCenter(), a.getZoom(), {animate:false}); moviendo = false; }); }
+if(A){ sincronizar(A, B); sincronizar(B, A); A.on("zoomend moveend", programarDespeje); B.on("zoomend moveend", programarDespeje); addEventListener("resize", programarDespeje); }
+
+/* ---------- controles sobre el mapa ---------- */
+if(A){
+  const Ctrl = LL.Control.extend({ onAdd(){
+    const d = LL.DomUtil.create("div","ctrl");
+    d.innerHTML = `<small class="solo1">Fondo</small><select class="solo1" id="cFondo" aria-label="Fondo del mapa">${Object.entries(FONDOS).map(([k,f])=>`<option value="${k}">${f.n}</option>`).join("")}</select>
+      <small class="solo1">Nombres</small><div class="grupo solo1" id="cNombres"><button data-v="biblico">Bíblico</button><button data-v="hoy">Hoy</button><button data-v="ambos">Ambos</button></div>
+      <button id="cComparar" aria-pressed="false">⇆ Comparar lado a lado</button>
+      <button id="cPantalla">⛶ Pantalla completa</button>`;
+    LL.DomEvent.disableClickPropagation(d); LL.DomEvent.disableScrollPropagation(d);
+    return d;
+  }});
+  new Ctrl({position:"topright"}).addTo(A);
+}
+
+function km(a, b){ const R=6371, r=x=>x*Math.PI/180, dLa=r(b.lat-a.lat), dLo=r(b.lon-a.lon);
+  const h = Math.sin(dLa/2)**2 + Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+function rumbo(a, b){ const r=x=>x*Math.PI/180, y=Math.sin(r(b.lon-a.lon))*Math.cos(r(b.lat)), x=Math.cos(r(a.lat))*Math.sin(r(b.lat))-Math.sin(r(a.lat))*Math.cos(r(b.lat))*Math.cos(r(b.lon-a.lon)); return Math.atan2(y,x)*180/Math.PI; }
 function cita(r){ const m = String(r||"").match(/^(.+)\.(\d+)\.(\d+)$/); return m ? `<a href="./#${m[1]}-${m[2]}">${esc(LIBROS[m[1]]||m[1])} ${m[2]}:${m[3]}</a>` : ""; }
 function lugar(nombre){
   if(porNombre[nombre]) return porNombre[nombre];
-  const base = L.filter(e=>e.en.replace(/ \d+$/,"")===nombre).sort((a,b)=>b.v-a.v);
-  return base[0] || null;
+  return L.filter(e=>e.en.replace(/ \d+$/,"")===nombre).sort((a,b)=>b.v-a.v)[0] || null;
 }
-const SEG = {3:"segura", 2:"probable", 1:"posible"};
 function popup(e){
-  return `<div><b>${esc(e.n)}</b>${e.t?` · ${esc(e.t)}`:""}</div>${e.o?`<div class="pop-o"><bdi>${esc(e.o)}</bdi> <small>(${esc(e.p)})</small></div>`:""}
-    <div><b>Hoy:</b> ${esc(e.hoy)}${e.pais?`, ${esc(e.pais)}`:""}</div>
-    <div>${e.r?`Primera mención: ${cita(e.r)}`:""}${e.v?` · ${e.v} versículos`:""}</div><div class="seg">Identificación ${SEG[e.seg]||""}</div>`;
+  return `<div class="pop-t">${esc(e.n)}</div>${e.t?`<div class="seg">${esc(e.t)}</div>`:""}${e.o?`<div class="pop-o"><bdi>${esc(e.o)}</bdi> <small>(${esc(e.p)})</small></div>`:""}
+    <div class="pop-hoy">🌍 Hoy: ${esc(e.hoy)}${e.pais?` · ${esc(e.pais)}`:""}</div>
+    <div>${e.r?`📖 Primera mención: ${cita(e.r)}`:""}${e.v?` · ${e.v} ${e.v===1?"versículo":"versículos"}`:""}</div>
+    <div class="seg s${e.seg}">● ${SEG[e.seg]||""}</div>
+    ${e.st?`<div><a href="diccionario.html#${esc(e.st)}">Ver el nombre en el diccionario →</a></div>`:""}`;
 }
-function limpiar(){ capas.forEach(c=>c.remove()); capas = []; }
-function pintar(i){
-  const M = MAPAS[i]; limpiar();
-  if(!ant){
-    $("desc").innerHTML = `<b>${esc(M.t)}</b>${M.ref?` · ${esc(M.ref)}`:""}. ${esc(M.d)}`;
-    const lista = M.todos ? [...L].sort((a,b)=>a.n.localeCompare(b.n,"es")) : [...new Map(M.l.map(lugar).filter(Boolean).map(e=>[e.id,e])).values()];
-    tabla(lista, !M.todos); return;
+function etiqueta(e, modo){
+  const b = `<span class="b">${esc(e.n)}</span>`, h = `<span class="h">${esc(e.hoy.replace(/\s*\(.*\)$/,""))}${e.pais?`, ${esc(e.pais)}`:""}</span>`;
+  return modo==="biblico" ? b : modo==="hoy" ? h : b + h;
+}
+// evita que los nombres se encimen: muestra los que caben y esconde los demás (se ven al tocar o al acercar)
+function despejar(mapa){
+  const tips = [...mapa.getContainer().querySelectorAll(".leaflet-tooltip.et.fijo")];
+  const puestas = [];
+  tips.forEach(t=>t.style.visibility = "");
+  for(const t of tips){
+    const r = t.getBoundingClientRect(), caja = [r.left-2, r.top-1, r.right+2, r.bottom+1];
+    const choca = puestas.some(c=>caja[0]<c[2] && caja[2]>c[0] && caja[1]<c[3] && caja[3]>c[1]);
+    if(choca) t.style.visibility = "hidden"; else puestas.push(caja);
   }
-  $("desc").innerHTML = `<b>${esc(M.t)}</b>${M.ref?` · ${esc(M.ref)}`:""}. ${esc(M.d)}`;
-  $("tTabla").textContent = M.todos ? "Todos los lugares: nombre antiguo y nombre actual" : `${M.t}: nombre antiguo y nombre actual`;
-  if(M.todos){
-    const g1 = window.L.layerGroup(), g2 = window.L.layerGroup();
-    L.forEach(e=>{
-      const op = {radius:4, color:"#8a3b12", weight:1, fillColor:"#c9771f", fillOpacity:.85};
-      window.L.circleMarker([e.lat,e.lon], op).bindTooltip(esc(e.n), {className:"et et-ant", direction:"top"}).bindPopup(popup(e)).addTo(g1);
-      window.L.circleMarker([e.lat,e.lon], Object.assign({}, op, {color:"#10224A", fillColor:"#3d6fd1"})).bindTooltip(esc(e.hoy), {className:"et et-act", direction:"top"}).bindPopup(popup(e)).addTo(g2);
-    });
-    g1.addTo(ant); g2.addTo(act); capas.push(g1, g2);
-    ant.setView([33,38], 5);
-    tabla([...L].sort((a,b)=>a.n.localeCompare(b.n,"es")), false);
-    return;
-  }
-  const pts = M.l.map(lugar).filter(Boolean);
-  const unicos = [...new Map(pts.map(e=>[e.id,e])).values()];
+}
+let tDespejar;
+function programarDespeje(){ clearTimeout(tDespejar); tDespejar = setTimeout(()=>{ if(A){ despejar(A); if(document.body.classList.contains("comparar")) despejar(B); } }, 350); }
+function limpiar(){ capas.forEach(c=>c.remove()); capas = []; marcas = []; if(A){ A.closePopup(); B.closePopup(); } if(animando){ clearTimeout(animando.t); animando.m && animando.m.remove(); animando = null; } }
+
+/* ---------- pintar un mapa ---------- */
+function pintar(i, sinEncuadre){
+  actual = i; const M = MAPAS[i], color = ERAS[M.e].c;
+  document.documentElement.style.setProperty("--era", color);
+  limpiar(); listaMapas();
+  const comparar = document.body.classList.contains("comparar");
+  $("tarjeta").innerHTML = `<h2>${esc(M.t)}</h2>${M.ref?`<div class="ref">${esc(M.ref)} · ${esc(ERAS[M.e].n)}</div>`:""}<p class="desc">${esc(M.d)}</p><div class="resumen" id="resumen"></div>`;
+  if(M.todos){ pintarTodos(); return; }
+  puntosRuta = M.l.map(lugar).filter(Boolean);
+  unicos = [...new Map(puntosRuta.map(e=>[e.id,e])).values()];
   const numero = new Map(unicos.map((e,k)=>[e.id,k+1]));
-  for(const [mapa, clase, campo] of [[ant,"et-ant","n"],[act,"et-act","hoy"]]){
-    const g = window.L.layerGroup();
-    if(M.ruta && pts.length>1){
-      window.L.polyline(pts.map(e=>[e.lat,e.lon]), {color: mapa===ant ? "#8a3b12" : "#10224A", weight:3, opacity:.8, dashArray:"8 6"}).addTo(g);
+  if(A){
+    const mapas = comparar ? [[A,"biblico"],[B,"hoy"]] : [[A,nombres]];
+    for(const [mapa, modo] of mapas){
+      const g = LL.layerGroup();
+      if(M.ruta && puntosRuta.length>1){
+        const ll = puntosRuta.map(e=>[e.lat,e.lon]);
+        LL.polyline(ll, {color:"#fff", weight:7, opacity:.75}).addTo(g);
+        LL.polyline(ll, {color, weight:4, opacity:.95, className:"ruta-anim"}).addTo(g);
+        for(let k=0;k<puntosRuta.length-1;k++){
+          const a = puntosRuta[k], b = puntosRuta[k+1]; if(a.id===b.id) continue;
+          const ang = rumbo(a,b), mid = [(a.lat+b.lat)/2,(a.lon+b.lon)/2];
+          LL.marker(mid, {interactive:false, icon:LL.divIcon({className:"", html:`<div class="flechita" style="transform:rotate(${ang}deg)"></div>`, iconSize:[14,13], iconAnchor:[7,6]})}).addTo(g);
+        }
+      }
+      unicos.forEach(e=>{
+        const ic = LL.divIcon({className:"", html:`<div class="num" data-id="${e.id}">${numero.get(e.id)}</div>`, iconSize:[28,28], iconAnchor:[14,14]});
+        const mk = LL.marker([e.lat,e.lon], {icon:ic, title:e.n, riseOnHover:true})
+          .bindTooltip(etiqueta(e, modo), {permanent:true, className:"et fijo"+(modo==="hoy"?" solo-h":""), direction:"right", offset:[14,0]})
+          .bindPopup(popup(e)).addTo(g);
+        mk.on("click", ()=>marcar(e.id));
+        if(mapa===A) marcas.push([e.id, mk]);
+      });
+      g.addTo(mapa); capas.push(g);
     }
-    unicos.forEach(e=>{
-      const ic = window.L.divIcon({className:"", html:`<div class="num">${numero.get(e.id)}</div>`, iconSize:[22,22], iconAnchor:[11,11]});
-      window.L.marker([e.lat,e.lon], {icon:ic, title:e.n}).bindTooltip(esc(e[campo]), {permanent:true, className:"et "+clase, direction:"right", offset:[10,0]}).bindPopup(popup(e)).addTo(g);
-    });
-    g.addTo(mapa); capas.push(g);
+    if(!sinEncuadre && unicos.length) A.fitBounds(LL.latLngBounds(unicos.map(e=>[e.lat,e.lon])).pad(.22), {maxZoom:9});
+    programarDespeje();
   }
-  if(unicos.length) ant.fitBounds(window.L.latLngBounds(unicos.map(e=>[e.lat,e.lon])).pad(.25), {maxZoom:9});
-  tabla(unicos, true);
+  // lista de paradas con distancias
+  let total = 0;
+  $("paradas").innerHTML = (M.ruta ? puntosRuta : unicos).map((e,k,arr)=>{
+    let d = ""; if(M.ruta && k){ const x = km(arr[k-1], e); total += x; d = x>1 ? `${Math.round(x).toLocaleString("es")} km desde ${esc(arr[k-1].n)} (en línea recta)` : ""; }
+    return `<li><button data-id="${e.id}" data-k="${k}"><span class="n">${M.ruta?k+1:numero.get(e.id)}</span><span><b>${esc(e.n)}</b><span class="hoy">🌍 ${esc(e.hoy)}${e.pais?` · ${esc(e.pais)}`:""}</span><span class="km">${d}${d?" · ":""}<span class="seg s${e.seg}">${SEG[e.seg]||""}</span></span></span></button></li>`;
+  }).join("");
+  $("todos").innerHTML = "";
+  const res = [`<span>📍 ${unicos.length} lugares</span>`];
+  if(M.ruta) res.push(`<span>🧭 unos ${Math.round(total).toLocaleString("es")} km en línea recta (≈ ${Math.round(total*1.25).toLocaleString("es")} km de camino)</span>`, `<button id="recorrer">▶ Recorrer el viaje</button>`);
+  else res.push(`<button id="recorrer">▶ Ver lugar por lugar</button>`);
+  $("resumen").innerHTML = res.join("");
+  $("recorrer").onclick = recorrer;
 }
-function tabla(lista, numerada){
-  $("filas").innerHTML = lista.map((e,k)=>`<tr><td>${numerada?k+1:""}</td><td><button data-id="${e.id}">${esc(e.n)}</button>${e.t?`<div class="seg">${esc(e.t)}</div>`:""}</td>
-    <td class="ocultar-cel">${e.o?`<span class="o"><bdi>${esc(e.o)}</bdi></span> <span class="seg">(${esc(e.p)})</span>`:""}</td>
-    <td>${esc(e.hoy)}<div class="seg">identificación ${SEG[e.seg]||""}</div></td><td>${esc(e.pais||"—")}</td><td class="ocultar-cel">${cita(e.r)}</td></tr>`).join("");
+function pintarTodos(){
+  unicos = []; puntosRuta = [];
+  if(A){
+    const comparar = document.body.classList.contains("comparar");
+    const mapas = comparar ? [[A,"biblico"],[B,"hoy"]] : [[A,nombres]];
+    for(const [mapa, modo] of mapas){
+      const rend = LL.canvas({padding:.3});
+      const g = LL.layerGroup(), et = LL.layerGroup();
+      L.forEach(e=>{
+        const col = e.seg===3 ? "#8a3b12" : e.seg===2 ? "#c58a12" : "#b23a3a";
+        LL.circleMarker([e.lat,e.lon], {renderer:rend, radius:5, color:"#fff", weight:1.2, fillColor:col, fillOpacity:.95})
+          .bindTooltip(etiqueta(e, modo), {className:"et", direction:"top"}).bindPopup(popup(e)).addTo(g);
+      });
+      g.addTo(mapa); capas.push(g);
+      // nombres fijos solo al acercar (para que se lean bien)
+      const mostrar = ()=>{
+        et.clearLayers(); if(mapa.getZoom() < 9) return;
+        const b = mapa.getBounds().pad(.05);
+        L.filter(e=>b.contains([e.lat,e.lon])).sort((x,y)=>y.v-x.v).slice(0,180).forEach(e=>LL.tooltip({permanent:true, className:"et fijo", direction:"right", offset:[6,0], interactive:false}).setLatLng([e.lat,e.lon]).setContent(etiqueta(e, modo)).addTo(et));
+      };
+      const alMover = ()=>{ mostrar(); programarDespeje(); };
+      mapa.on("zoomend moveend", alMover); et.addTo(mapa); capas.push(et, {remove:()=>mapa.off("zoomend moveend", alMover)}); mostrar();
+    }
+    A.setView([32.5,37], 5.5);
+  }
+  $("paradas").innerHTML = "";
+  $("resumen").innerHTML = `<span>📍 ${L.length.toLocaleString("es")} lugares</span><span class="leyenda"><span><i style="background:#8a3b12"></i>segura</span><span><i style="background:#c58a12"></i>probable</span><span><i style="background:#b23a3a"></i>posible</span></span>`;
+  const orden = [...L].sort((a,b)=>a.n.localeCompare(b.n,"es"));
+  $("todos").innerHTML = `<div class="tabla-todos"><table><thead><tr><th>Nombre en la Biblia</th><th class="ocultar-cel">Original</th><th>Nombre de hoy</th><th>País</th><th class="ocultar-cel">Primera mención</th></tr></thead><tbody>${orden.map(e=>`<tr><td><button data-id="${e.id}">${esc(e.n)}</button>${e.t?`<div class="seg">${esc(e.t)}</div>`:""}</td><td class="ocultar-cel">${e.o?`<span class="o"><bdi>${esc(e.o)}</bdi></span> <span class="seg">(${esc(e.p)})</span>`:""}</td><td>${esc(e.hoy)}<div class="seg s${e.seg}">${SEG[e.seg]||""}</div></td><td>${esc(e.pais||"—")}</td><td class="ocultar-cel">${cita(e.r)}</td></tr>`).join("")}</tbody></table></div>`;
 }
-function ir(e){
-  if(!e || !ant) return;
-  ant.setView([e.lat,e.lon], Math.max(ant.getZoom(), 10));
-  window.L.popup().setLatLng([e.lat,e.lon]).setContent(popup(e)).openOn(ant);
-  if(innerWidth < 820) $("mAnt").scrollIntoView({behavior:"smooth", block:"center"});
+function marcar(id){
+  document.querySelectorAll(".num.activo,.paradas button.activo").forEach(x=>x.classList.remove("activo"));
+  document.querySelectorAll(`.num[data-id="${id}"]`).forEach(x=>x.classList.add("activo"));
+  const b = $("paradas").querySelector(`button[data-id="${id}"]`); if(b) b.classList.add("activo");
 }
-$("filas").addEventListener("click", ev=>{ const b = ev.target.closest("button[data-id]"); if(b) ir(L.find(e=>e.id===b.dataset.id)); });
-$("mapa").onchange = e=>{ pintar(Number(e.target.value)); try{ history.replaceState(null,"","#m"+e.target.value); }catch(_){} };
-$("buscar").onchange = e=>{ const q = e.target.value.trim().toLowerCase(); const x = L.find(l=>l.n.toLowerCase()===q) || L.find(l=>l.n.toLowerCase().startsWith(q)) || L.find(l=>l.hoy.toLowerCase().includes(q)); ir(x); };
-document.querySelector(".vista").onclick = e=>{ const b = e.target.closest("button"); if(!b) return;
-  document.body.classList.remove("solo-ant","solo-act"); if(b.dataset.v) document.body.classList.add(b.dataset.v);
-  document.querySelectorAll(".vista button").forEach(x=>x.setAttribute("aria-pressed", x===b)); setTimeout(()=>{ ant.invalidateSize(); act.invalidateSize(); }, 50); };
+function ir(e, zoom){
+  if(!e || !A) return;
+  A.flyTo([e.lat,e.lon], Math.max(A.getZoom(), zoom||10), {duration:.9});
+  LL.popup({offset:[0,-8]}).setLatLng([e.lat,e.lon]).setContent(popup(e)).openOn(A);
+  marcar(e.id);
+  if(innerWidth < 960) $("marcoA").scrollIntoView({behavior:"smooth", block:"center"});
+}
+function recorrer(){
+  if(!A) return;
+  const btn = $("recorrer"), pts = MAPAS[actual].ruta ? puntosRuta : unicos;
+  if(animando){ clearTimeout(animando.t); animando.m && animando.m.remove(); animando = null; btn.textContent = "▶ Recorrer el viaje"; return; }
+  btn.textContent = "⏸ Detener";
+  const viajero = LL.marker([pts[0].lat,pts[0].lon], {interactive:false, zIndexOffset:1000, icon:LL.divIcon({className:"", html:'<div class="viajero">🚶</div>', iconSize:[28,28], iconAnchor:[14,24]})}).addTo(A);
+  animando = {m:viajero, t:null};
+  let k = 0;
+  const paso = ()=>{
+    if(!animando) return;
+    if(k >= pts.length){ animando.t = setTimeout(()=>{ viajero.remove(); animando = null; btn.textContent = "▶ Recorrer otra vez"; A.fitBounds(LL.latLngBounds(pts.map(e=>[e.lat,e.lon])).pad(.22), {maxZoom:9}); }, 1500); return; }
+    const e = pts[k], prev = pts[Math.max(0,k-1)];
+    // mover al viajero suavemente
+    const t0 = performance.now(), dur = k ? 1100 : 1;
+    const mover = t => { const f = Math.min(1,(t-t0)/dur); viajero.setLatLng([prev.lat+(e.lat-prev.lat)*f, prev.lon+(e.lon-prev.lon)*f]); if(f<1 && animando) requestAnimationFrame(mover); };
+    requestAnimationFrame(mover);
+    A.flyTo([e.lat,e.lon], Math.max(7, Math.min(9, A.getZoom())), {duration:1});
+    setTimeout(()=>{ if(!animando) return; LL.popup({offset:[0,-8], autoPan:false}).setLatLng([e.lat,e.lon]).setContent(`<b>${k+1}.</b> `+popup(e)).openOn(A); marcar(e.id);
+      const b = $("paradas").querySelector(`button[data-k="${k}"]`) || $("paradas").querySelector(`button[data-id="${e.id}"]`); if(b) b.scrollIntoView({block:"nearest", behavior:"smooth"}); k++; }, dur+150);
+    animando.t = setTimeout(paso, dur + 2600);
+  };
+  paso();
+}
+
+/* ---------- lista de mapas y épocas ---------- */
+function listaMapas(){
+  $("eras").innerHTML = `<button data-e="" aria-pressed="${!era}">Todas</button>` + Object.entries(ERAS).filter(([k])=>k!=="t").map(([k,v])=>`<button data-e="${k}" aria-pressed="${era===k}">${v.n}</button>`).join("");
+  let h = "", ult = "";
+  MAPAS.forEach((m,i)=>{
+    if(era && m.e!==era && m.e!=="t") return;
+    if(m.e!==ult){ h += `<h3>${ERAS[m.e].n}</h3>`; ult = m.e; }
+    const n = m.todos ? L.length : new Set(m.l).size;
+    h += `<button data-i="${i}" aria-current="${i===actual}" style="--c:${ERAS[m.e].c}"><span class="bar"></span><span><b>${esc(m.t)}</b><small>${m.ref?esc(m.ref)+" · ":""}${n.toLocaleString("es")} lugares${m.ruta?" · 🧭 viaje":""}</small></span></button>`;
+  });
+  $("listaMapas").innerHTML = h;
+}
+$("eras").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; era = b.dataset.e; listaMapas(); const p = MAPAS.findIndex(m=>m.e===era); if(era && p>=0) elegir(p); };
+$("listaMapas").onclick = e=>{ const b = e.target.closest("button[data-i]"); if(b) elegir(+b.dataset.i); };
+function elegir(i){ pintar(i); try{ history.replaceState(null,"","#m"+i); }catch(_){} }
+$("paradas").onclick = e=>{ const b = e.target.closest("button[data-id]"); if(b) ir(L.find(x=>x.id===b.dataset.id)); };
+$("todos").onclick = e=>{ const b = e.target.closest("button[data-id]"); if(b) ir(L.find(x=>x.id===b.dataset.id), 11); };
+$("buscar").onchange = e=>{
+  const q = e.target.value.trim().toLowerCase(); if(!q) return;
+  const sa = s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(), qs = sa(q);
+  const x = L.find(l=>sa(l.n)===qs) || L.find(l=>sa(l.n).startsWith(qs)) || L.find(l=>sa(l.hoy).includes(qs)) || L.find(l=>sa(l.en).includes(qs));
+  if(x){ if(!MAPAS[actual].todos && !unicos.some(u=>u.id===x.id)) elegir(MAPAS.length-1); ir(x, 11); }
+};
+function prepararControles(){
+  if(!A) return;
+  $("cFondo").value = fondo;
+  $("cFondo").onchange = e=>{ fondo = e.target.value; try{ localStorage.setItem("mapa-fondo", fondo); }catch(_){} ponerFondo(A, fondo); };
+  const marcarN = ()=>$("cNombres").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===nombres));
+  $("cNombres").onclick = e=>{ const b = e.target.closest("button"); if(!b) return; nombres = b.dataset.v; try{ localStorage.setItem("mapa-nombres", nombres); }catch(_){} marcarN(); pintar(actual, true); };
+  marcarN();
+  $("cComparar").onclick = ()=>{
+    const on = !document.body.classList.contains("comparar");
+    document.body.classList.toggle("comparar", on); $("cComparar").setAttribute("aria-pressed", on);
+    $("cComparar").textContent = on ? "✕ Un solo mapa" : "⇆ Comparar lado a lado";
+    if(on){ ponerFondo(A, "relieve"); ponerFondo(B, "actual"); } else ponerFondo(A, fondo);
+    setTimeout(()=>{ A.invalidateSize(); B.invalidateSize(); B.setView(A.getCenter(), A.getZoom(), {animate:false}); pintar(actual, !!MAPAS[actual].todos); }, 60);
+  };
+  $("cPantalla").onclick = ()=>{ const m = $("marcoA"); if(document.fullscreenElement) document.exitFullscreen(); else if(m.requestFullscreen) m.requestFullscreen(); };
+  document.addEventListener("fullscreenchange", ()=>setTimeout(()=>A.invalidateSize(), 100));
+}
 (async ()=>{
   const [d, ind] = await Promise.all([fetch("datos/lugares.json?v="+VD).then(r=>r.json()), fetch("datos/indice.json?v="+VD).then(r=>r.json()).catch(()=>[])]);
   L = d.l; ind.forEach(b=>LIBROS[b.id]=b.nombre);
   L.forEach(e=>{ porNombre[e.en] = e; });
-  $("mapa").innerHTML = MAPAS.map((m,i)=>`<option value="${i}">${esc(m.t)}${m.ref?` (${esc(m.ref)})`:""}</option>`).join("");
   $("lugaresLista").innerHTML = [...new Set(L.map(e=>e.n))].sort((a,b)=>a.localeCompare(b,"es")).map(n=>`<option value="${esc(n)}">`).join("");
-  const m = location.hash.match(/^#m(\d+)$/); const i = m && MAPAS[m[1]] ? Number(m[1]) : 2;
-  $("mapa").value = i; pintar(i);
+  if(A){ ponerFondo(A, fondo); ponerFondo(B, "actual"); prepararControles(); }
+  const h = decodeURIComponent(location.hash);
+  const p = h.match(/^#p=(-?[\d.]+),(-?[\d.]+)(?:,(.*))?$/), m = h.match(/^#m(\d+)$/);
+  if(p){
+    const lat = +p[1], lon = +p[2];
+    const x = L.slice().sort((a,b)=>Math.hypot(a.lat-lat,a.lon-lon)-Math.hypot(b.lat-lat,b.lon-lon))[0];
+    elegir(MAPAS.length-1);
+    if(x && Math.hypot(x.lat-lat,x.lon-lon) < .02) setTimeout(()=>ir(x, 11), 300);
+    else if(A) setTimeout(()=>{ A.setView([lat,lon], 11); LL.popup().setLatLng([lat,lon]).setContent(`<div class="pop-t">${esc(p[3]||"Lugar")}</div>`).openOn(A); }, 300);
+  } else pintar(m && MAPAS[m[1]] ? Number(m[1]) : 2);
 })();
 }
 </script>

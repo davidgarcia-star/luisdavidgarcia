@@ -32,11 +32,11 @@ Texto hebreo del Códice de Leningrado (año 1008), comparado en las notas con l
 
 ## Herramientas de la portada
 
-- **🗺️ Mapas bíblicos: entonces y hoy** — tres mapas (el mundo del Antiguo Testamento, Israel en tiempos de Jesús y los viajes de Pablo). A un lado la tierra con sus nombres bíblicos y al otro el mismo lugar hoy, con su nombre moderno y su país. Se pueden ver lado a lado o alternar, y acercar.
+- **🗺️ Mapas bíblicos** (`mapas.html`) — 18 mapas de Génesis a Apocalipsis, ordenados por época. Fondo a elegir (relieve antiguo, satélite, tierra y mar, mapa actual), nombres bíblicos, actuales o ambos, comparación lado a lado, pantalla completa, viajes con flechas, distancias en km y botón «▶ Recorrer el viaje». Cada lugar dice qué tan segura es su identificación. Fuente: OpenBible.info Bible Geocoding Data (CC BY 4.0).
 - **🌳 Buscar descendencia** — personajes de la A a la Z con buscador; para cada uno, su origen completo (de padre en padre hasta Adán cuando la Biblia lo registra), su familia y su descendencia, con citas.
-- **📖 Diccionario hebreo · arameo · griego** — todas las palabras originales del lector (personajes, lugares, pueblos, nombres de Dios y palabras), con filtros por idioma y categoría, en orden A–Z, bíblico (primera aparición) o según el alfabeto original.
+- **📖 Diccionario hebreo · arameo · griego** (`diccionario.html`) — todas las palabras de los manuscritos, ordenadas por el alfabeto original (con el nombre de cada letra), en español de la A a la Z, por frecuencia o en orden bíblico; filtros de personajes, lugares, pueblos y ⭐ palabras clave. Cada palabra abre una ficha: estudio en español (palabras clave), gramática, cómo se traduce en la Reina-Valera 1909 y en la versión moderna, en qué libros aparece, personas o lugares con ese nombre (padres, hijos, época), origen, palabras que vienen de ella, equivalente en la Septuaginta y el texto de la fuente original (BDB para hebreo y arameo, Abbott-Smith para griego, vía STEPBible.org, CC BY 4.0). Se genera con `herramientas/detalle_diccionario.py`; los estudios en español están en `herramientas/estudios_es.json`.
 
-Enlaces directos: `#mapas`, `#descendencia`, `#diccionario`.
+Enlaces directos: `#descendencia`; `#mapas` y `#diccionario` abren sus páginas. En el diccionario, `diccionario.html#H7965` abre una palabra; en los mapas, `mapas.html#m13` abre un mapa y `mapas.html#p=lat,lon,Nombre` un lugar.
 
 ## Fuentes y créditos
 

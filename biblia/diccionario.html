@@ -4,192 +4,372 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diccionario bíblico hebreo, arameo y griego · Biblia Rollo y Códice</title>
-<meta name="description" content="Todas las palabras de la Biblia en hebreo, arameo y griego, en orden alfabético, con pronunciación, significado, origen, personajes y lugares.">
+<meta name="description" content="Todas las palabras de la Biblia en hebreo, arameo y griego: pronunciación, significado, cómo se traduce, dónde aparece, familia de palabras, personas y lugares, con las fuentes originales (BDB, Abbott-Smith, Strong).">
 <link rel="icon" href="img/logo-miproaa.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+Hebrew:wght@400;600&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{color-scheme:light dark;--noche:#08132D;--real:#10224A;--oro:#F4B73F;
     --fondo:light-dark(#f6f0e4,#1b1611);--papel:light-dark(#fffaf0,#241d16);--tinta:light-dark(#2b2118,#efe4d2);
-    --suave:light-dark(#6f5f52,#b8a790);--acento:light-dark(#8a3b12,#e7a46c);--dorado:light-dark(#8f6510,#e0b85e);--linea:light-dark(#e3d6bf,#3a3026)}
+    --suave:light-dark(#6f5f52,#b8a790);--acento:light-dark(#8a3b12,#e7a46c);--dorado:light-dark(#8f6510,#e0b85e);--linea:light-dark(#e3d6bf,#3a3026);
+    --chip:light-dark(#f3e7cf,#30271d);--barra:light-dark(#c9a25a,#b98d3c)}
   *{box-sizing:border-box;min-width:0}
   body{margin:0;background:var(--fondo);color:var(--tinta);font:18px/1.55 "Newsreader",Georgia,serif}
   a{color:var(--acento)}
   button,input,select{font:inherit;font-size:16px;border:1px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta);padding:8px 12px;min-height:44px}
   button{cursor:pointer}
   :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
-  header{background:radial-gradient(70% 120% at 50% 0%,#1a3266,var(--real) 45%,var(--noche));color:#f7ecd4;padding:18px max(4vw,14px) 22px;text-align:center}
+  header{background:radial-gradient(70% 120% at 50% 0%,#1a3266,var(--real) 45%,var(--noche));color:#f7ecd4;padding:18px max(4vw,14px) 22px;text-align:center;position:relative}
   header .volver{position:absolute;left:max(3vw,10px);top:14px;color:#f7ecd4;text-decoration:none;border:1px solid #ffffff40;border-radius:10px;padding:6px 12px;font-size:15px}
   h1{margin:26px 0 4px;font:600 clamp(26px,5vw,48px)/1.1 "Cinzel",serif;letter-spacing:.05em;background:url(img/oro.jpg) 50% 40%/cover,#d6a64a;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px #0008)}
-  header p{margin:4px auto 0;max-width:760px;color:#e9d9b6;font-style:italic}
-  .barra{position:static;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea);padding:10px max(3vw,10px);display:grid;gap:8px}
+  header p{margin:4px auto 0;max-width:780px;color:#e9d9b6;font-style:italic}
+  .barra{z-index:20;background:color-mix(in srgb,var(--papel) 94%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea);padding:10px max(3vw,10px);display:grid;gap:8px;box-shadow:0 4px 14px #0001}
   .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
   .tabs{display:inline-flex;border:1px solid var(--linea);border-radius:12px;overflow:hidden}
-  .tabs button{border:none;border-radius:0;font-weight:600}
+  .tabs button{border:none;border-radius:0;font-weight:600;display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:6px 14px}
+  .tabs button small{font-weight:400;font-size:12px;opacity:.8}
   .tabs button[aria-pressed=true]{background:var(--acento);color:#fff}
-  #q{flex:1 1 260px;max-width:460px}
-  .abc{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
-  .abc button{min-width:40px;min-height:40px;padding:2px 6px;font:600 20px "Noto Serif Hebrew","Noto Serif",serif;border-radius:8px}
+  #q{flex:1 1 280px;max-width:520px;font-size:17px;padding-left:38px;background:var(--papel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238a7a68' stroke-width='2'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") 12px 50% no-repeat}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+  .chips button{min-height:36px;padding:4px 12px;border-radius:999px;background:var(--chip);font-size:15px}
+  .chips button[aria-pressed=true]{background:var(--real);color:var(--oro);border-color:var(--real)}
+  label.orden{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--suave)}
+  .abc{display:flex;gap:4px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;justify-content:flex-start}
+  @media(min-width:1150px){.abc{justify-content:center}}
+  .abc button{flex:0 0 auto;min-width:44px;min-height:44px;padding:2px 6px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+  .abc button b{font:600 21px "Noto Serif Hebrew","Noto Serif",serif}
+  .abc button small{font-size:11px;color:var(--suave)}
   .abc button[aria-pressed=true]{background:var(--oro);color:#1c1405;border-color:var(--oro)}
-  main{max-width:980px;margin:0 auto;padding:14px max(3vw,10px) 60px}
+  .abc button[aria-pressed=true] small{color:#3b2a08}
+  .abc button.todas{font-size:14px;font-weight:600}
+  main{max-width:1000px;margin:0 auto;padding:14px max(3vw,10px) 60px}
   .info{color:var(--suave);font-size:15px;text-align:center;margin:6px 0 14px}
-  .ent{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:12px 16px;margin:10px 0;scroll-margin-top:180px}
-  .ent:target,.ent.marcado{outline:3px solid var(--oro)}
-  .cab{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
-  .o{font:600 30px/1.2 "Noto Serif Hebrew","Noto Serif",serif;color:var(--dorado)}
-  .p{font-style:italic;color:var(--suave)}
-  .tipo{font:700 12px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border-radius:999px;background:var(--linea)}
-  .tipo.p{background:#f4d8b0;color:#6a3a08}.tipo.l{background:#cfe3c8;color:#24451c}.tipo.g{background:#d9d4f0;color:#352a6a}.tipo.a{background:#f0d0d0;color:#6a1f1f}
-  .s{font-size:19px;margin:4px 0}
-  .det{font-size:15px;color:var(--suave);display:flex;flex-wrap:wrap;gap:4px 14px}
-  .orig{font-size:16px;margin:4px 0 0}
-  .orig a{white-space:nowrap}
+  .grupo{font:700 20px "Cinzel",serif;color:var(--dorado);margin:22px 0 6px;padding-bottom:4px;border-bottom:2px solid var(--linea);display:flex;gap:10px;align-items:baseline}
+  .grupo .ol{font:600 30px "Noto Serif Hebrew","Noto Serif",serif}
+  .grupo small{font:400 14px "Newsreader",serif;color:var(--suave)}
+  .ent{background:var(--papel);border:1px solid var(--linea);border-radius:14px;margin:8px 0;scroll-margin-top:230px;overflow:hidden}
+  .ent.marcado{outline:3px solid var(--oro)}
+  .fila-ent{display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;padding:10px 14px;cursor:pointer;width:100%;text-align:left;border:none;border-radius:0;background:none;min-height:0}
+  .fila-ent:hover{background:var(--chip)}
+  .o{font:600 30px/1.2 "Noto Serif Hebrew","Noto Serif",serif;color:var(--dorado);min-width:3.2em;text-align:center}
+  .medio{display:flex;flex-direction:column;gap:2px}
+  .s{font-size:19px;font-weight:600}
+  .p{font-style:italic;color:var(--suave);font-size:16px}
+  .lado{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:13px;color:var(--suave);text-align:right}
+  .tipo{font:700 11px/1 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:4px 8px;border-radius:999px;background:var(--linea);white-space:nowrap}
+  .tipo.p{background:#f4d8b0;color:#6a3a08}.tipo.l{background:#cfe3c8;color:#24451c}.tipo.g{background:#d9d4f0;color:#352a6a}.tipo.a{background:#f0d0d0;color:#6a1f1f}.tipo.e{background:var(--oro);color:#2b1d02}
+  .flecha{transition:transform .2s;font-size:14px}
+  .ent.abierta .flecha{transform:rotate(90deg)}
+  .det{display:none;padding:4px 16px 16px;border-top:1px dashed var(--linea)}
+  .ent.abierta .det{display:block}
+  .det h4{font:700 15px "Cinzel",serif;letter-spacing:.04em;color:var(--acento);margin:16px 0 6px}
+  .estudio{background:light-dark(#fff3d8,#33281a);border-left:4px solid var(--oro);padding:10px 14px;border-radius:0 10px 10px 0;margin-top:12px}
+  .estudio p{margin:0}
+  .datos{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--suave);margin-top:10px}
+  .datos b{color:var(--tinta);font-weight:600}
+  .trad{display:flex;flex-wrap:wrap;gap:6px}
+  .trad span{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:15px}
+  .trad span small{color:var(--suave);margin-left:4px}
+  .barras{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;font-size:15px;max-width:560px}
+  .barras i{display:block;height:10px;border-radius:5px;background:var(--barra)}
+  .barras .n{color:var(--suave);font-size:13px}
+  .enl{display:flex;flex-wrap:wrap;gap:6px}
+  .enl a{background:var(--chip);border-radius:8px;padding:3px 9px;text-decoration:none;font-size:15px}
+  .enl a bdi{font-family:"Noto Serif Hebrew","Noto Serif",serif;color:var(--dorado);font-weight:600}
+  .persona{border:1px solid var(--linea);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:16px}
+  .persona .ep{color:var(--suave);font-size:14px}
+  details.fuente{margin-top:14px;border:1px solid var(--linea);border-radius:10px;padding:6px 12px;background:light-dark(#fbf7ee,#1f1913)}
+  details.fuente summary{cursor:pointer;font-weight:600;color:var(--acento)}
+  details.fuente .txt{white-space:pre-line;font-size:15px;line-height:1.5;margin-top:6px;font-family:"Noto Serif",Georgia,serif}
+  .acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .acciones a,.acciones button{font-size:14px;min-height:36px;padding:4px 12px;border-radius:999px;background:var(--chip);border:1px solid var(--linea);text-decoration:none;color:var(--acento)}
   .mas{text-align:center;margin:16px 0}
+  .pie{color:var(--suave);font-size:14px;margin-top:30px;border-top:1px solid var(--linea);padding-top:12px}
+  .pie li{margin:4px 0}
   @media(min-width:700px){.barra{position:sticky;top:0}}
-  @media(max-width:600px){.o{font-size:26px}.abc button{min-width:34px;min-height:36px;font-size:18px}}
+  @media(max-width:600px){.o{font-size:25px;min-width:2.6em}.s{font-size:17px}.fila-ent{grid-template-columns:auto 1fr;padding:10px}.lado{grid-column:1/-1;flex-direction:row;justify-content:flex-start}}
 </style>
 </head>
 <body>
 <header>
   <a class="volver" href="./">← Biblia</a>
   <h1>Diccionario bíblico</h1>
-  <p>Todas las palabras de la Biblia en hebreo, arameo y griego, en el orden de su propio alfabeto, con su pronunciación, su significado y su origen. Incluye personajes, lugares y pueblos.</p>
+  <p>Cada palabra de la Biblia en hebreo, arameo y griego: su pronunciación, su significado, cómo se tradujo, dónde aparece, de qué palabra viene y qué palabras salen de ella. Con el texto de las fuentes originales.</p>
 </header>
 <div class="barra">
   <div class="fila">
-    <div class="tabs" role="group" aria-label="Idioma">
-      <button data-l="h" aria-pressed="true">Hebreo</button><button data-l="a" aria-pressed="false">Arameo</button><button data-l="g" aria-pressed="false">Griego</button>
-    </div>
-    <select id="tipo" aria-label="Qué mostrar">
-      <option value="">Todas las palabras</option><option value="p">Personajes</option><option value="l">Lugares</option><option value="g">Pueblos</option><option value="w">Palabras (sin nombres)</option>
-    </select>
-    <input id="q" type="search" placeholder="Buscar: amor, Abraham, shalom, H7965…" aria-label="Buscar en el diccionario">
+    <input id="q" type="search" placeholder="Buscar en español, hebreo o griego: amor, shalom, Abraham, λόγος, H7965…" aria-label="Buscar en el diccionario" autocomplete="off">
   </div>
-  <div class="abc" id="abc" role="group" aria-label="Letra"></div>
+  <div class="fila">
+    <div class="tabs" role="group" aria-label="Idioma">
+      <button data-l="h" aria-pressed="true">Hebreo<small id="nh"></small></button><button data-l="a" aria-pressed="false">Arameo<small id="na"></small></button><button data-l="g" aria-pressed="false">Griego<small id="ng"></small></button>
+    </div>
+    <label class="orden">Ordenar <select id="orden" aria-label="Ordenar">
+      <option value="orig">Alfabeto original (א–ת · Α–Ω)</option>
+      <option value="es">Español de la A a la Z</option>
+      <option value="frec">Las más usadas primero</option>
+      <option value="bib">Orden bíblico (Génesis → Apocalipsis)</option>
+    </select></label>
+  </div>
+  <div class="chips" id="tipo" role="group" aria-label="Qué mostrar">
+    <button data-t="" aria-pressed="true">Todo</button><button data-t="e" aria-pressed="false">⭐ Palabras clave</button><button data-t="w" aria-pressed="false">Palabras</button><button data-t="p" aria-pressed="false">Personajes</button><button data-t="l" aria-pressed="false">Lugares</button><button data-t="g" aria-pressed="false">Pueblos</button>
+  </div>
+  <div class="abc" id="abc" role="group" aria-label="Letra o libro"></div>
 </div>
 <main>
   <p class="info" id="info">Cargando el diccionario…</p>
   <div id="lista"></div>
   <p class="mas"><button id="mas" hidden>Mostrar más</button></p>
-  <p class="info">Fuentes: diccionario de James Strong (1890, dominio público; edición digital de Open Scriptures, CC BY-SA), Códice de Leningrado (OSHB) y Códice Sinaítico. Significados en español según la Reina-Valera 1909. Una obra de MIPROAA.</p>
+  <div class="pie">
+    <b>Fuentes originales de este diccionario</b>
+    <ul>
+      <li><b>Texto hebreo y arameo:</b> Códice de Leningrado (año 1008), edición digital Open Scriptures Hebrew Bible (CC BY 4.0).</li>
+      <li><b>Texto griego:</b> Códice Sinaítico (siglo IV), transcripción del Codex Sinaiticus Project, cotejada con el SBLGNT.</li>
+      <li><b>Significados del hebreo y arameo:</b> Brown-Driver-Briggs, <i>Hebrew and English Lexicon</i> (1906), en la edición abreviada de STEPBible.org (Tyndale House, Cambridge; CC BY 4.0).</li>
+      <li><b>Significados del griego:</b> G. Abbott-Smith, <i>Manual Greek Lexicon of the New Testament</i> (1922), vía STEPBible.org (CC BY 4.0).</li>
+      <li><b>Personas y lugares:</b> TIPNR de STEPBible.org (CC BY 4.0): cada persona distinta con su época, padres, hijos y cónyuges.</li>
+      <li><b>Numeración:</b> James Strong, <i>Exhaustive Concordance</i> (1890, dominio público), edición de Open Scriptures.</li>
+      <li><b>Traducciones al español:</b> Reina-Valera 1909 (dominio público) y la traducción moderna de este sitio. Los estudios marcados con ⭐ están escritos en español a partir de esas fuentes.</li>
+    </ul>
+    Una obra de MIPROAA.
+  </div>
 </main>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const VD = "2026-12-02-7";
+const VD = "2026-12-02-8";
 const ALEF = "אבגדהוזחטיכלמנסעפצקרשת".split("");
+const N_HEB = ["Álef","Bet","Guímel","Dálet","He","Vav","Zayin","Jet","Tet","Yod","Kaf","Lámed","Mem","Nun","Sámej","Ayin","Pe","Tsade","Qof","Resh","Shin","Tav"];
 const GRIEGO = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ".split("");
+const N_GR = ["Alfa","Beta","Gamma","Delta","Épsilon","Zeta","Eta","Theta","Iota","Kappa","Lambda","My","Ny","Xi","Ómicron","Pi","Rho","Sigma","Tau","Ípsilon","Fi","Ji","Psi","Omega"];
+const ABC_ES = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 const FIN = {"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
-const NOMBRES_LIBROS = {};
-let LEX = {h:null,g:null}, idioma = "h", letra = null, tipo = "", busca = "", vistos = 0, lista = [];
-const consonantes = t => t.normalize("NFD").replace(/[֑-ׇ͏]/g,"").replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/[^א-ת]/g,"");
-const baseGr = t => t.normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/Σ|Ϲ/g,"Σ").replace(/[^Α-Ω]/g,"");
+const TIPOS = {p:"Personaje", l:"Lugar", g:"Pueblo"};
+let LEX = {h:null,g:null}, LIBROS = [], NOMBRE_LIBRO = {}, ORDEN_LIBRO = {}, DET = {}, ESTUDIOS = null;
+let idioma = "h", letra = null, tipo = "", orden = "orig", busca = "", vistos = 0, lista = [];
+const consonantes = t => String(t||"").normalize("NFD").replace(/[֑-ׇ͏]/g,"").replace(/[ךםןףץ]/g,c=>FIN[c]).replace(/[^א-ת]/g,"");
+const baseGr = t => String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase().replace(/Σ|Ϲ/g,"Σ").replace(/[^Α-Ω]/g,"");
 const sinAcento = t => String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-function clave(e, l){ return l==="g" ? baseGr(e.l) : consonantes(e.l); }
-function orden(a, b, l){
-  const A = l==="g" ? GRIEGO : ALEF;
-  const x = a._k, y = b._k;
-  for(let i=0;i<Math.min(x.length,y.length);i++){
-    if(x[i]!==y[i]) return A.indexOf(x[i]) - A.indexOf(y[i]);
-  }
+const T = k => k[0]==="H" ? "h" : "g";
+const fmt = n => Number(n||0).toLocaleString("es");
+
+function claveOrig(e, t){ return t==="g" ? baseGr(e.l) : consonantes(e.l); }
+function glosa(e){ return String(e.s||"").split(/[,;:(]/)[0].trim(); }
+function claveEs(e){ return sinAcento(glosa(e) || e.p).replace(/^[^a-zñ]+/,""); }
+function refOrden(r){ const m = String(r||"").match(/^(.+)\.(\d+)\.(\d+)$/); return m && m[1] in ORDEN_LIBRO ? ORDEN_LIBRO[m[1]]*1e6 + (+m[2])*1e3 + (+m[3]) : 9e9; }
+function cmpOrig(a, b, t){
+  const A = t==="g" ? GRIEGO : ALEF, x = a._k, y = b._k;
+  for(let i=0;i<Math.min(x.length,y.length);i++) if(x[i]!==y[i]) return A.indexOf(x[i]) - A.indexOf(y[i]);
   return x.length - y.length || a.l.localeCompare(b.l);
 }
 async function cargar(t){
   if(!LEX[t]){
-    const r = await fetch("datos/il/lex-"+t+".json?v="+VD);
-    const d = await r.json();
+    const d = await (await fetch("datos/il/lex-"+t+".json?v="+VD)).json();
     const todas = Object.entries(d).map(([k,e])=>Object.assign(e,{k}));
-    LEX[t] = todas.filter(e=>!e.x);   // las raíces que no aparecen solas en la Biblia no se listan, pero sí se pueden abrir desde «Origen»
-    LEX[t]._raices = todas;
-    LEX[t].forEach(e=>{ e._k = clave(e, t); });
-    LEX[t]._por = Object.fromEntries(LEX[t]._raices.map(e=>[e.k,e]));
-    LEX[t]._raices.forEach(e=>{ e._k = clave(e, t); });
+    todas.forEach(e=>{ e._k = claveOrig(e, t); e._es = claveEs(e); e._o = refOrden(e.r); e._b = sinAcento([e.s, e.p, e.l, e.k].join(" ")); e._c = t==="g" ? baseGr(e.l) : consonantes(e.l); });
+    LEX[t] = todas.filter(e=>!e.x);   // las raíces que no aparecen solas no se listan, pero se pueden abrir desde «Origen»
+    LEX[t]._por = Object.fromEntries(todas.map(e=>[e.k,e]));
   }
   return LEX[t];
 }
-async function indiceLibros(){
-  try{ const r = await fetch("datos/indice.json?v="+VD); (await r.json()).forEach(b=>NOMBRES_LIBROS[b.id]=b.nombre); }catch(e){}
+async function estudios(){
+  if(ESTUDIOS) return ESTUDIOS;
+  try{ ESTUDIOS = new Set(await (await fetch("datos/il/estudios.json?v="+VD)).json()); }catch(e){ ESTUDIOS = new Set(); }
+  return ESTUDIOS;
 }
+async function detalle(k){
+  const n = parseInt(k.slice(1)), arch = T(k)+"-"+Math.floor(n/250);
+  if(!DET[arch]) DET[arch] = fetch("datos/il/det/"+arch+".json?v="+VD).then(r=>r.ok?r.json():{}).catch(()=>({}));
+  return (await DET[arch])[k] || {};
+}
+const porClave = k => LEX[T(k)] && LEX[T(k)]._por[k];
 function cita(r){
   const m = String(r||"").match(/^(.+)\.(\d+)\.(\d+)$/); if(!m) return "";
-  return `<a href="./#${m[1]}-${m[2]}">${esc(NOMBRES_LIBROS[m[1]]||m[1])} ${m[2]}:${m[3]}</a>`;
+  return `<a href="./#${m[1]}-${m[2]}">${esc(NOMBRE_LIBRO[m[1]]||m[1])} ${m[2]}:${m[3]}</a>`;
 }
-function porClave(k){ const t = k[0]==="H"?"h":"g"; return LEX[t] && LEX[t]._por[k]; }
-function tarjeta(e){
-  const t = e.k[0]==="H" ? "h" : "g";
-  const tipos = {p:"Personaje", l:"Lugar", g:"Pueblo"};
-  const orig = (e.o||[]).map(r=>{ const q = porClave(r); return q ? `<a href="#${r}" data-k="${r}"><bdi>${esc(q.l)}</bdi> (${esc(q.p)})</a>${q.s?` «${esc(q.s)}»`:""}` : esc(r); });
-  return `<article class="ent" id="${esc(e.k)}">
-    <div class="cab"><span class="o" dir="${t==="h"?"rtl":"ltr"}" lang="${t==="h"?(e.a?"arc":"he"):"grc"}">${esc(e.l)}</span><span class="p">(${esc(e.p)})</span>
-      ${e.t?`<span class="tipo ${e.t}">${tipos[e.t]}</span>`:""}${e.a?`<span class="tipo a">Arameo</span>`:""}</div>
-    <div class="s">${e.rv?`<span class="p">En la Reina-Valera se traduce:</span> `:""}${esc(e.s||"—")}</div>
-    ${(e.on||orig.length)?`<div class="orig"><b>Origen:</b> ${e.on?esc(e.on)+(orig.length?": ":""):"viene de "}${orig.join(" y ")}.</div>`:""}
-    <div class="det">${e.n?`<span>Aparece ${e.n} ${e.n===1?"vez":"veces"}</span>`:""}${e.r?`<span>Primera vez: ${cita(e.r)}</span>`:""}<span>Strong ${esc(e.k)}</span></div>
-  </article>`;
+function enlacePalabra(k, extra){
+  const q = porClave(k); if(!q) return "";
+  return `<a href="#${k}" data-k="${k}"><bdi>${esc(q.l)}</bdi> ${esc(glosa(q) || q.p)}${extra?` <small>${esc(extra)}</small>`:""}</a>`;
 }
+
+/* ---------- lista ---------- */
 function filtrar(){
   const base = LEX[idioma==="g"?"g":"h"] || [];
-  let l = base.filter(e => idioma==="g" ? true : idioma==="a" ? e.a : !e.a);
-  if(tipo==="w") l = l.filter(e=>!e.t); else if(tipo) l = l.filter(e=>e.t===tipo);
+  let l = idioma==="g" ? base : base.filter(e => idioma==="a" ? e.a : !e.a);
+  if(tipo==="w") l = l.filter(e=>!e.t); else if(tipo==="e") l = l.filter(e=>ESTUDIOS && ESTUDIOS.has(e.k)); else if(tipo) l = l.filter(e=>e.t===tipo);
   if(busca){
-    const q = sinAcento(busca.trim());
-    const qc = consonantes(busca), qg = baseGr(busca);
-    l = l.filter(e => e.k.toLowerCase()===q || sinAcento(e.s).includes(q) || sinAcento(e.p).includes(q) || (qc && e._k.startsWith(qc)) || (qg && e._k.startsWith(qg)));
-    l.sort((a,b)=> (sinAcento(b.s).split(/[ ,]+/).includes(q)) - (sinAcento(a.s).split(/[ ,]+/).includes(q)) || (b.n||0)-(a.n||0));
-  } else {
-    if(letra) l = l.filter(e=>e._k[0]===letra);
-    l.sort((a,b)=>orden(a,b,idioma==="g"?"g":"h"));
+    const q = sinAcento(busca.trim()), qc = consonantes(busca), qg = baseGr(busca);
+    l = l.filter(e => e.k.toLowerCase()===q || e._b.includes(q) || (qc && e._c.startsWith(qc)) || (qg && e._c.startsWith(qg)));
+    const exacta = e => (sinAcento(e.s).split(/[ ,;:]+/).includes(q) || sinAcento(e.p)===q) ? 1 : 0;
+    l.sort((a,b)=> exacta(b)-exacta(a) || (b.n||0)-(a.n||0));
+    return l;
   }
+  if(orden==="orig"){ if(letra) l = l.filter(e=>e._k[0]===letra); l.sort((a,b)=>cmpOrig(a,b,idioma==="g"?"g":"h")); }
+  else if(orden==="es"){ if(letra) l = l.filter(e=>(e._es[0]||"").toUpperCase()===letra); l.sort((a,b)=>a._es.localeCompare(b._es,"es") || (b.n||0)-(a.n||0)); }
+  else if(orden==="frec"){ l.sort((a,b)=>(b.n||0)-(a.n||0)); }
+  else { if(letra) l = l.filter(e=>String(e.r||"").split(".")[0]===letra); l.sort((a,b)=>a._o-b._o || (b.n||0)-(a.n||0)); }
   return l;
 }
+function grupoDe(e){
+  if(busca) return null;
+  if(orden==="orig"){ const A = idioma==="g"?GRIEGO:ALEF, N = idioma==="g"?N_GR:N_HEB, i = A.indexOf(e._k[0]); return i<0 ? "—" : `<span class="ol" lang="${idioma==="g"?"grc":"he"}">${A[i]}</span> ${N[i]}`; }
+  if(orden==="es") return esc((e._es[0]||"#").toUpperCase());
+  if(orden==="bib"){ const b = String(e.r||"").split(".")[0]; return b in NOMBRE_LIBRO ? `${esc(NOMBRE_LIBRO[b])} <small>palabras que aparecen por primera vez en este libro</small>` : "Sin cita"; }
+  return null;
+}
+function fila(e){
+  const t = T(e.k), heb = t==="h", est = ESTUDIOS && ESTUDIOS.has(e.k);
+  return `<article class="ent" id="${esc(e.k)}">
+    <button class="fila-ent" aria-expanded="false" data-abrir="${esc(e.k)}">
+      <span class="o" dir="${heb?"rtl":"ltr"}" lang="${heb?(e.a?"arc":"he"):"grc"}">${esc(e.l)}</span>
+      <span class="medio"><span class="s">${esc(glosa(e) || "(ver la fuente original)")}</span><span class="p">(${esc(e.p)})${e.s && e.s!==glosa(e) ? " · "+esc(e.s.slice(glosa(e).length).replace(/^[,;:\s]+/,"")) : ""}</span></span>
+      <span class="lado">${est?`<span class="tipo e">⭐ estudio</span>`:""}${e.t?`<span class="tipo ${e.t}">${TIPOS[e.t]}</span>`:""}${e.a?`<span class="tipo a">Arameo</span>`:""}<span>${e.n?fmt(e.n)+(e.n===1?" vez":" veces"):""} <span class="flecha">▶</span></span></span>
+    </button>
+    <div class="det"></div>
+  </article>`;
+}
 function pintar(reset=true){
-  if(reset){ lista = filtrar(); vistos = 0; $("lista").innerHTML = ""; }
-  const trozo = lista.slice(vistos, vistos+120);
-  $("lista").insertAdjacentHTML("beforeend", trozo.map(tarjeta).join(""));
+  if(reset){ lista = filtrar(); vistos = 0; $("lista").innerHTML = ""; ultimoGrupo = null; }
+  const trozo = lista.slice(vistos, vistos+100);
+  let h = "";
+  for(const e of trozo){ const g = grupoDe(e); if(g && g!==ultimoGrupo){ h += `<h2 class="grupo">${g}</h2>`; ultimoGrupo = g; } h += fila(e); }
+  $("lista").insertAdjacentHTML("beforeend", h);
   vistos += trozo.length;
   $("mas").hidden = vistos >= lista.length;
+  $("mas").textContent = `Mostrar más (${fmt(lista.length - vistos)} restantes)`;
   const nom = {h:"hebreas", a:"arameas", g:"griegas"}[idioma];
-  $("info").textContent = busca ? `${lista.length} resultados para «${busca}»` : `${lista.length} palabras ${nom}${letra?` que empiezan con ${letra}`:""} · mostrando ${vistos}`;
+  const nomT = {p:" (personajes)", l:" (lugares)", g:" (pueblos)", w:" (sin nombres propios)", e:" con estudio en español"}[tipo] || "";
+  $("info").textContent = busca ? `${fmt(lista.length)} resultados para «${busca}»` : `${fmt(lista.length)} palabras ${nom}${nomT}${letra && orden!=="bib"?` · letra ${letra}`:""}${letra && orden==="bib"?` · ${NOMBRE_LIBRO[letra]}`:""}`;
 }
+let ultimoGrupo = null;
 function abc(){
-  const A = idioma==="g" ? GRIEGO : ALEF;
-  $("abc").innerHTML = `<button data-c="" aria-pressed="${!letra}">Todas</button>` + A.map(c=>`<button data-c="${c}" aria-pressed="${letra===c}" lang="${idioma==="g"?"grc":"he"}">${c}</button>`).join("");
+  let h = `<button class="todas" data-c="" aria-pressed="${!letra}">Todas</button>`;
+  if(orden==="orig"){
+    const A = idioma==="g"?GRIEGO:ALEF, N = idioma==="g"?N_GR:N_HEB;
+    h += A.map((c,i)=>`<button data-c="${c}" aria-pressed="${letra===c}" lang="${idioma==="g"?"grc":"he"}" title="${N[i]}"><b>${c}</b><small>${N[i]}</small></button>`).join("");
+  } else if(orden==="es"){
+    h += ABC_ES.map(c=>`<button data-c="${c}" aria-pressed="${letra===c}"><b>${c}</b></button>`).join("");
+  } else if(orden==="bib"){
+    h = `<select id="libroSel" aria-label="Libro"><option value="">Toda la Biblia</option>${LIBROS.filter(b=>idioma==="g"?!b.at:b.at).map(b=>`<option value="${b.id}" ${letra===b.id?"selected":""}>${esc(b.nombre)}</option>`).join("")}</select>`;
+  } else h = "";
+  $("abc").innerHTML = h;
+  const s = $("libroSel"); if(s) s.onchange = ()=>{ letra = s.value || null; pintar(); };
 }
-$("abc").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; letra = b.dataset.c || null; busca=""; $("q").value=""; abc(); pintar(); };
+function contar(){
+  const h = LEX.h||[], g = LEX.g||[];
+  $("nh").textContent = fmt(h.filter(e=>!e.a).length); $("na").textContent = fmt(h.filter(e=>e.a).length); $("ng").textContent = fmt(g.length);
+}
+
+/* ---------- ficha completa ---------- */
+const GRUPO_EP = {};
+async function abrirFicha(art){
+  const k = art.id, e = porClave(k), caja = art.querySelector(".det");
+  if(caja.dataset.listo) return;
+  caja.innerHTML = `<p class="info">Cargando…</p>`;
+  const d = await detalle(k);
+  const t = T(k), heb = t==="h";
+  let h = "";
+  if(d.es) h += `<div class="estudio"><p>${esc(d.es).replace(/\*([^*]+)\*/g,"<i>$1</i>")}</p></div>`;
+  h += `<div class="datos">${d.g?`<span><b>${esc(d.g)}</b></span>`:""}<span>Strong <b>${esc(k)}</b></span>${e.n?`<span>Aparece <b>${fmt(e.n)}</b> ${e.n===1?"vez":"veces"}${d.nl?` en <b>${d.nl}</b> ${d.nl===1?"libro":"libros"}`:""}</span>`:""}${e.r?`<span>Primera vez: ${cita(e.r)}</span>`:""}</div>`;
+  if(d.rv && d.rv.length){
+    h += `<h4>Cómo se traduce</h4><p class="p" style="margin:0 0 4px">En la Reina-Valera 1909:</p><div class="trad">${d.rv.map(([w,n])=>`<span>${esc(w==="YHWH"?"Yahweh":w)}<small>${fmt(n)}</small></span>`).join("")}</div>`;
+    if(d.mo && d.mo.length) h += `<p class="p" style="margin:8px 0 4px">En la traducción moderna de este sitio:</p><div class="trad">${d.mo.map(([w,n])=>`<span>${esc(w==="YHWH"?"Yahweh":w)}<small>${fmt(n)}</small></span>`).join("")}</div>`;
+  }
+  if(d.li && d.li.length){
+    const max = d.li[0][1];
+    h += `<h4>Dónde aparece</h4><div class="barras">${d.li.map(([b,n])=>`<a href="./#${b}-1">${esc(NOMBRE_LIBRO[b]||b)}</a><i style="width:${Math.max(4,Math.round(n/max*100))}%"></i><span class="n">${fmt(n)}</span>`).join("")}</div>`;
+    if(d.ej && d.ej.length) h += `<p style="margin:8px 0 0;font-size:16px">Para leer: ${d.ej.map(cita).join(" · ")}</p>`;
+  }
+  if(d.per && d.per.length){
+    const lugar = e.t==="l" || d.per.some(p=>p.geo);
+    if(lugar){
+      h += `<h4>${d.per.length>1?`${d.per.length} lugares con este nombre`:"El lugar"}</h4>` + d.per.map((p,i)=>`<div class="persona">${d.per.length>1?`<b>${i+1}.</b> `:""}${p.r?`Primera mención: ${cita(p.r)}`:""}${p.cerca?` · cerca de ${esc(p.cerca)}`:""}${p.tribu?` · territorio de la tribu de ${esc(p.tribu)}`:""}
+        ${p.geo?`<div class="acciones" style="margin-top:6px"><a href="mapas.html#p=${p.geo[0]},${p.geo[1]},${encodeURIComponent(glosa(e)||e.p)}">🗺️ Ver en el mapa</a></div>`:""}</div>`).join("");
+    } else {
+      h += `<h4>${d.nper>1?`${d.nper} personas con este nombre en la Biblia`:"Quién es"}</h4>` + d.per.map((p,i)=>`<div class="persona">${d.nper>1?`<b>${i+1}.</b> `:""}${esc(p.of ? p.of.charAt(0).toUpperCase()+p.of.slice(1) : "")}${p.ep?` <span class="ep">· ${esc(p.ep)}</span>`:""}${p.r?` <span class="ep">· primera mención: ${cita(p.r)}</span>`:""}
+        ${(p.rel||[]).map(([rel,ns])=>`<div>${esc(rel)}: ${ns.map(([kk,nn])=>porClave(kk)?`<a href="#${kk}" data-k="${kk}">${esc(nn)}</a>`:esc(nn)).join(", ")}</div>`).join("")}</div>`).join("") + (d.nper>d.per.length?`<p class="p">… y ${d.nper-d.per.length} más.</p>`:"");
+      if(e.t==="p") h += `<div class="acciones"><a href="descendencia.html#${encodeURIComponent(glosa(e)||e.p)}">🌳 Ver su descendencia</a></div>`;
+    }
+  }
+  const orig = (e.o||[]).map(r=>enlacePalabra(r)).filter(Boolean);
+  if(e.on || orig.length){
+    h += `<h4>Origen</h4><p style="margin:0">${e.on?esc(e.on.charAt(0).toUpperCase()+e.on.slice(1))+(orig.length?". Viene de:":"."):"Viene de:"}</p>${orig.length?`<div class="enl" style="margin-top:6px">${orig.join("")}</div>`:""}`;
+  }
+  if(d.fam && d.fam.length){
+    await Promise.all([...new Set(d.fam.map(T))].map(cargar));
+    const f = d.fam.map(x=>enlacePalabra(x)).filter(Boolean);
+    if(f.length) h += `<h4>Palabras que vienen de esta (${f.length})</h4><div class="enl">${f.join("")}</div>`;
+  }
+  if(d.lxx && d.lxx.length){
+    h += `<h4>En el Antiguo Testamento griego (Septuaginta)</h4><p style="margin:0">Esta palabra griega traduce en la Septuaginta el hebreo: <span class="enl" style="display:inline-flex">${d.lxx.map(w=>`<a href="#" data-buscar="${esc(w)}"><bdi>${esc(w)}</bdi></a>`).join(" ")}</span></p>`;
+  }
+  if(d.def){
+    const fuente = heb ? "Brown-Driver-Briggs (1906), abreviado por STEPBible" : "Abbott-Smith (1922), vía STEPBible";
+    const txt = esc(d.def).replace(/&lt;(\/?)(b|i)&gt;/g,"<$1$2>");
+    h += `<details class="fuente"><summary>📜 Texto de la fuente original (en inglés): ${fuente}</summary><div class="txt">${txt}</div></details>`;
+  }
+  h += `<div class="acciones"><button data-copiar="${esc(k)}">🔗 Copiar enlace</button>${e.r?`<a href="./#${String(e.r).split(".").slice(0,2).join("-")}">📖 Leer donde aparece primero</a>`:""}</div>`;
+  caja.innerHTML = h; caja.dataset.listo = 1;
+}
+function alternar(art, abrir){
+  const b = art.querySelector(".fila-ent"), ya = art.classList.contains("abierta");
+  const nuevo = abrir ?? !ya;
+  art.classList.toggle("abierta", nuevo); b.setAttribute("aria-expanded", nuevo);
+  if(nuevo) abrirFicha(art);
+}
+
+/* ---------- eventos ---------- */
+$("lista").addEventListener("click", async ev=>{
+  const b = ev.target.closest("[data-abrir]"); if(b){ alternar(b.closest(".ent")); return; }
+  const a = ev.target.closest("a[data-k]"); if(a){ ev.preventDefault(); irA(a.dataset.k); return; }
+  const s = ev.target.closest("a[data-buscar]"); if(s){ ev.preventDefault(); idioma="h"; marcarIdioma(); $("q").value = s.dataset.buscar; busca = s.dataset.buscar; pintar(); scrollTo({top:0,behavior:"smooth"}); return; }
+  const c = ev.target.closest("[data-copiar]"); if(c){ const u = location.href.split("#")[0]+"#"+c.dataset.copiar; try{ await navigator.clipboard.writeText(u); c.textContent="✓ Enlace copiado"; }catch(_){ prompt("Copia este enlace:", u); } }
+});
+$("abc").addEventListener("click", e=>{ const b=e.target.closest("button[data-c]"); if(!b) return; letra = b.dataset.c || null; busca=""; $("q").value=""; abc(); pintar(); });
+function marcarIdioma(){ document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.l===idioma)); }
 document.querySelector(".tabs").onclick = async e=>{
   const b=e.target.closest("button"); if(!b) return;
-  idioma = b.dataset.l; letra = idioma==="g" ? "Α" : "א";
-  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  idioma = b.dataset.l; letra = null; marcarIdioma();
   await cargar(idioma==="g"?"g":"h"); abc(); pintar();
 };
-$("tipo").onchange = e=>{ tipo = e.target.value; pintar(); };
-let tq; $("q").oninput = e=>{ clearTimeout(tq); tq = setTimeout(async ()=>{ busca = e.target.value.trim(); if(/^g\d+$/i.test(busca)){ await cargar("g"); } pintar(); }, 220); };
+$("orden").onchange = e=>{ orden = e.target.value; letra = null; abc(); pintar(); };
+$("tipo").onclick = e=>{ const b=e.target.closest("button"); if(!b) return; tipo = b.dataset.t; $("tipo").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x===b)); pintar(); };
+let tq; $("q").oninput = e=>{ clearTimeout(tq); tq = setTimeout(async ()=>{
+  busca = e.target.value.trim();
+  if(/^g\d+$/i.test(busca) || /[α-ωΑ-Ω]/.test(busca)){ idioma="g"; marcarIdioma(); }
+  else if(/^h\d+$/i.test(busca) || /[א-ת]/.test(busca)){ if(idioma==="g"){ idioma="h"; marcarIdioma(); } }
+  pintar();
+}, 220); };
 $("mas").onclick = ()=>pintar(false);
-$("lista").addEventListener("click", e=>{ const a=e.target.closest("a[data-k]"); if(a){ e.preventDefault(); irA(a.dataset.k); } });
+new IntersectionObserver(es=>{ if(es[0].isIntersecting && !$("mas").hidden) pintar(false); }, {rootMargin:"400px"}).observe($("mas"));
 async function irA(k){
-  const t = k[0]==="H"?"h":"g"; await cargar(t);
+  k = k.toUpperCase().replace(/^([HG])0+/,"$1");
+  const t = T(k); await cargar(t);
   const e = LEX[t]._por[k]; if(!e) return;
-  if(e.x){ // raíz que no aparece sola en la Biblia: mostrarla sola
-    idioma = t==="g" ? "g" : "h"; document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.l===idioma));
-    $("lista").innerHTML = tarjeta(e).replace('<div class="det">','<div class="det"><span>Raíz que no aparece sola en la Biblia; de ella vienen otras palabras.</span>');
-    $("info").textContent = "Raíz de origen"; $("mas").hidden = true; return;
+  if(e.x){ // raíz que no aparece sola en la Biblia
+    idioma = t==="g" ? "g" : "h"; marcarIdioma();
+    $("lista").innerHTML = `<p class="info">Raíz de origen: no aparece sola en la Biblia, pero de ella vienen otras palabras.</p>` + fila(e);
+    $("info").textContent = "Raíz de origen"; $("mas").hidden = true; alternar($("lista").querySelector(".ent"), true); return;
   }
-  idioma = t==="g" ? "g" : (e.a ? "a" : "h"); letra = e._k[0]; busca=""; $("q").value=""; tipo=""; $("tipo").value="";
-  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.l===idioma));
-  abc(); lista = filtrar(); vistos = 0; $("lista").innerHTML="";
-  const pos = lista.indexOf(e); while(vistos <= pos) pintar(false);
+  idioma = t==="g" ? "g" : (e.a ? "a" : "h"); busca=""; $("q").value=""; tipo=""; orden="orig"; $("orden").value="orig";
+  $("tipo").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.t===""));
+  letra = e._k[0]; marcarIdioma(); abc(); lista = filtrar(); vistos = 0; $("lista").innerHTML=""; ultimoGrupo=null;
+  const pos = lista.indexOf(e); while(vistos <= pos && vistos < lista.length) pintar(false);
   const el = document.getElementById(k);
-  if(el){ document.querySelectorAll(".marcado").forEach(x=>x.classList.remove("marcado")); el.classList.add("marcado"); el.scrollIntoView({block:"center"}); }
+  if(el){ document.querySelectorAll(".marcado").forEach(x=>x.classList.remove("marcado")); el.classList.add("marcado"); alternar(el, true); el.scrollIntoView({block:"start"}); }
   try{ history.replaceState(null,"","#"+k); }catch(_){}
 }
 (async ()=>{
-  await Promise.all([cargar("h"), cargar("g"), indiceLibros()]);
+  try{ LIBROS = await (await fetch("datos/indice.json?v="+VD)).json(); }catch(e){ LIBROS = []; }
+  LIBROS.forEach((b,i)=>{ NOMBRE_LIBRO[b.id]=b.nombre; ORDEN_LIBRO[b.id]=i; });
+  await Promise.all([cargar("h"), cargar("g"), estudios()]);
+  contar();
   const k = decodeURIComponent(location.hash.slice(1));
-  if(/^[HG]\d+$/.test(k)) irA(k);
-  else { letra = "א"; abc(); pintar(); }
+  if(/^[HGhg]\d+$/.test(k)) irA(k);
+  else { abc(); pintar(); }
 })();
-addEventListener("hashchange", ()=>{ const k = decodeURIComponent(location.hash.slice(1)); if(/^[HG]\d+$/.test(k)) irA(k); });
+addEventListener("hashchange", ()=>{ const k = decodeURIComponent(location.hash.slice(1)); if(/^[HGhg]\d+$/.test(k)) irA(k); });
 }
 </script>
 </body>
