@@ -96,14 +96,17 @@ def main():
             for w, n in crudos:
                 if w != "YHWH" and w.lower() not in VACIAS: cuenta_l[w.lower()] += n
             us = [w for w, _ in cuenta_l.most_common()]
+            deriv = False
             if t in ("p", "l", "g"):
                 nombres = [w for w, n in crudos if w[:1].isupper() and w.lower() not in VACIAS and w != "YHWH" and n >= max(1, crudos[0][1] * 0.15)]
                 sig = ", ".join(list(dict.fromkeys(nombres))[:2])
             else:
                 sig = GL.get(k) if lang == "h" else GL.get(IL.base_gr(lema))
-                if not sig and us: sig = ", ".join(list(dict.fromkeys(us))[:4])
+                deriv = False
+                if not sig and us: sig = ", ".join(list(dict.fromkeys(us))[:4]); deriv = True
             nota, refs = origen(d, lang == "h")
             e = {"l": lema, "p": pr, "s": sig or ""}
+            if t not in ("p", "l", "g") and deriv: e["rv"] = 1
             if nota: e["on"] = nota
             if refs: e["o"] = refs
             if t: e["t"] = t

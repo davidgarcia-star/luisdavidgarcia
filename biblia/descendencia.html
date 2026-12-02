@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buscar descendencia: personajes de la Biblia de la A a la Z · Biblia Rollo y Códice</title>
+<meta name="description" content="Todos los personajes de la Biblia de la A a la Z con su descendencia completa, linaje, años de vida, función, reinado, siglo y reyes de su tiempo.">
+<link rel="icon" href="img/logo-miproaa.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+Hebrew:wght@400;600&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:light dark;--noche:#08132D;--real:#10224A;--oro:#F4B73F;
+    --fondo:light-dark(#f6f0e4,#1b1611);--papel:light-dark(#fffaf0,#241d16);--tinta:light-dark(#2b2118,#efe4d2);
+    --suave:light-dark(#6f5f52,#b8a790);--acento:light-dark(#8a3b12,#e7a46c);--dorado:light-dark(#8f6510,#e0b85e);--linea:light-dark(#e3d6bf,#3a3026);--resalte:light-dark(#fbe7b5,#4a3a1c)}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font:18px/1.55 "Newsreader",Georgia,serif}
+  a{color:var(--acento)}
+  button,input{font:inherit;font-size:16px;border:1px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta);padding:8px 12px;min-height:44px}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+  header{background:radial-gradient(70% 120% at 50% 0%,#1a3266,var(--real) 45%,var(--noche));color:#f7ecd4;padding:18px max(4vw,14px) 22px;text-align:center;position:relative}
+  header .volver{position:absolute;left:max(3vw,10px);top:14px;color:#f7ecd4;text-decoration:none;border:1px solid #ffffff40;border-radius:10px;padding:6px 12px;font-size:15px}
+  h1{margin:26px 0 4px;font:600 clamp(26px,5vw,48px)/1.1 "Cinzel",serif;letter-spacing:.05em;background:url(img/oro.jpg) 50% 40%/cover,#d6a64a;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 3px #0008)}
+  header p{margin:4px auto 0;max-width:780px;color:#e9d9b6;font-style:italic}
+  .barra{background:var(--papel);border-bottom:1px solid var(--linea);padding:10px max(3vw,10px);display:grid;gap:8px}
+  @media(min-width:700px){.barra{position:sticky;top:0;z-index:5}}
+  .fila{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  #q{flex:1 1 280px;max-width:520px}
+  .abc{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+  .abc button{min-width:38px;min-height:38px;padding:2px 6px;font:600 17px "Cinzel",serif;border-radius:8px}
+  .abc button[aria-pressed=true]{background:var(--oro);color:#1c1405;border-color:var(--oro)}
+  main{max-width:1100px;margin:0 auto;padding:14px max(3vw,10px) 60px;display:grid;gap:18px;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start}
+  @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+  .nombres{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:8px;max-height:72vh;overflow:auto}
+  @media(max-width:860px){.nombres{max-height:42vh}}
+  .nombres button{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid var(--linea);border-radius:0;min-height:40px;padding:6px 8px;background:transparent}
+  .nombres button small{color:var(--suave);margin-left:6px}
+  .nombres button.rey::after{content:" 👑"}.nombres button.prof::after{content:" 📜"}
+  .nombres button[aria-current=true]{background:var(--resalte);font-weight:600}
+  .ficha{background:var(--papel);border:1px solid var(--linea);border-radius:16px;padding:16px 18px}
+  .ficha h2{margin:0;font:700 clamp(24px,4vw,34px)/1.15 "Cinzel",serif;color:var(--acento)}
+  .ficha .orig{font:600 24px "Noto Serif Hebrew","Noto Serif",serif;color:var(--dorado)}
+  .ficha .orig small{font:italic 400 16px "Newsreader",serif;color:var(--suave)}
+  .func{display:inline-block;margin:6px 0;padding:4px 10px;border-radius:999px;background:#f4d8b0;color:#6a3a08;font:700 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+  dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 14px;margin:10px 0}
+  dt{font-weight:600;color:var(--acento)}dd{margin:0}
+  @media(max-width:560px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:6px}}
+  .lnk{border:none;background:none;padding:0;min-height:0;color:var(--acento);text-decoration:underline;cursor:pointer;font-size:inherit}
+  h3{font:700 20px "Cinzel",serif;margin:18px 0 6px;color:var(--dorado)}
+  .linaje{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:16px}
+  .linaje span.f{color:var(--suave)}
+  .arbol ul{list-style:none;margin:0;padding-left:20px;border-left:1px dashed var(--linea)}
+  .arbol>ul{padding-left:0;border:none}
+  .arbol li{margin:2px 0}
+  .arbol summary{cursor:pointer;padding:2px 0}
+  .arbol .gen{font-size:13px;color:var(--suave);margin-left:6px}
+  .controles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+  .controles button{min-height:38px;padding:4px 12px}
+  .nota{font-size:14px;color:var(--suave)}
+</style>
+</head>
+<body>
+<header>
+  <a class="volver" href="./">← Biblia</a>
+  <h1>Buscar descendencia</h1>
+  <p>Todos los personajes de la Biblia de la A a la Z. Escribe un nombre y verás su descendencia completa, su linaje, cuántos años vivió, cuál fue su función, su reinado, el siglo en que vivió y los reyes de su tiempo.</p>
+</header>
+<div class="barra">
+  <div class="fila"><input id="q" type="search" placeholder="Escribe un nombre: Abraham, David, Isaías, Rut…" aria-label="Buscar personaje" autocomplete="off"></div>
+  <div class="abc" id="abc" role="group" aria-label="Letra"></div>
+</div>
+<main>
+  <nav class="nombres" id="nombres" aria-label="Personajes"></nav>
+  <section class="ficha" id="ficha" aria-live="polite"><p>Cargando personajes…</p></section>
+</main>
+<p class="nota" style="text-align:center;max-width:900px;margin:0 auto 40px;padding:0 14px">Fuentes: <i>Theographic Bible Metadata</i> (Robert Rouse, CC BY-SA 4.0) para las relaciones familiares; nombres según la Reina-Valera; edades y reinados según el texto bíblico (fechas aproximadas de los reyes según E. R. Thiele). 👑 rey o reina · 📜 profeta.</p>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const VD = "2026-12-02-3";
+const sinAcento = t => String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+let P = [], LIBROS = {}, letra = "A", actual = null;
+const nombre = i => P[i] ? P[i].n + (P[i].q ? ` (${P[i].q})` : "") : "";
+function cita(r){
+  const m = String(r||"").match(/^(.+)\.(\d+)\.(\d+)$/); if(!m) return "";
+  return `<a href="./#${m[1]}-${m[2]}">${esc(LIBROS[m[1]]||m[1])} ${m[2]}:${m[3]}</a>`;
+}
+const lnk = i => `<button class="lnk" data-p="${i}">${esc(nombre(i))}</button>`;
+const anio = y => y<0 ? `${-y} a. C.` : `${y} d. C.`;
+function abc(){
+  const letras = [..."ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"];
+  $("abc").innerHTML = letras.map(c=>`<button data-c="${c}" aria-pressed="${letra===c}">${c}</button>`).join("");
+}
+function lista(){
+  const q = sinAcento($("q").value.trim());
+  let l = P.map((e,i)=>i).filter(i => q ? sinAcento(P[i].n).includes(q) : sinAcento(P[i].n)[0]===sinAcento(letra));
+  l.sort((a,b)=> (q ? (sinAcento(P[b].n).startsWith(q)) - (sinAcento(P[a].n).startsWith(q)) : 0) || P[a].n.localeCompare(P[b].n,"es") || (P[b].v||0)-(P[a].v||0));
+  $("nombres").innerHTML = l.length ? l.map(i=>{
+    const e = P[i], cls = /rey|reina/.test(e.funcion||"") ? "rey" : /profet/.test(e.funcion||"") ? "prof" : "";
+    return `<button class="${cls}" data-p="${i}" aria-current="${i===actual}">${esc(e.n)}${e.q?`<small>${esc(e.q)}</small>`:""}</button>`;
+  }).join("") : `<p class="nota" style="padding:8px">No hay personajes con ese nombre.</p>`;
+}
+function descendientes(i){
+  const vistos = new Set(), porGen = [];
+  let nivel = [i];
+  while(nivel.length){
+    const sig = [];
+    for(const x of nivel) for(const h of (P[x].h||[])) if(!vistos.has(h)){ vistos.add(h); sig.push(h); }
+    if(sig.length) porGen.push(sig.length);
+    nivel = sig;
+  }
+  return {total: vistos.size, porGen};
+}
+function linaje(i){
+  const l = [], vistos = new Set([i]);
+  let x = i;
+  while(P[x] && P[x].pa && P[x].pa.length){ const p = P[x].pa[0]; if(vistos.has(p)) break; vistos.add(p); l.push(p); x = p; }
+  return l;
+}
+function nodo(i, gen, abierto){
+  const e = P[i], hijos = (e.h||[]);
+  if(!hijos.length) return `<li>${lnk(i)}</li>`;
+  return `<li><details data-i="${i}" data-g="${gen}" ${abierto?"open":""}><summary>${lnk(i)}<span class="gen">${hijos.length} ${hijos.length===1?"hijo":"hijos"}</span></summary>${abierto?ramas(i,gen+1,gen<2):""}</details></li>`;
+}
+function ramas(i, gen, abrir){ return `<ul>${(P[i].h||[]).map(h=>nodo(h, gen, abrir)).join("")}</ul>`; }
+function ficha(i){
+  actual = i; const e = P[i];
+  const d = descendientes(i), lin = linaje(i);
+  let h = `<h2>${esc(e.n)}</h2>`;
+  if(e.o) h += `<div class="orig"><bdi>${esc(e.o)}</bdi> <small>(${esc(e.p)})</small></div>`;
+  if(e.funcion) h += `<span class="func">${esc(e.funcion)}</span>`;
+  h += `<dl>`;
+  if(e.reino) h += `<dt>Reino</dt><dd>${esc(e.reino)}</dd>`;
+  if(e.reinado) h += `<dt>Reinado</dt><dd>${esc(e.reinado)}</dd>`;
+  if(e.anios) h += `<dt>Tiempo que reinó</dt><dd>${esc(e.anios)}</dd>`;
+  if(e.edad_inicio) h += `<dt>Edad al empezar a reinar</dt><dd>${e.edad_inicio} años</dd>`;
+  if(e.edad) h += `<dt>Años que vivió</dt><dd>${e.edad} años${e.edad_cita?` (${esc(e.edad_cita)})`:""}</dd>`;
+  else if(e.edad_cita) h += `<dt>Años que vivió</dt><dd>${esc(e.edad_cita)}</dd>`;
+  else if(e.b && e.d) h += `<dt>Años que vivió</dt><dd>unos ${e.d-e.b} años (aprox.)</dd>`;
+  if(e.b || e.d) h += `<dt>Época</dt><dd>${e.b?`nació hacia el ${anio(e.b)}`:""}${e.b&&e.d?"; ":""}${e.d?`murió hacia el ${anio(e.d)}`:""} (fechas aproximadas)</dd>`;
+  if(e.siglo) h += `<dt>Siglo</dt><dd>${esc(e.siglo)}</dd>`;
+  if(e.reyes) h += `<dt>Reyes de su tiempo</dt><dd>${esc(e.reyes)}</dd>`;
+  if(e.cita) h += `<dt>Dónde leer</dt><dd>${esc(e.cita)}</dd>`;
+  if(e.pa) h += `<dt>Padre</dt><dd>${e.pa.map(lnk).join(", ")}</dd>`;
+  if(e.ma) h += `<dt>Madre</dt><dd>${e.ma.map(lnk).join(", ")}</dd>`;
+  if(e.c) h += `<dt>${e.g==="f"?"Esposo":"Esposa(s)"}</dt><dd>${e.c.map(lnk).join(", ")}</dd>`;
+  const herm = e.pa ? P.map((x,j)=>j).filter(j=>j!==i && P[j].pa && P[j].pa[0]===e.pa[0]) : [];
+  if(herm.length) h += `<dt>Hermanos</dt><dd>${herm.map(lnk).join(", ")}</dd>`;
+  if(e.h) h += `<dt>Hijos</dt><dd>${e.h.map(lnk).join(", ")}</dd>`;
+  if(e.r) h += `<dt>Primera mención</dt><dd>${cita(e.r)}${e.v?` · aparece en ${e.v} versículos`:""}</dd>`;
+  h += `</dl>`;
+  if(lin.length){
+    h += `<h3>Linaje (de padre en padre)</h3><div class="linaje">${[i, ...lin].reverse().map((x,k,arr)=>lnk(x)+(k<arr.length-1?' <span class="f">→</span>':"")).join(" ")}</div>`;
+  }
+  h += `<h3>Descendencia completa</h3>`;
+  if(!d.total) h += `<p class="nota">La Biblia no menciona descendientes de ${esc(e.n)}.</p>`;
+  else {
+    h += `<p>${d.total} ${d.total===1?"descendiente":"descendientes"} en ${d.porGen.length} ${d.porGen.length===1?"generación":"generaciones"} (${d.porGen.map((n,k)=>`${k+1}.ª: ${n}`).join(" · ")}).</p>
+      <div class="controles"><button id="abrirTodo">Abrir todo</button><button id="cerrarTodo">Cerrar todo</button></div>
+      <div class="arbol" id="arbol">${ramas(i, 1, true)}</div>`;
+  }
+  $("ficha").innerHTML = h;
+  const ab = $("abrirTodo"); if(ab) ab.onclick = ()=>{ let n=0; const abrir = ()=>{ $("arbol").querySelectorAll("details:not([open])").forEach(x=>{ if(n++<4000) x.open = true; }); }; for(let k=0;k<40;k++) abrir(); };
+  const ce = $("cerrarTodo"); if(ce) ce.onclick = ()=>$("arbol").querySelectorAll("details[open]").forEach(x=>x.open=false);
+  try{ history.replaceState(null,"","#p"+i); }catch(_){}
+  lista();
+  if(innerWidth < 860) $("ficha").scrollIntoView({behavior:"smooth", block:"start"});
+}
+document.addEventListener("toggle", e=>{
+  const d = e.target; if(!(d instanceof HTMLDetailsElement) || !d.open || d.querySelector("ul")) return;
+  d.insertAdjacentHTML("beforeend", ramas(Number(d.dataset.i), Number(d.dataset.g)+1, false));
+}, true);
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-p]"); if(b){ e.preventDefault(); ficha(Number(b.dataset.p)); return; }
+  const c = e.target.closest("#abc button"); if(c){ letra = c.dataset.c; $("q").value=""; abc(); lista(); }
+});
+let tq; $("q").oninput = ()=>{ clearTimeout(tq); tq = setTimeout(()=>{ lista(); const q = sinAcento($("q").value.trim()); const exacto = P.findIndex(e=>sinAcento(e.n)===q && e.funcion); if(exacto>=0) ficha(exacto); }, 200); };
+(async ()=>{
+  const [d, ind] = await Promise.all([fetch("datos/descendencia.json?v="+VD).then(r=>r.json()), fetch("datos/indice.json?v="+VD).then(r=>r.json()).catch(()=>[])]);
+  P = d.p; ind.forEach(b=>LIBROS[b.id]=b.nombre);
+  abc();
+  const m = location.hash.match(/^#p(\d+)$/);
+  if(m && P[m[1]]){ letra = sinAcento(P[m[1]].n)[0].toUpperCase(); abc(); ficha(Number(m[1])); }
+  else { lista(); const ab = P.findIndex(e=>e.n==="Abraham" && e.funcion); if(ab>=0) ficha(ab); }
+})();
+}
+</script>
+</body>
+</html>
