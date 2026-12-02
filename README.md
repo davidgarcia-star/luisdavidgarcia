@@ -2,6 +2,12 @@
 
 🌐 **Sitio web:** https://davidgarcia-star.github.io/luisdavidgarcia/
 
+## 📖 Biblia Rollo y Códice
+
+Biblia en español extraída de los manuscritos más antiguos (Códice Sinaítico, papiros griegos, Códice de Leningrado y Rollos del Mar Muerto), en lenguaje moderno y antiguo, con palabras originales en hebreo y griego, notas y audio.
+
+▶ [Leer la Biblia Rollo y Códice](https://davidgarcia-star.github.io/luisdavidgarcia/biblia/)
+
 ## 🎮 Juegos bíblicos (toca para jugar)
 
 | Juego | Jugar ahora |

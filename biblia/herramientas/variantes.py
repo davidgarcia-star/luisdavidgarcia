@@ -1,0 +1,92 @@
+"""El Códice Sinaítico es la fuente principal del Nuevo Testamento.
+Donde la Reina-Valera 1909 (texto antiguo) difiere de él, el texto se CORRIGE según el Sinaítico
+y lo que decía la Reina-Valera queda solo en una nota.
+
+Cada corrección se comprueba antes con los datos del manuscrito (texto del copista original):
+  falta  = números Strong que NO deben estar en el versículo del Sinaítico
+  tiene  = números Strong que SÍ deben estar
+  crudo  = letras que deben aparecer en el texto del Sinaítico
+  sin    = letras que NO deben aparecer
+  cuenta = cuántas veces aparece un número Strong
+  cambios = [(texto de la Reina-Valera, texto corregido según el Sinaítico), ...]
+  extra  = explicación adicional (opcional)
+  info   = nota informativa sin cambiar el texto (cuando el Sinaítico confirma lo que dice la Reina-Valera)
+Si una condición falla o el texto no se encuentra, no se cambia nada (y el programa lo avisa)."""
+
+VARIANTES = {
+ "mateo.1.25": {"falta": [4416], "cambios": [("parió a su hijo primogénito", "parió un hijo")]},
+ "mateo.5.44": {"falta": [2127], "cambios": [("Amad a vuestros enemigos, bendecid a los que os maldicen, haced bien a los que os aborrecen, y orad por los que os ultrajan y os persiguen", "Amad a vuestros enemigos, y orad por los que os persiguen")]},
+ "mateo.6.4": {"sin": ["φανερ"], "cambios": [("él te recompensará en público.", "él te recompensará.")]},
+ "mateo.6.6": {"sin": ["φανερ"], "cambios": [("te recompensará en público.", "te recompensará.")]},
+ "mateo.6.13": {"falta": [932, 1391], "cambios": [("mas líbranos del mal: porque tuyo es el reino, y el poder, y la gloria, por todos los siglos. Amén.", "mas líbranos del mal.")],
+                "extra": "La frase final se añadió más tarde en manuscritos posteriores, probablemente desde el uso en el culto."},
+ "mateo.9.13": {"falta": [3341], "cambios": [("sino pecadores a arrepentimiento.", "sino pecadores.")]},
+ "mateo.19.17": {"tiene": [2065], "cambios": [("¿Por qué me llamas bueno? Ninguno es bueno sino uno, es a saber, Dios:", "¿Por qué me preguntas de lo bueno? Uno es el bueno:")]},
+ "mateo.20.16": {"falta": [1588], "cambios": [("Así los primeros serán postreros, y los postreros primeros: porque muchos son llamados, mas pocos escogidos.", "Así los postreros serán primeros, y los primeros postreros.")]},
+ "mateo.20.22": {"falta": [908], "cambios": [(", y ser bautizados del bautismo de que yo soy bautizado?", "?")], "extra": "Las palabras sobre el bautismo sí aparecen en Marcos 10:38."},
+ "mateo.24.36": {"tiene": [5207], "cambios": [("Empero del día y hora nadie sabe, ni aun los ángeles de los cielos, sino mi Padre solo.", "Empero de aquel día y hora nadie sabe, ni aun los ángeles de los cielos, ni el Hijo, sino el Padre solo.")],
+                 "extra": "Las palabras «ni el Hijo» también están en Marcos 13:32."},
+ "mateo.27.35": {"falta": [4137], "cambios": [("echando suertes: para que se cumpliese lo que fue dicho por el profeta: Se repartieron mis vestidos, y sobre mi ropa echaron suertes.", "echando suertes.")],
+                 "extra": "La cita del profeta sí aparece en Juan 19:24."},
+ "marcos.1.1": {"falta": [5207], "cambios": [("Principio del evangelio de Jesucristo, Hijo de Dios.", "Principio del evangelio de Jesucristo.")]},
+ "marcos.9.29": {"falta": [3521], "cambios": [("sino con oración y ayuno.", "sino con oración.")]},
+ "marcos.10.24": {"sin": ["πεποιθ"], "cambios": [("¡Hijos, cuán difícil es entrar en el reino de Dios, los que confían en las riquezas!", "¡Hijos, cuán difícil es entrar en el reino de Dios!")]},
+ "lucas.2.14": {"crudo": ["ευδοκιασ"], "cambios": [("y en la tierra paz, buena voluntad para con los hombres.", "y en la tierra paz en los hombres de buena voluntad.")],
+                "extra": "«De buena voluntad» quiere decir: en quienes Dios se complace."},
+ "lucas.4.4": {"falta": [4487], "cambios": [("Que no con pan solo vivirá el hombre, mas con toda palabra de Dios.", "Que no con pan solo vivirá el hombre.")], "extra": "La frase completa sí aparece en Mateo 4:4."},
+ "lucas.4.8": {"falta": [4567], "cambios": [("le dijo: Vete de mí, Satanás, porque escrito está:", "le dijo: Escrito está:")], "extra": "«Vete, Satanás» sí aparece en Mateo 4:10."},
+ "lucas.4.18": {"falta": [2390], "cambios": [("me ha enviado para sanar a los quebrantados de corazón; para pregonar", "me ha enviado para pregonar")]},
+ "lucas.9.55": {"falta": [4151], "cambios": [("los reprendió, diciendo: Vosotros no sabéis de qué espíritu sois;", "los reprendió.")]},
+ "lucas.9.56": {"falta": [5590], "cambios": [("Porque el Hijo del hombre no ha venido para perder las almas de los hombres, sino para salvarlas. Y se fueron", "Y se fueron")]},
+ "lucas.11.2": {"crudo": ["πατερ αγιασθητω"], "cambios": [("Padre nuestro que estás en los cielos; sea tu nombre santificado.", "Padre, sea tu nombre santificado.")],
+                "extra": "«Padre nuestro que estás en los cielos» sí está en Mateo 6:9."},
+ "lucas.22.43": {"tiene": [32], "info": "Lucas 22:43-44 (el ángel y el sudor como gotas de sangre) sí están en el texto del copista original del Códice Sinaítico; un corrector posterior los marcó como dudosos. Faltan en el papiro P75 (siglo III)."},
+ "lucas.23.34": {"tiene": [863], "info": "«Padre, perdónalos, porque no saben lo que hacen» sí está en el texto original del Códice Sinaítico; falta en el papiro P75 (siglo III)."},
+ "lucas.24.51": {"falta": [399], "cambios": [("se fue de ellos; y era llevado arriba al cielo.", "se fue de ellos.")], "extra": "Ver Hechos 1:9."},
+ "juan.1.3": {"crudo": ["ουδεν"], "cambios": [("y sin él nada de lo que es hecho, fue hecho.", "y sin él nada fue hecho.")]},
+ "juan.1.4": {"crudo": ["ζωη εστιν"], "cambios": [("En él estaba la vida, y la vida era la luz de los hombres.", "Lo que fue hecho, en él es vida: y la vida era la luz de los hombres.")]},
+ "juan.1.15": {"sin": ["λεγων", "ειπον"], "cambios": [("Juan dio testimonio de él, y clamó diciendo: Este es del que yo decía: El que viene tras mí, es antes de mí: porque es primero que yo.", "Juan da testimonio de él, y clamó: Este era el que viene tras mí, el cual es antes de mí: porque era primero que yo.")]},
+ "juan.1.17": {"falta": [5547], "cambios": [("por Jesucristo fue hecha.", "por Jesús fue hecha.")]},
+ "juan.1.18": {"tiene": [3439, 2316], "falta": [5207], "cambios": [("el unigénito Hijo, que está en el seno del Padre", "el unigénito Dios, en el seno del Padre")],
+               "extra": "Así dicen también los papiros más antiguos (P66 y P75, siglos II–III)."},
+ "juan.1.20": {"cuenta": {3670: 1}, "cambios": [("Y confesó, y no negó; mas declaró: No soy yo el Cristo.", "Y confesó, y no negó: No soy yo el Cristo.")]},
+ "juan.1.24": {"crudo": ["και απεσταλμενοι"], "cambios": [("Y los que habían sido enviados eran de los Fariseos.", "Y habían sido enviados de los Fariseos.")]},
+ "juan.1.25": {"falta": [2065], "cambios": [("Y preguntáronle, y dijéronle:", "Y dijéronle:")]},
+ "juan.1.27": {"falta": [1715], "cambios": [("Este es el que ha de venir tras mí, el cual es antes de mí: del cual", "El que ha de venir tras mí, del cual")]},
+ "juan.1.28": {"tiene": [963], "cambios": [("Betábara", "Betania")]},
+ "juan.1.29": {"falta": [2491], "cambios": [("ve Juan a Jesús", "ve a Jesús")]},
+ "juan.1.34": {"tiene": [1588], "cambios": [("el Hijo de Dios", "el Escogido de Dios")], "extra": "Un corrector posterior del Sinaítico lo cambió a «el Hijo de Dios». Ver Isaías 42:1."},
+ "juan.1.42": {"tiene": [2491], "cambios": [("hijo de Jonás", "hijo de Juan")]},
+ "juan.1.51": {"sin": ["απαρτι", "απ αρτι"], "cambios": [("De aquí adelante veréis", "Veréis")]},
+ "juan.2.3": {"crudo": ["συνετελεσθη"], "cambios": [("Y faltando el vino, la madre de Jesús le dijo: Vino no tienen.", "Y no tenían vino, porque se había acabado el vino de las bodas. Entonces la madre de Jesús le dijo: No hay vino.")]},
+ "juan.2.12": {"falta": [3101], "cambios": [("él, y su madre, y hermanos, y discípulos;", "él, y su madre, y sus hermanos;")]},
+ "juan.3.5": {"crudo": ["ειδειν"], "cambios": [("no puede entrar en el reino de Dios.", "no puede ver el reino de los cielos.")]},
+ "juan.3.13": {"cuenta": {3772: 2}, "cambios": [("el Hijo del hombre, que está en el cielo.", "el Hijo del hombre.")]},
+ "juan.3.15": {"falta": [622], "cambios": [("no se pierda, sino que tenga vida eterna.", "tenga vida eterna.")]},
+ "juan.6.47": {"crudo": ["πιστευων εχει"], "cambios": [("El que cree en mí, tiene vida eterna.", "El que cree, tiene vida eterna.")]},
+ "juan.7.8": {"crudo": ["εγω ουκ αναβαινω"], "cambios": [("yo no subo aún a esta fiesta", "yo no subo a esta fiesta")]},
+ "hechos.2.30": {"falta": [4561], "cambios": [("que del fruto de su lomo, cuanto a la carne, levantaría al Cristo que se sentaría sobre su trono;", "que del fruto de su lomo sentaría uno sobre su trono;")]},
+ "hechos.9.5": {"falta": [2759], "cambios": [("a quien tú persigues: dura cosa te es dar coces contra el aguijón.", "a quien tú persigues.")], "extra": "«Dura cosa te es dar coces contra el aguijón» sí aparece en Hechos 26:14."},
+ "hechos.9.6": {"falta": [5141], "cambios": [("El, temblando y temeroso, dijo: Señor, ¿qué quieres que haga? Y el Señor le dice: Levántate", "Mas levántate")]},
+ "romanos.8.1": {"falta": [4043], "cambios": [("en Cristo Jesús, los que no andan conforme a la carne, mas conforme al espíritu.", "en Cristo Jesús.")], "extra": "Esas palabras sí aparecen en el versículo 4."},
+ "romanos.14.10": {"tiene": [2316], "falta": [5547], "cambios": [("el tribunal de Cristo", "el tribunal de Dios")]},
+ "romanos.16.25": {"tiene": [3466], "info": "Romanos 16:25-27 (la doxología final): en los manuscritos aparece en lugares distintos (después de 14:23, 15:33 o 16:24). El Códice Sinaítico la tiene aquí, al final de la carta."},
+ "1corintios.6.20": {"falta": [4151], "cambios": [("en vuestro cuerpo y en vuestro espíritu, los cuales son de Dios.", "en vuestro cuerpo.")]},
+ "1corintios.11.24": {"falta": [2983], "cambios": [("lo partió, y dijo: Tomad, comed: esto es mi cuerpo que por vosotros es partido:", "lo partió, y dijo: Esto es mi cuerpo que es por vosotros:")]},
+ "galatas.3.1": {"falta": [225], "cambios": [("¿quién os fascinó, para no obedecer a la verdad, ante cuyos ojos Jesucristo fue ya descrito como crucificado entre vosotros?", "¿quién os fascinó, ante cuyos ojos Jesucristo fue ya descrito como crucificado?")]},
+ "efesios.1.1": {"falta": [2181], "cambios": [("a los santos y fieles en Cristo Jesús que están en Efeso:", "a los santos y fieles en Cristo Jesús:")],
+                 "extra": "El copista original del Sinaítico no nombra ninguna ciudad; por eso muchos piensan que era una carta para varias iglesias."},
+ "efesios.5.30": {"falta": [3747], "cambios": [("de su cuerpo, de su carne y de sus huesos.", "de su cuerpo.")]},
+ "colosenses.1.14": {"falta": [129], "cambios": [("tenemos redención por su sangre, la remisión", "tenemos redención, la remisión")], "extra": "«Por su sangre» sí aparece en Efesios 1:7."},
+ "1timoteo.3.16": {"tiene": [3739], "falta": [2316], "cambios": [("Dios ha sido manifestado en carne", "El cual ha sido manifestado en carne")]},
+ "1timoteo.6.5": {"falta": [868], "cambios": [("que tienen la piedad por granjería: apártate de los tales.", "que tienen la piedad por granjería.")]},
+ "1pedro.4.14": {"falta": [987], "cambios": [("porque la gloria y el Espíritu de Dios reposan sobre vosotros. Cierto, según ellos, él es blasfemado, mas según vosotros es glorificado.", "porque el Espíritu de la gloria y de su poder, el Espíritu de Dios, reposa sobre vosotros.")]},
+ "1juan.5.7": {"falta": [3962], "cambios": [("Porque tres son los que dan testimonio en el cielo, el Padre, el Verbo, y el Espíritu Santo: y estos tres son uno.", "Porque tres son los que dan testimonio:")],
+               "extra": "Las palabras sobre el Padre, el Verbo y el Espíritu Santo «en el cielo» (la llamada «coma joánica») no aparecen en ningún manuscrito griego antiguo."},
+ "1juan.5.8": {"falta": [1093], "cambios": [("Y tres son los que dan testimonio en la tierra, el Espíritu", "El Espíritu")]},
+ "apocalipsis.1.11": {"falta": [2078], "sin": ["ασια"], "cambios": [("Que decía: Yo soy el Alpha y Omega, el primero y el último. Escribe", "Que decía: Escribe"), ("a las siete iglesias que están en Asia;", "a las siete iglesias;")]},
+ "apocalipsis.11.17": {"sin": ["ερχομεν"], "cambios": [("que eres y que eras y que has de venir,", "que eres y que eras,")]},
+ "apocalipsis.21.24": {"falta": [4982], "cambios": [("Y las naciones que hubieren sido salvas andarán", "Y las naciones andarán")]},
+ "apocalipsis.22.14": {"tiene": [4150], "cambios": [("los que guardan sus mandamientos", "los que lavan sus ropas")]},
+ "apocalipsis.22.19": {"tiene": [3586], "cambios": [("del libro de la vida", "del árbol de la vida")]},
+}

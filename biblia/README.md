@@ -1,0 +1,58 @@
+# Biblia Rollo y Códice
+
+**Extraída de los manuscritos más antiguos:** Códice Sinaítico, papiros griegos, Códice de Leningrado y Rollos del Mar Muerto.
+
+Una obra de MIPROAA — Ministerio Profético Ardiendo por el Avivamiento. Creada por Luis David Esteban García.
+
+🌐 https://davidgarcia-star.github.io/luisdavidgarcia/biblia/
+
+## Dos versiones
+
+| Versión | Qué es |
+|---|---|
+| **Lenguaje moderno** | Traducción nueva al español de hoy, hecha directamente de los manuscritos. Se completa capítulo por capítulo (ya están Génesis 1, Salmo 23 y Juan 1–3). Mientras un capítulo no está listo, se muestra la versión antigua. |
+| **Lenguaje antiguo** | Reina-Valera 1909 (dominio público, ortografía actualizada). En el Nuevo Testamento está **corregida según el Códice Sinaítico**. |
+
+## La regla principal: en el Nuevo Testamento manda el Códice Sinaítico
+
+- La versión moderna se traduce del texto del **copista original** del Códice Sinaítico (siglo IV). Solo donde ese copista se saltó palabras por descuido (y la frase queda incompleta) se toman de los papiros más antiguos y del corrector, siempre con una nota.
+- En la versión antigua, los **versículos** que no están en el Sinaítico (por ejemplo Mateo 17:21, Marcos 16:9-20, Juan 7:53 – 8:11, Hechos 8:37) salen del texto y se muestran aparte, cerrados.
+- Las **frases** que la Reina-Valera tomó de manuscritos posteriores se corrigieron según el Sinaítico en 64 versículos. Lo que decía la Reina-Valera queda en la nota (†). Cada corrección se comprueba antes con los datos del manuscrito (`herramientas/variantes.py`).
+- Pendiente: en unos 250 versículos de la versión antigua quedan diferencias pequeñas (por ejemplo, la Reina-Valera dice «Jesús» donde el Sinaítico dice «él»). La versión moderna ya no tiene esas diferencias.
+
+## Antiguo Testamento
+
+Texto hebreo del Códice de Leningrado (año 1008), comparado en las notas con los Rollos del Mar Muerto y la Septuaginta.
+
+## En cada capítulo
+
+- Arriba se indica el idioma original y el manuscrito de donde viene.
+- En las palabras clave (espíritu, alma, gracia, pacto, fe…) aparece encima la palabra original con su pronunciación entre paréntesis, solo si esa palabra está de verdad en el original de ese versículo (máximo 2 por versículo). Al tocarla se ve su significado.
+- Notas (†), audio con la voz del dispositivo, búsqueda «Ir a», nombre de Dios a elegir (SEÑOR, Yahveh o Jehová), contador de visitantes y fondo de manuscrito antiguo que cambia según el libro.
+
+## Fuentes y créditos
+
+- **Códice Sinaítico:** transcripción del *Codex Sinaiticus Project* (Biblioteca Británica, Biblioteca de la Universidad de Leipzig, Biblioteca Nacional de Rusia y monasterio de Santa Catalina; transcripción del Instituto para la Investigación Textual del Nuevo Testamento, Münster, y la Universidad de Birmingham), licencia CC BY-NC-SA 3.0 — [github.com/itsee-birmingham/codex-sinaiticus](https://github.com/itsee-birmingham/codex-sinaiticus).
+- **Códice de Leningrado:** *Westminster Leningrad Codex* (dominio público) y *Open Scriptures Hebrew Bible* (CC BY 4.0).
+- **Reina-Valera 1909:** dominio público, texto digital del proyecto *bible_databases* (scrollmapper).
+- **Números Strong:** James Strong (1890), dominio público.
+- **Versión moderna:** traducción hecha con ayuda de inteligencia artificial (Claude, de Anthropic); en revisión.
+
+## Estructura
+
+```
+biblia/
+├── index.html              portada + lector
+├── img/                    logo de MIPROAA y portada para compartir
+├── datos/                  indice.json, claves.json y un archivo por libro (66)
+└── herramientas/
+    ├── construir.py        genera datos/ a partir de las fuentes
+    ├── sinaitico.py        lee el texto del copista original del Códice Sinaítico
+    ├── texto_sinaitico.py  muestra el texto griego de un capítulo (para traducir)
+    ├── variantes.py        correcciones de la Reina-Valera según el Sinaítico (comprobadas)
+    ├── moderna.json        ← AQUÍ va la versión moderna, capítulo por capítulo
+    ├── notas_manuscritos.json  notas (Sinaítico, papiros, Qumrán…)
+    └── claves.json         palabras clave en hebreo y griego
+```
+
+Para regenerar los datos: clonar `openscriptures/morphhb`, `itsee-birmingham/codex-sinaiticus` y `scrollmapper/bible_databases` (SpaRV.json) junto a los archivos de `herramientas/`, ejecutar `python3 construir.py ../datos`, y cambiar el número `VD` en `index.html` para que la caché del sitio traiga los datos nuevos.
