@@ -1594,12 +1594,13 @@ function drawHUD(dt){const c=hx,d=hud.dpr||1;c.setTransform(d,0,0,d,0,0);c.clear
  W=W0;c.restore()}
 
 /* ---------------- CICLO PRINCIPAL ---------------- */
-let fpsAcc=0,fpsN=0;
+let fpsAcc=0,fpsN=0,menuAlt=0;
 function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
  if(SC){if(state==='play'||state==='winAnim'){T+=dt;update(dt)}else if(state==='menu'||state==='loadingMenu')T+=dt;
   if(G&&(state==='play'||state==='winAnim'||state==='verse'||state==='pause'||state==='lost'||state==='end')){if(state==='play'||state==='winAnim')syncLevel(dt);camFollow(P.x+P.w/2,false,dt)}
   else if(state==='menu'){syncMenu(dt);camFollow(430,true,dt)}
-  if(state!=='loading'){SC.dyn.upd(null);PL.upd(null);const vw=VIEW_W;renderScene([SC.root,SC.dyn,PL],CAM.tgt[0]-vw*.8-300,CAM.tgt[0]+vw*.8+300,T,cv.width,cv.height)}}
+  /* en el menú la escena de fondo se dibuja a 30 cuadros por segundo (se ve igual de suave y el celular trabaja la mitad) */if(state==='menu')menuAlt^=1;else menuAlt=0;
+  if(state!=='loading'&&!menuAlt){SC.dyn.upd(null);PL.upd(null);const vw=VIEW_W;renderScene([SC.root,SC.dyn,PL],CAM.tgt[0]-vw*.8-300,CAM.tgt[0]+vw*.8+300,T,cv.width,cv.height)}}
  drawHUD(dt);
  if(state==='play'){fpsAcc+=dt;fpsN++;if(fpsN>=90){const avg=fpsAcc/fpsN;fpsAcc=fpsN=0;
   if(avg>1/36&&QUALITY.scale>.55){QUALITY.scale*=.85;resize()}else if(avg<1/57&&QUALITY.scale<1){QUALITY.scale=Math.min(1,QUALITY.scale*1.08);resize()}}}

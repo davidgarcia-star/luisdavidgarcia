@@ -6,6 +6,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <script>/* Protección: que nadie meta esta página dentro de otra (clickjacking) */if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = 'none'; } }</script>
 <script>/* Equipos modestos (poca memoria, Android viejo): sin desenfoques de fondo, que son lo que más traba la pantalla en esos teléfonos */(function(){try{var n=navigator,u=n.userAgent||'',a=+((u.match(/Android (\d+)/)||[])[1]||0),m=n.deviceMemory||0,c=n.hardwareConcurrency||0;if((m&&m<=3)||(a&&a<=9)||(/Android/.test(u)&&c&&c<=4))document.documentElement.classList.add('equipo-modesto')}catch(e){}})()</script>
+<style>.fuera-de-vista,.fuera-de-vista *,.fuera-de-vista *::before,.fuera-de-vista *::after{animation-play-state:paused!important}</style>
 <style>.equipo-modesto *,.equipo-modesto *::before,.equipo-modesto *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}</style>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#040B1D">
@@ -3440,13 +3441,14 @@
     var w = 0, h = 0, dpr = 1, parts = [], running = false, visible = true;
 
     function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        // las chispas son brillos suaves: a 1 píxel por punto se ven igual y el celular dibuja 4 veces menos
+        dpr = 1;
         w = hero.clientWidth;
         h = hero.clientHeight;
         canvas.width = w * dpr;
         canvas.height = h * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        var n = w < 700 ? 34 : 70;
+        var n = w < 700 ? (document.documentElement.classList.contains('equipo-modesto') ? 20 : 34) : 70;
         parts = [];
         for (var i = 0; i < n; i++) parts.push(spawn(true));
     }
@@ -3474,15 +3476,28 @@
             p.x += p.vx + Math.sin(p.sway) * .35;
             var fade = Math.max(0, Math.min(1, (p.y / h) * 1.4));
             var a = fade * p.life;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-            ctx.fillStyle = 'hsla(' + p.hue + ',100%,60%,' + a.toFixed(3) + ')';
-            ctx.shadowColor = 'hsla(' + p.hue + ',100%,55%,.9)';
-            ctx.shadowBlur = 8;
-            ctx.fill();
+            // chispa ya dibujada una vez con su brillo (antes el brillo «shadowBlur» se calculaba
+            // en cada chispa y en cada cuadro: era lo que más trababa el inicio en celulares)
+            var R = p.r + 8;
+            ctx.globalAlpha = a;
+            ctx.drawImage(sprite(p.hue), p.x - R, p.y - R, R * 2, R * 2);
             if (p.y < -10) parts[i] = spawn(false);
         }
+        ctx.globalAlpha = 1;
         requestAnimationFrame(frame);
+    }
+    var sprites = {};
+    function sprite(hue) {
+        if (sprites[hue]) return sprites[hue];
+        var c = document.createElement('canvas'); c.width = c.height = 40;
+        var g = c.getContext('2d');
+        var gr = g.createRadialGradient(20, 20, 0, 20, 20, 20);
+        gr.addColorStop(0, 'hsla(' + hue + ',100%,62%,1)');
+        gr.addColorStop(.12, 'hsla(' + hue + ',100%,60%,1)');
+        gr.addColorStop(.3, 'hsla(' + hue + ',100%,55%,.45)');
+        gr.addColorStop(1, 'hsla(' + hue + ',100%,55%,0)');
+        g.fillStyle = gr; g.fillRect(0, 0, 40, 40);
+        return (sprites[hue] = c);
     }
 
     function start() {
@@ -4593,6 +4608,9 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 </script>
+<script>/* Velocidad: las animaciones de las partes que no se están viendo se detienen (siguen al volver a verlas).
+   Así el celular solo trabaja en lo que está en pantalla y el desplazamiento va más suave. */
+(function(){if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('fuera-de-vista',!e.isIntersecting)})},{rootMargin:'200px 0px'});document.querySelectorAll('main > section, main > .divisor, main > .marquee-clip, .site-footer').forEach(function(el){io.observe(el)})})();</script>
 <script src="sugerencias.js?v=1" data-origen="Sitio web de MIPROAA" data-lado="left" data-abajo="62"></script>
 <script>/* Caché para abrir más rápido desde la segunda visita */if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('sw.js').catch(function(){})},1500)})}</script>
 </body>
