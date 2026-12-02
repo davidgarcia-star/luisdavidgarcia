@@ -3,276 +3,400 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biblia Raíces — Traducción desde los textos originales</title>
-<meta name="description" content="Biblia en español traducida directamente del hebreo, arameo y griego, con interlineal, notas y audio.">
+<title>Biblia Raíces</title>
+<meta name="description" content="Biblia en español con el texto hebreo y griego original palabra por palabra, notas sobre los manuscritos (Códice Sinaítico, Vaticano, Leningrado, Qumrán) y audio.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="../favicon-48.png">
 <style>
-  :root{
-    --fondo:#f6f0e4; --papel:#fffaf0; --tinta:#2b2118; --suave:#7a6a58;
-    --acento:#8a3b12; --acento2:#b8862b; --linea:#e3d6bf; --resalte:#fbe7b5;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --fondo:#1b1611; --papel:#241d16; --tinta:#efe4d2; --suave:#b3a28c;
-      --acento:#e09a5f; --acento2:#d9b25c; --linea:#3a3026; --resalte:#4a3a1c; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--fondo);color:var(--tinta);
-    font-family:Georgia,"Times New Roman",serif;line-height:1.7}
+  :root{color-scheme:light dark;
+    --fondo:light-dark(#f6f0e4,#1b1611);--papel:light-dark(#fffaf0,#241d16);--tinta:light-dark(#2b2118,#efe4d2);
+    --suave:light-dark(#76665a,#b3a28c);--acento:light-dark(#8a3b12,#e09a5f);--oro:light-dark(#9a6d16,#d9b25c);
+    --linea:light-dark(#e3d6bf,#3a3026);--resalte:light-dark(#fbe7b5,#4a3a1c);--raiz:light-dark(#2f6b3a,#7fc48b)}
+  :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.7 Georgia,"Times New Roman",serif;overflow-x:clip}
   header{background:var(--acento);color:#fff;padding:14px 16px;text-align:center}
   header h1{margin:0;font-size:1.5rem;letter-spacing:.04em}
-  header p{margin:2px 0 0;font-size:.9rem;opacity:.9}
+  header p{margin:2px 0 0;font-size:.9rem;opacity:.92}
   .barra{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linea);
     display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px}
-  select,button{font:inherit;font-size:.95rem;border:1px solid var(--linea);border-radius:8px;
-    background:var(--fondo);color:var(--tinta);padding:6px 10px;cursor:pointer}
+  select,button,input{font:inherit;font-size:16px;border:1px solid var(--linea);border-radius:8px;
+    background:var(--fondo);color:var(--tinta);padding:6px 10px;min-height:40px}
+  button{cursor:pointer}
   button.principal{background:var(--acento);color:#fff;border-color:var(--acento)}
   button:disabled{opacity:.5;cursor:default}
+  :focus-visible{outline:2px solid var(--oro);outline-offset:2px}
   label.chk{font-size:.9rem;display:flex;gap:4px;align-items:center;cursor:pointer}
-  .audio{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
-  main{max-width:760px;margin:0 auto;padding:18px 16px 80px}
-  .cab-libro{text-align:center;margin:10px 0 18px}
-  .cab-libro h2{margin:0;font-size:2rem;color:var(--acento)}
-  .cab-libro .orig{color:var(--suave);font-size:1rem}
-  .verso{padding:6px 8px;border-radius:8px;margin:2px 0;transition:background .3s}
+  #ir{width:9.5em}
+  main{max-width:780px;margin:0 auto;padding:18px 16px 90px}
+  .cab{text-align:center;margin:8px 0 14px}
+  .cab h2{margin:0;font-size:2rem;color:var(--acento);line-height:1.2}
+  .cab .orig{color:var(--suave);font-size:1rem}
+  .fuentes{border:1px solid var(--linea);background:var(--papel);border-radius:10px;padding:10px 14px;margin:0 0 18px;font-size:.86rem;color:var(--suave)}
+  .fuentes b{color:var(--tinta)}
+  .sello{display:inline-block;border-radius:20px;padding:1px 10px;font-size:.78rem;font-weight:bold;margin:2px 4px 2px 0}
+  .s-raiz{background:var(--raiz);color:#fff}.s-rv{background:var(--oro);color:#fff}
+  .titulo-salmo{font-style:italic;color:var(--suave);text-align:center;margin-bottom:8px}
+  .verso{padding:5px 8px;border-radius:8px;margin:1px 0;transition:background .3s}
   .verso.activo{background:var(--resalte)}
-  .verso.titulo{font-style:italic;color:var(--suave);text-align:center}
-  .num{font-size:.72rem;font-weight:bold;color:var(--acento);vertical-align:super;cursor:pointer;
-    border:none;background:none;padding:0 3px}
-  .marca,.btn-inter{font-size:.75rem;border:none;background:none;color:var(--acento2);cursor:pointer;padding:0 3px}
-  .notas{display:none;margin:6px 0 4px 18px;padding:8px 12px;border-left:3px solid var(--acento2);
-    background:var(--papel);font-size:.88rem;color:var(--suave);border-radius:0 6px 6px 0}
-  .notas.ver{display:block}
-  .notas p{margin:3px 0}
-  .inter{display:none;margin:8px 0;padding:10px;background:var(--papel);border:1px solid var(--linea);
-    border-radius:8px}
-  .inter.ver{display:flex;flex-wrap:wrap;gap:8px}
-  .inter.rtl{direction:rtl}
-  .pal{text-align:center;padding:6px 8px;border:1px solid var(--linea);border-radius:6px;min-width:64px}
-  .pal .o{font-size:1.45rem;font-family:"SBL Hebrew","Ezra SIL","SBL Greek","Times New Roman",serif}
+  .verso.rv .txt{color:var(--tinta)}
+  .verso.sin .txt{color:var(--suave)}
+  .verso.sin .txt::before{content:"[ "}.verso.sin .txt::after{content:" ]"}
+  .vacio{color:var(--suave);font-style:italic;font-size:.9rem}
+  .num{font-size:.72rem;font-weight:bold;color:var(--acento);vertical-align:super;cursor:pointer;border:none;background:none;padding:0 3px;min-height:0}
+  .verso.r .num{color:var(--raiz)}
+  .mini{font-size:.74rem;border:none;background:none;color:var(--oro);cursor:pointer;padding:0 3px;min-height:0}
+  .notas{display:none;margin:6px 0 4px 14px;padding:8px 12px;border-left:3px solid var(--oro);background:var(--papel);font-size:.88rem;color:var(--suave);border-radius:0 6px 6px 0}
+  .notas.ver{display:block}.notas p{margin:3px 0}
+  .inter{display:none;margin:8px 0;padding:10px;background:var(--papel);border:1px solid var(--linea);border-radius:8px;gap:8px;flex-wrap:wrap}
+  .inter.ver{display:flex}.inter.rtl{direction:rtl}
+  .pal{text-align:center;padding:6px 8px;border:1px solid var(--linea);border-radius:6px;min-width:70px;max-width:180px}
+  .pal .o{font-size:1.5rem;line-height:1.3;font-family:"SBL Hebrew","Ezra SIL","Taamey Frank CLM","SBL Greek","Times New Roman",serif}
   .pal .tr{font-size:.8rem;font-style:italic;color:var(--suave);direction:ltr}
-  .pal .g{font-size:.82rem;direction:ltr}
-  .pal .s{font-size:.65rem;color:var(--acento2);direction:ltr}
-  .ocultar-notas .marca{display:none}
-  .ocultar-notas .notas{display:none!important}
+  .pal .g{font-size:.84rem;direction:ltr;font-weight:bold}
+  .pal .m{font-size:.68rem;color:var(--suave);direction:ltr;line-height:1.3}
+  .pal .s{font-size:.66rem;color:var(--oro);direction:ltr}
+  .ocultar-notas .mini.nt,.ocultar-notas .notas{display:none!important}
   .yhwh{font-variant:small-caps;letter-spacing:.03em}
-  .nav{display:flex;justify-content:space-between;margin-top:24px}
-  dialog{max-width:640px;border:1px solid var(--linea);border-radius:12px;background:var(--papel);color:var(--tinta)}
+  .nav{display:flex;justify-content:space-between;margin-top:24px;gap:8px}
+  dialog{max-width:680px;border:1px solid var(--linea);border-radius:12px;background:var(--papel);color:var(--tinta)}
   dialog h3{color:var(--acento);margin-top:0}
+  dialog li{margin-bottom:6px}
   .aviso{font-size:.85rem;color:var(--suave);text-align:center;margin-top:30px}
+  .cargando{text-align:center;color:var(--suave);padding:40px}
+  @media(max-width:600px){body{font-size:16px}.cab h2{font-size:1.6rem}}
+  @media(prefers-reduced-motion:reduce){.verso{transition:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>BIBLIA RAÍCES</h1>
-  <p>Traducción al español desde el hebreo, arameo y griego originales</p>
+  <p>Del hebreo, arameo y griego originales al español de hoy</p>
 </header>
 
 <div class="barra">
   <select id="selLibro" aria-label="Libro"></select>
   <select id="selCap" aria-label="Capítulo"></select>
-  <select id="selNombre" aria-label="Cómo mostrar el Nombre de Dios" title="Cómo mostrar el Nombre de Dios (YHWH)">
+  <form id="formIr"><input id="ir" placeholder="Ir a: Juan 3:16" aria-label="Ir a un pasaje"></form>
+  <select id="selNombre" aria-label="Cómo mostrar el Nombre de Dios (YHWH)">
     <option value="SEÑOR">Nombre: SEÑOR</option>
     <option value="Yahveh">Nombre: Yahveh</option>
     <option value="Jehová">Nombre: Jehová</option>
   </select>
   <label class="chk"><input type="checkbox" id="chkNotas" checked> Notas</label>
-  <div class="audio">
-    <button class="principal" id="btnPlay" title="Escuchar el capítulo">🔊 Escuchar</button>
-    <button id="btnPausa" disabled>⏸ Pausa</button>
-    <button id="btnStop" disabled>⏹</button>
-    <select id="selVel" aria-label="Velocidad">
-      <option value="0.8">0.8×</option><option value="0.9">0.9×</option>
-      <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option>
-    </select>
-    <select id="selVoz" aria-label="Voz"></select>
-  </div>
-  <button id="btnAcerca">ℹ️ Acerca de</button>
+  <label class="chk"><input type="checkbox" id="chkInter"> Interlineal</label>
+  <button class="principal" id="btnPlay">🔊 Escuchar</button>
+  <button id="btnPausa" disabled>⏸ Pausa</button>
+  <button id="btnStop" disabled aria-label="Detener">⏹</button>
+  <select id="selVel" aria-label="Velocidad">
+    <option value="0.8">0.8×</option><option value="0.9">0.9×</option>
+    <option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option>
+  </select>
+  <select id="selVoz" aria-label="Voz"></select>
+  <button id="btnAcerca">Fuentes</button>
 </div>
 
-<main id="contenido"></main>
+<main id="contenido"><p class="cargando">Cargando…</p></main>
 
 <dialog id="dlgAcerca">
-  <h3>Acerca de Biblia Raíces</h3>
-  <p><b>Objetivo:</b> traducir la Biblia al español directamente de los textos en sus idiomas originales, conservando su sentido original lo más fielmente posible.</p>
-  <p><b>Antiguo Testamento (hebreo y arameo):</b> texto masorético del <i>Códice de Leningrado</i> (año 1008 d. C., el manuscrito completo más antiguo de la Biblia hebrea), comparado con los <i>Rollos del Mar Muerto</i> (siglos III a. C. – I d. C.) y con la <i>Septuaginta</i> griega donde hay diferencias importantes.</p>
-  <p><b>Nuevo Testamento (griego):</b> texto crítico basado en los manuscritos más antiguos: papiros como P66 y P75 (siglos II–III) y los códices Sinaítico y Vaticano (siglo IV). Cuando el texto bizantino (de donde viene la Reina-Valera) dice algo distinto, se explica en una nota.</p>
-  <p><b>Principios:</b> fidelidad al original antes que estilo; las palabras clave (rúaj, jésed, logos…) se explican en notas; el interlineal muestra palabra por palabra con transliteración, significado y número Strong.</p>
-  <p><b>El Nombre de Dios:</b> donde el hebreo tiene el Nombre de cuatro letras יהוה (YHWH), el lector puede elegir cómo verlo: SEÑOR, Yahveh o Jehová.</p>
+  <h3>Fuentes de Biblia Raíces</h3>
+  <p><b>Objetivo:</b> una Biblia en español moderno y fácil de entender, traducida de los textos en sus idiomas originales y fiel a los manuscritos más antiguos.</p>
+  <h4>Textos originales (interlineal)</h4>
+  <ul>
+    <li><b>Antiguo Testamento — hebreo y arameo:</b> Códice de Leningrado (año 1008 d. C.), el manuscrito completo más antiguo de la Biblia hebrea, en la edición <i>Westminster Leningrad Codex</i> (dominio público), con lemas, números Strong y morfología de <i>Open Scriptures Hebrew Bible</i> (CC BY 4.0). Las notas comparan con los Rollos del Mar Muerto (Qumrán, siglos III a. C. – I d. C.) y la Septuaginta.</li>
+    <li><b>Nuevo Testamento — griego:</b> <i>SBL Greek New Testament</i> (© 2010 Society of Biblical Literature y Logos Bible Software), un texto crítico basado sobre todo en los manuscritos más antiguos: el <b>Códice Sinaítico</b> y el Códice Vaticano (siglo IV) y los papiros (P46, P66, P75, siglos II–III). Lemas y morfología de <i>MorphGNT</i> (CC BY-SA). Los versículos que no están en esos manuscritos antiguos se muestran [entre corchetes] con una nota.</li>
+  </ul>
+  <h4>Texto en español</h4>
+  <ul>
+    <li><span class="sello s-raiz">Traducción Raíces</span> traducción nueva hecha directamente del hebreo o del griego, en español actual. Se va completando libro por libro.</li>
+    <li><span class="sello s-rv">Reina-Valera 1909</span> texto provisional (dominio público), traducido en su tiempo del hebreo y del griego, con la ortografía actualizada. Se reemplaza a medida que avanza la Traducción Raíces.</li>
+  </ul>
+  <p><b>El Nombre de Dios:</b> donde el hebreo tiene יהוה (YHWH), puedes elegir verlo como SEÑOR, Yahveh o Jehová.</p>
   <p><b>Audio:</b> usa la voz en español de tu dispositivo. Toca el número de un versículo para escuchar desde ahí.</p>
-  <p><b>Estado:</b> traducción en progreso, libro por libro. Versión de revisión.</p>
   <form method="dialog" style="text-align:right"><button class="principal">Cerrar</button></form>
 </dialog>
 
-<script src="libros/genesis.js"></script>
-<script src="libros/salmos.js"></script>
-<script src="libros/juan.js"></script>
 <script>
-(function(){
-  const ORDEN = ["genesis","exodo","levitico","numeros","deuteronomio","josue","jueces","rut",
-    "1samuel","2samuel","1reyes","2reyes","1cronicas","2cronicas","esdras","nehemias","ester","job",
-    "salmos","proverbios","eclesiastes","cantares","isaias","jeremias","lamentaciones","ezequiel",
-    "daniel","oseas","joel","amos","abdias","jonas","miqueas","nahum","habacuc","sofonias","hageo",
-    "zacarias","malaquias","mateo","marcos","lucas","juan","hechos","romanos","1corintios",
-    "2corintios","galatas","efesios","filipenses","colosenses","1tesalonicenses","2tesalonicenses",
-    "1timoteo","2timoteo","tito","filemon","hebreos","santiago","1pedro","2pedro","1juan","2juan",
-    "3juan","judas","apocalipsis"];
-  const libros = (window.BIBLIA.libros||[]).slice()
-    .sort((a,b)=>ORDEN.indexOf(a.id)-ORDEN.indexOf(b.id));
-  const $ = id => document.getElementById(id);
-  const cont = $("contenido");
+{
+const $ = id => document.getElementById(id);
+const cont = $("contenido");
+const guardar = (k,v)=>{ try{ localStorage.setItem("biblia-"+k, v); }catch(e){} };
+const leer = k => { try{ return localStorage.getItem("biblia-"+k); }catch(e){ return null; } };
+const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  const guardar = (k,v)=>{ try{ localStorage.setItem("biblia-"+k, v); }catch(e){} };
-  const leer = (k)=>{ try{ return localStorage.getItem("biblia-"+k); }catch(e){ return null; } };
+let INDICE = [], GLOSAS = {h:{},g:{}}, cache = {}, libro = null, cap = 1;
+let nombreDivino = leer("nombre") || "SEÑOR";
+$("selNombre").value = nombreDivino;
 
-  let libro = libros[0], cap = Object.keys(libro.capitulos)[0];
-  let nombreDivino = leer("nombre") || "SEÑOR";
-  $("selNombre").value = nombreDivino;
+// ---------- Nombre divino ----------
+function conNombre(t, marca){
+  if(nombreDivino!=="SEÑOR") return t.replace(/\{YHWH\}/g, marca);
+  return t.replace(/\bde \{YHWH\}/g,"del "+marca).replace(/\ba \{YHWH\}/g,"al "+marca)
+          .replace(/(^|[.;:!?¡¿«“(]\s*)\{YHWH\}/g,"$1El "+marca).replace(/(oh |Oh |el |El )\{YHWH\}/g,"$1"+marca)
+          .replace(/\{YHWH\}/g,"el "+marca);
+}
+const htmlTexto = t => conNombre(esc(t), `<span class="yhwh">${esc(nombreDivino)}</span>`);
+const vozTexto = t => conNombre(t, nombreDivino==="SEÑOR" ? "Señor" : nombreDivino).replace(/[«»“”"()\[\]]/g,"");
 
-  // ---------- Selectores ----------
-  libros.forEach(l=>{
-    const o=document.createElement("option"); o.value=l.id; o.textContent=l.nombre; $("selLibro").appendChild(o);
+// ---------- Transliteración ----------
+function translitHeb(w){
+  if(/יְהוָה|יְהוִה|יהוה/.test(w.replace(/\//g,""))) return "YHWH";
+  const s = w.replace(/[\/־]/g,"").normalize("NFC");
+  const C={"א":"","ב":"v","ג":"g","ד":"d","ה":"h","ו":"v","ז":"z","ח":"j","ט":"t","י":"y","כ":"j","ך":"j","ל":"l","מ":"m","ם":"m","נ":"n","ן":"n","ס":"s","ע":"","פ":"f","ף":"f","צ":"ts","ץ":"ts","ק":"k","ר":"r","ש":"sh","ת":"t"};
+  const V={"ַ":"a","ָ":"a","ֲ":"a","ֶ":"e","ֵ":"e","ֱ":"e","ִ":"i","ֹ":"o","ֺ":"o","ֳ":"o","ֻ":"u","ְ":"ə"};
+  let out="", letras=[...s], i=0;
+  const grupos=[];
+  for(const ch of letras){ if(C[ch]!==undefined) grupos.push({c:ch,m:[]}); else if(grupos.length) grupos[grupos.length-1].m.push(ch); }
+  grupos.forEach((g,k)=>{
+    const dag=g.m.includes("ּ"), sin=g.m.includes("ׂ");
+    let c=C[g.c];
+    if(dag && "בכךפף".includes(g.c)) c={"ב":"b","כ":"k","ך":"k","פ":"p","ף":"p"}[g.c];
+    if(g.c==="ש" && sin) c="s";
+    let v=""; for(const m of g.m) if(V[m]) v=V[m];
+    if(g.c==="ו" && g.m.includes("ֹ") && !v.replace("o","")) { out+= k===0?"vo":"o"; return; }
+    if(g.c==="ו" && dag && !g.m.some(m=>V[m])) { out+= k===0?"u":"u"; return; }
+    if(g.c==="י" && !g.m.some(m=>V[m]) && /[ie]$/.test(out)) return;
+    if(g.c==="ה" && k===grupos.length-1 && !v && !dag) return;
+    if(v==="ə") v = (k===0 || (grupos[k-1] && grupos[k-1].m.some(m=>m==="ְ"))) ? "e" : "";
+    if(g.c==="ח" && g.m.includes("ַ") && k===grupos.length-1){ out+="aj"; return; }
+    out += c + v;
   });
-  function llenarCaps(){
-    $("selCap").innerHTML="";
-    Object.keys(libro.capitulos).map(Number).sort((a,b)=>a-b).forEach(c=>{
-      const o=document.createElement("option"); o.value=c; o.textContent="Capítulo "+c; $("selCap").appendChild(o);
-    });
-    $("selCap").value=cap;
-  }
+  return out;
+}
+function translitGr(w){
+  let s = w.normalize("NFD"), rough = /̔/.test(s.slice(0,4));
+  s = s.replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[.,;·:!?’'“”()]/g,"");
+  const D=[["ου","u"],["αι","ai"],["ει","ei"],["οι","oi"],["αυ","au"],["ευ","eu"],["γγ","ng"],["γκ","nk"],["γχ","nj"]];
+  for(const [a,b] of D) s=s.split(a).join(b);
+  const M={"α":"a","β":"b","γ":"g","δ":"d","ε":"e","ζ":"z","η":"e","θ":"th","ι":"i","κ":"k","λ":"l","μ":"m","ν":"n","ξ":"x","ο":"o","π":"p","ρ":"r","σ":"s","ς":"s","τ":"t","υ":"y","φ":"f","χ":"j","ψ":"ps","ω":"o"};
+  s=[...s].map(c=>M[c]??c).join("");
+  return (rough?"h":"")+s;
+}
 
-  // ---------- Texto ----------
-  const esc = s => s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  // Pone el Nombre divino: con "SEÑOR" se añade el artículo (el SEÑOR, del SEÑOR, al SEÑOR).
-  function conNombre(t, marca){
-    if(nombreDivino!=="SEÑOR") return t.replace(/\{YHWH\}/g, marca);
-    return t.replace(/\bde \{YHWH\}/g, "del "+marca)
-            .replace(/\ba \{YHWH\}/g, "al "+marca)
-            .replace(/(^|[.;:!?«“]\s*)\{YHWH\}/g, "$1El "+marca)
-            .replace(/\{YHWH\}/g, "el "+marca);
-  }
-  const htmlTexto = t => conNombre(esc(t), `<span class="yhwh">${esc(nombreDivino)}</span>`);
-  const vozTexto = t => conNombre(t, nombreDivino==="SEÑOR" ? "Señor" : nombreDivino).replace(/[«»“”"]/g,"");
-
-  function pintar(){
-    detener();
-    const versos = libro.capitulos[cap];
-    const orig = libro.hebreo || libro.griego || "";
-    let h = `<div class="cab-libro"><h2>${esc(libro.nombre)} ${cap}</h2><div class="orig">${esc(orig)}</div></div>`;
-    versos.forEach((v,i)=>{
-      const notas = (v.n||[]).map(x=>`<p>${htmlTexto(x)}</p>`).join("");
-      const inter = (v.interlineal||[]).map(w=>
-        `<div class="pal"><div class="o">${esc(w.o)}</div><div class="tr">${esc(w.tr)}</div><div class="g">${esc(w.g)}</div><div class="s">${esc(w.s||"")}</div></div>`).join("");
-      h += `<div class="verso${v.titulo?' titulo':''}" id="v${i}">`
-        + (v.titulo ? "" : `<button class="num" data-i="${i}" title="Escuchar desde aquí">${v.v}</button>`)
-        + htmlTexto(v.t)
-        + (notas ? ` <button class="marca" data-n="${i}" title="Ver notas">†</button>` : "")
-        + (inter ? ` <button class="btn-inter" data-x="${i}" title="Ver interlineal">[${libro.idiomaOriginal==="hebreo"?"heb":"gr"}]</button>` : "")
-        + (notas ? `<div class="notas" id="n${i}">${notas}</div>` : "")
-        + (inter ? `<div class="inter${libro.idiomaOriginal==="hebreo"?" rtl":""}" id="x${i}">${inter}</div>` : "")
-        + `</div>`;
-    });
-    // navegación entre capítulos disponibles
-    const caps = Object.keys(libro.capitulos).map(Number).sort((a,b)=>a-b);
-    const idx = caps.indexOf(Number(cap));
-    h += `<div class="nav"><button id="ant" ${idx<=0?"disabled":""}>← Anterior</button><button id="sig" ${idx>=caps.length-1?"disabled":""}>Siguiente →</button></div>`;
-    h += `<p class="aviso">Biblia Raíces · versión de revisión · traducción en progreso</p>`;
-    cont.innerHTML = h;
-    $("ant").onclick=()=>irA(libro.id, caps[idx-1]);
-    $("sig").onclick=()=>irA(libro.id, caps[idx+1]);
-    location.hash = libro.id+"/"+cap;
-    window.scrollTo(0,0);
-  }
-
-  cont.addEventListener("click", e=>{
-    const b = e.target.closest("button"); if(!b) return;
-    if(b.dataset.n!==undefined) $("n"+b.dataset.n).classList.toggle("ver");
-    if(b.dataset.x!==undefined) $("x"+b.dataset.x).classList.toggle("ver");
-    if(b.dataset.i!==undefined) reproducir(Number(b.dataset.i));
+// ---------- Morfología en español ----------
+const GEN={m:"masc.",f:"fem.",c:"común",b:"ambos"}, NUMH={s:"sing.",p:"plur.",d:"dual"};
+function morfHeb(code){
+  if(!code) return "";
+  const lang = code[0]==="A" ? "arameo · " : "";
+  const partes = code.slice(1).split("/").map(p=>{
+    const t=p[0];
+    if(t==="N"){ const tipo={c:"sustantivo",p:"nombre propio",g:"gentilicio"}[p[1]]||"sustantivo";
+      return [tipo,GEN[p[2]],NUMH[p[3]],p[4]==="c"?"constructo":""].filter(Boolean).join(" "); }
+    if(t==="V"){
+      const tronco={q:"qal",N:"nifal",p:"piel",P:"pual",h:"hifil",H:"hofal",t:"hitpael",o:"polel",O:"polal",r:"hitpolel",m:"poel",M:"poal",k:"palel",K:"pulal",Q:"qal pasivo",l:"pilpel",L:"polpal",f:"hitpalpel",D:"nitpael",j:"pealal",i:"pilel",u:"hotpaal",c:"tifil",v:"hishtafel",w:"nitpael",y:"hitpoel",z:"hitpalel",a:"afel",e:"hitpeel",b:"peal",d:"peil",g:"pael",s:"saf"}[p[1]]||"";
+      const conj={p:"perfecto",q:"perfecto consecutivo",i:"imperfecto",w:"imperfecto consecutivo",h:"cohortativo",j:"yusivo",v:"imperativo",r:"participio activo",s:"participio pasivo",a:"infinitivo absoluto",c:"infinitivo constructo"}[p[2]]||"";
+      const per = /[123]/.test(p[3]) ? p[3]+".ª pers." : "";
+      const resto = per ? p.slice(4) : p.slice(3);
+      return ["verbo",tronco,conj,per,GEN[resto[0]],NUMH[resto[1]]].filter(Boolean).join(" ");
+    }
+    if(t==="A") return ["adjetivo",GEN[p[2]],NUMH[p[3]]].filter(Boolean).join(" ");
+    if(t==="P") return "pronombre";
+    if(t==="R") return p[1]==="d"?"preposición + artículo":"preposición";
+    if(t==="C") return "conjunción";
+    if(t==="D") return "adverbio";
+    if(t==="S") return p[1]==="p" ? `sufijo ${p[2]}.ª ${GEN[p[3]]||""} ${NUMH[p[4]]||""}` : "sufijo";
+    if(t==="T") return {a:"afirmación",d:"artículo",e:"exhortación",i:"interrogativo",j:"interjección",m:"demostrativo",n:"negación",o:"marca de objeto",r:"relativo"}[p[1]]||"partícula";
+    return "";
   });
+  return lang + partes.filter(Boolean).join(" + ");
+}
+function morfGr(code){
+  const pos={"A-":"adjetivo","C-":"conjunción","D-":"adverbio","I-":"interjección","N-":"sustantivo","P-":"preposición","RA":"artículo","RD":"demostrativo","RI":"interrogativo","RP":"pronombre personal","RR":"relativo","V-":"verbo","X-":"partícula"}[code.slice(0,2)]||"";
+  const p=code.slice(2);
+  const per=/[123]/.test(p[0])?p[0]+".ª pers.":"";
+  const tiempo={P:"presente",I:"imperfecto",F:"futuro",A:"aoristo",X:"perfecto",Y:"pluscuamperfecto"}[p[1]]||"";
+  const voz={A:"activa",M:"media",P:"pasiva"}[p[2]]||"";
+  const modo={I:"indicativo",D:"imperativo",S:"subjuntivo",O:"optativo",N:"infinitivo",P:"participio"}[p[3]]||"";
+  const caso={N:"nominativo",G:"genitivo",D:"dativo",A:"acusativo",V:"vocativo"}[p[4]]||"";
+  const num={S:"sing.",P:"plur."}[p[5]]||"", gen={M:"masc.",F:"fem.",N:"neutro"}[p[6]]||"";
+  return [pos,per,tiempo,voz,modo,caso,gen,num].filter(Boolean).join(" ");
+}
+const PREF={b:"en",c:"y",d:"el/la",l:"a, para",k:"como",m:"de",s:"que",i:"¿?"};
+const SUF={"1cs":"mi, me","2ms":"tu, te","2fs":"tu, te","3ms":"su, lo","3fs":"su, la","1cp":"nuestro, nos","2mp":"de ustedes","2fp":"de ustedes","3mp":"su, los (de ellos)","3fp":"su (de ellas)"};
+function glosaHeb(lemma, morph){
+  const partes=[];
+  for(const l of lemma.split("/")){
+    const n=l.replace(/\D/g,"");
+    if(n) partes.push(GLOSAS.h[n]||"—"); else if(PREF[l.trim()]) partes.push(PREF[l.trim()]);
+  }
+  const suf=(morph||"").split("/").find(x=>x[0]==="S"&&x[1]==="p");
+  if(suf && SUF[suf.slice(2,5)]) partes.push(SUF[suf.slice(2,5)]);
+  return partes.join(" + ");
+}
+function strongs(lemma){ return lemma.split("/").map(l=>l.replace(/\D/g,"")).filter(Boolean).map(n=>"H"+n).join(" "); }
 
-  function irA(id,c){
-    libro = libros.find(l=>l.id===id) || libros[0];
-    cap = c && libro.capitulos[c] ? String(c) : Object.keys(libro.capitulos)[0];
-    $("selLibro").value = libro.id; llenarCaps(); pintar();
+// ---------- Carga de datos ----------
+async function cargarLibro(id){
+  if(!cache[id]){
+    const r = await fetch("datos/"+id+".json");
+    if(!r.ok) throw new Error("No se pudo cargar "+id);
+    cache[id] = await r.json();
   }
-  $("selLibro").onchange = e=>irA(e.target.value);
-  $("selCap").onchange = e=>irA(libro.id, e.target.value);
-  $("selNombre").onchange = e=>{ nombreDivino=e.target.value; guardar("nombre",nombreDivino); pintar(); };
-  $("chkNotas").onchange = e=>{ cont.classList.toggle("ocultar-notas", !e.target.checked); guardar("notas", e.target.checked?"1":"0"); };
-  if(leer("notas")==="0"){ $("chkNotas").checked=false; cont.classList.add("ocultar-notas"); }
-  $("btnAcerca").onclick = ()=> $("dlgAcerca").showModal ? $("dlgAcerca").showModal() : alert("Biblia Raíces");
+  return cache[id];
+}
 
-  // ---------- Audio (voz del dispositivo) ----------
-  const sintesis = window.speechSynthesis;
-  let voces = [], actual = -1, sonando = false, enPausa = false;
-  function cargarVoces(){
-    if(!sintesis) return;
-    voces = sintesis.getVoices().filter(v=>/^es/i.test(v.lang));
-    const sel = $("selVoz"); sel.innerHTML="";
-    voces.forEach((v,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=v.name.replace(/Microsoft |Google /,"")+" ("+v.lang+")"; sel.appendChild(o); });
-    const pref = leer("voz");
-    let i = voces.findIndex(v=>v.name===pref);
-    if(i<0) i = voces.findIndex(v=>/es-(DO|US|MX|419)/i.test(v.lang));
-    if(i<0) i = 0;
-    sel.value = i;
-    sel.style.display = voces.length ? "" : "none";
-  }
-  if(sintesis){ cargarVoces(); sintesis.onvoiceschanged = cargarVoces; }
-  else { $("btnPlay").disabled = true; $("btnPlay").title = "Tu navegador no tiene voz disponible"; }
-  $("selVoz").onchange = e=>{ const v=voces[e.target.value]; if(v) guardar("voz", v.name); };
+// ---------- Pintar ----------
+let verInter = leer("inter")==="1";
+$("chkInter").checked = verInter;
+function palabraHTML(w, heb){
+  const [o,l,m]=w;
+  const orig=o.replace(/\//g,"");
+  const tr = heb ? translitHeb(o) : translitGr(o);
+  const g = heb ? glosaHeb(l,m) : (GLOSAS.g[l]||"—");
+  const mf = heb ? morfHeb(m) : morfGr(m);
+  const s = heb ? strongs(l) : l;
+  return `<div class="pal"><div class="o">${esc(orig)}</div><div class="tr">${esc(tr)}</div><div class="g">${esc(g)}</div><div class="m">${esc(mf)}</div><div class="s">${esc(s)}</div></div>`;
+}
+async function pintar(){
+  detener();
+  cont.innerHTML = '<p class="cargando">Cargando…</p>';
+  let datos;
+  try{ datos = await cargarLibro(libro.id); }
+  catch(e){ cont.innerHTML = `<p class="cargando">No se pudo cargar el libro. Revisa tu conexión.</p>`; return; }
+  const ch = datos.caps[cap-1], heb = datos.idioma==="hebreo";
+  const nRaiz = ch.versos.filter(v=>v.r).length, total = ch.versos.length;
+  const selloEs = nRaiz===total ? `<span class="sello s-raiz">Traducción Raíces</span> traducida directamente del ${heb?"hebreo":"griego"}`
+    : nRaiz ? `<span class="sello s-raiz">Traducción Raíces</span> versículos ${rangos(ch.versos.filter(v=>v.r).map(v=>v.v))} · <span class="sello s-rv">Reina-Valera 1909</span> el resto (provisional)`
+    : `<span class="sello s-rv">Reina-Valera 1909</span> provisional (dominio público, ortografía actualizada) · pendiente de Traducción Raíces`;
+  const fuenteOrig = heb
+    ? `Códice de Leningrado (1008 d. C.) · <i>Westminster Leningrad Codex</i> / <i>Open Scriptures Hebrew Bible</i>`
+    : `<i>SBL Greek New Testament</i>, basado en el <b>Códice Sinaítico</b>, el Códice Vaticano y los papiros antiguos`;
+  let h = `<div class="cab"><h2>${esc(datos.nombre)} ${cap}</h2><div class="orig">${esc(datos.orig)}</div></div>
+    <div class="fuentes"><div><b>Español:</b> ${selloEs}</div><div><b>Texto original (${heb?"hebreo":"griego"}):</b> ${fuenteOrig}</div></div>`;
+  if(ch.titulo) h += `<div class="titulo-salmo">${htmlTexto(ch.titulo)}</div>`;
+  ch.versos.forEach((v,i)=>{
+    const notas=(v.n||[]).map(x=>`<p>${htmlTexto(x)}</p>`).join("");
+    const inter=(v.w||[]).map(w=>palabraHTML(w,heb)).join("");
+    const clase=["verso", v.r?"r":"rv", v.sin?"sin":""].join(" ");
+    const txt = v.t ? `<span class="txt">${htmlTexto(v.t)}</span>` : `<span class="vacio">(En la Reina-Valera 1909 el texto de este versículo está unido al versículo vecino.)</span>`;
+    h += `<div class="${clase}" id="v${i}"><button class="num" data-i="${i}" title="Escuchar desde aquí">${v.v}</button>${txt}`
+      + (notas?` <button class="mini nt" data-n="${i}" title="Notas">†</button>`:"")
+      + (inter?` <button class="mini" data-x="${i}" title="Texto original palabra por palabra">[${heb?"heb":"gr"}]</button>`:"")
+      + (notas?`<div class="notas" id="n${i}">${notas}</div>`:"")
+      + (inter?`<div class="inter${heb?" rtl":""}${verInter?" ver":""}" id="x${i}">${inter}</div>`:"")
+      + `</div>`;
+  });
+  const idx = INDICE.findIndex(b=>b.id===libro.id);
+  const prev = cap>1 ? [libro.id,cap-1] : idx>0 ? [INDICE[idx-1].id, INDICE[idx-1].caps] : null;
+  const next = cap<libro.caps ? [libro.id,cap+1] : idx<INDICE.length-1 ? [INDICE[idx+1].id,1] : null;
+  h += `<div class="nav"><button id="ant" ${prev?"":"disabled"}>← Anterior</button><button id="sig" ${next?"":"disabled"}>Siguiente →</button></div>
+    <p class="aviso">Biblia Raíces · versión de revisión</p>`;
+  cont.innerHTML = h;
+  if(prev) $("ant").onclick=()=>irA(...prev);
+  if(next) $("sig").onclick=()=>irA(...next);
+  try{ history.replaceState(null,"","#"+libro.id+"-"+cap); }catch(e){}
+  window.scrollTo(0,0);
+}
+function rangos(ns){
+  const r=[]; let a=ns[0], b=ns[0];
+  for(const n of ns.slice(1)){ if(n===b+1) b=n; else { r.push(a===b?a:a+"-"+b); a=b=n; } }
+  r.push(a===b?a:a+"-"+b); return r.join(", ");
+}
+cont.addEventListener("click", e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.n!==undefined) $("n"+b.dataset.n).classList.toggle("ver");
+  if(b.dataset.x!==undefined) $("x"+b.dataset.x).classList.toggle("ver");
+  if(b.dataset.i!==undefined) reproducir(Number(b.dataset.i));
+});
 
-  function marcar(i){
-    document.querySelectorAll(".verso.activo").forEach(x=>x.classList.remove("activo"));
-    const el = $("v"+i); if(el){ el.classList.add("activo"); el.scrollIntoView({behavior:"smooth",block:"center"}); }
-  }
-  function decir(texto, alTerminar){
-    const u = new SpeechSynthesisUtterance(texto);
-    u.lang = "es-ES";
-    const v = voces[$("selVoz").value]; if(v){ u.voice=v; u.lang=v.lang; }
-    u.rate = Number($("selVel").value);
-    u.onend = alTerminar;
-    u.onerror = ev => { if(ev.error!=="interrupted" && ev.error!=="canceled") alTerminar(); };
-    sintesis.speak(u);
-  }
-  function siguiente(){
-    if(!sonando) return;
-    const versos = libro.capitulos[cap];
-    actual++;
-    if(actual >= versos.length){ detener(); return; }
-    marcar(actual);
-    decir(vozTexto(versos[actual].t), siguiente);
-  }
-  function reproducir(desde){
-    if(!sintesis) return;
-    sintesis.cancel();
-    sonando = true; enPausa = false;
-    $("btnPausa").disabled=false; $("btnStop").disabled=false; $("btnPausa").textContent="⏸ Pausa";
-    $("btnPlay").textContent="🔊 Escuchando…";
-    if(desde===undefined || desde===0){
-      actual = -1;
-      decir(libro.nombre+", capítulo "+cap+".", siguiente);
-    } else { actual = desde-1; siguiente(); }
-  }
-  function detener(){
-    sonando=false; enPausa=false; actual=-1;
-    if(sintesis) sintesis.cancel();
-    document.querySelectorAll(".verso.activo").forEach(x=>x.classList.remove("activo"));
-    $("btnPausa").disabled=true; $("btnStop").disabled=true;
-    $("btnPausa").textContent="⏸ Pausa"; $("btnPlay").textContent="🔊 Escuchar";
-  }
-  $("btnPlay").onclick = ()=>reproducir(0);
-  $("btnStop").onclick = detener;
-  $("btnPausa").onclick = ()=>{
-    if(!sonando) return;
-    if(enPausa){ sintesis.resume(); enPausa=false; $("btnPausa").textContent="⏸ Pausa"; }
-    else { sintesis.pause(); enPausa=true; $("btnPausa").textContent="▶ Seguir"; }
-  };
+// ---------- Navegación ----------
+function llenarCaps(){
+  $("selCap").innerHTML = Array.from({length:libro.caps},(_,i)=>`<option value="${i+1}">Capítulo ${i+1}</option>`).join("");
+  $("selCap").value = cap;
+}
+function irA(id,c){
+  libro = INDICE.find(b=>b.id===id) || INDICE[0];
+  cap = Math.min(Math.max(1, Number(c)||1), libro.caps);
+  $("selLibro").value = libro.id; llenarCaps(); pintar();
+}
+const normal = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g,"");
+$("formIr").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const m = $("ir").value.trim().match(/^(.+?)\s*(\d+)(?:\s*[:.,]\s*(\d+))?$/);
+  if(!m) return;
+  const q = normal(m[1]);
+  const b = INDICE.find(x=>normal(x.nombre)===q) || INDICE.find(x=>normal(x.nombre).startsWith(q)) || INDICE.find(x=>x.id.startsWith(q));
+  if(!b) { $("ir").value=""; $("ir").placeholder="No encontrado"; return; }
+  irA(b.id, m[2]);
+  if(m[3]){ setTimeout(()=>{ const el=[...document.querySelectorAll(".num")].find(x=>x.textContent===m[3]); if(el){ const v=el.parentElement; v.classList.add("activo"); v.scrollIntoView({block:"center"}); setTimeout(()=>v.classList.remove("activo"),2500);} },400); }
+  $("ir").blur();
+});
+$("selLibro").onchange = e=>irA(e.target.value,1);
+$("selCap").onchange = e=>irA(libro.id, e.target.value);
+$("selNombre").onchange = e=>{ nombreDivino=e.target.value; guardar("nombre",nombreDivino); pintar(); };
+$("chkNotas").onchange = e=>{ cont.classList.toggle("ocultar-notas", !e.target.checked); guardar("notas", e.target.checked?"1":"0"); };
+$("chkInter").onchange = e=>{ verInter=e.target.checked; guardar("inter", verInter?"1":"0"); document.querySelectorAll(".inter").forEach(x=>x.classList.toggle("ver",verInter)); };
+if(leer("notas")==="0"){ $("chkNotas").checked=false; cont.classList.add("ocultar-notas"); }
+$("btnAcerca").onclick = ()=>{ try{ $("dlgAcerca").showModal(); }catch(e){ $("dlgAcerca").setAttribute("open",""); } };
 
-  // ---------- Inicio ----------
-  const [hl, hc] = decodeURIComponent(location.hash.slice(1)).split("/");
-  irA(hl || libros[0].id, hc);
+// ---------- Audio ----------
+const sintesis = window.speechSynthesis;
+let voces=[], actual=-1, sonando=false, enPausa=false;
+function cargarVoces(){
+  if(!sintesis) return;
+  voces = sintesis.getVoices().filter(v=>/^es/i.test(v.lang));
+  const sel=$("selVoz");
+  sel.innerHTML = voces.map((v,i)=>`<option value="${i}">${esc(v.name.replace(/Microsoft |Google /,""))} (${esc(v.lang)})</option>`).join("");
+  let i = voces.findIndex(v=>v.name===leer("voz"));
+  if(i<0) i = voces.findIndex(v=>/es-(DO|US|MX|419)/i.test(v.lang));
+  sel.value = Math.max(0,i);
+  sel.style.display = voces.length ? "" : "none";
+}
+if(sintesis){ cargarVoces(); sintesis.onvoiceschanged = cargarVoces; }
+else { $("btnPlay").disabled=true; $("btnPlay").title="Tu navegador no tiene voz disponible"; }
+$("selVoz").onchange = e=>{ const v=voces[e.target.value]; if(v) guardar("voz", v.name); };
+function marcar(i){
+  document.querySelectorAll(".verso.activo").forEach(x=>x.classList.remove("activo"));
+  const el=$("v"+i); if(el){ el.classList.add("activo"); el.scrollIntoView({behavior:"smooth",block:"center"}); }
+}
+function decir(texto, fin){
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang="es-ES"; const v=voces[$("selVoz").value]; if(v){ u.voice=v; u.lang=v.lang; }
+  u.rate=Number($("selVel").value);
+  u.onend=fin; u.onerror=ev=>{ if(ev.error!=="interrupted"&&ev.error!=="canceled") fin(); };
+  sintesis.speak(u);
+}
+function siguiente(){
+  if(!sonando) return;
+  const versos = cache[libro.id].caps[cap-1].versos;
+  do { actual++; } while(actual<versos.length && !versos[actual].t);
+  if(actual>=versos.length){ detener(); return; }
+  marcar(actual); decir(vozTexto(versos[actual].t), siguiente);
+}
+function reproducir(desde){
+  if(!sintesis || !cache[libro.id]) return;
+  sintesis.cancel(); sonando=true; enPausa=false;
+  $("btnPausa").disabled=false; $("btnStop").disabled=false; $("btnPausa").textContent="⏸ Pausa"; $("btnPlay").textContent="🔊 Escuchando…";
+  if(!desde){
+    actual=-1;
+    const ch=cache[libro.id].caps[cap-1];
+    decir(libro.nombre+", capítulo "+cap+". "+(ch.titulo?vozTexto(ch.titulo):""), siguiente);
+  } else { actual=desde-1; siguiente(); }
+}
+function detener(){
+  sonando=false; enPausa=false; actual=-1;
+  if(sintesis) sintesis.cancel();
+  document.querySelectorAll(".verso.activo").forEach(x=>x.classList.remove("activo"));
+  $("btnPausa").disabled=true; $("btnStop").disabled=true; $("btnPausa").textContent="⏸ Pausa"; $("btnPlay").textContent="🔊 Escuchar";
+}
+$("btnPlay").onclick=()=>reproducir(0);
+$("btnStop").onclick=detener;
+$("btnPausa").onclick=()=>{
+  if(!sonando) return;
+  if(enPausa){ sintesis.resume(); enPausa=false; $("btnPausa").textContent="⏸ Pausa"; }
+  else { sintesis.pause(); enPausa=true; $("btnPausa").textContent="▶ Seguir"; }
+};
+
+// ---------- Inicio ----------
+(async ()=>{
+  try{
+    [INDICE, GLOSAS] = await Promise.all([fetch("datos/indice.json").then(r=>r.json()), fetch("datos/glosas.json").then(r=>r.json())]);
+  }catch(e){ cont.innerHTML='<p class="cargando">No se pudieron cargar los datos. Abre esta página desde un servidor web (por ejemplo, GitHub Pages).</p>'; return; }
+  $("selLibro").innerHTML = `<optgroup label="Antiguo Testamento">${INDICE.filter(b=>b.at).map(b=>`<option value="${b.id}">${esc(b.nombre)}</option>`).join("")}</optgroup>`
+    + `<optgroup label="Nuevo Testamento">${INDICE.filter(b=>!b.at).map(b=>`<option value="${b.id}">${esc(b.nombre)}</option>`).join("")}</optgroup>`;
+  const m = decodeURIComponent(location.hash.slice(1)).match(/^(.+)-(\d+)$/);
+  irA(m?m[1]:"genesis", m?m[2]:1);
 })();
+}
 </script>
 </body>
 </html>

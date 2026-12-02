@@ -23,33 +23,39 @@ Traducción de la Biblia al español hecha directamente de los textos en sus idi
 
 ```
 biblia/
-├── index.html        lector (libros, capítulos, notas, interlineal, audio)
-└── libros/
-    ├── genesis.js    un archivo por libro
-    ├── salmos.js
-    └── juan.js
+├── index.html              lector: 66 libros, interlineal, notas, fuentes, audio
+├── datos/
+│   ├── indice.json         lista de libros y capítulos
+│   ├── glosas.json         significado en español de las palabras más frecuentes
+│   └── <libro>.json        un archivo por libro (66)
+└── herramientas/
+    ├── construir.py        genera datos/ a partir de las fuentes
+    ├── glosas.py           glosas en español (hebreo por número Strong, griego por lema)
+    ├── raices.json         ← AQUÍ va la Traducción Raíces, capítulo por capítulo
+    └── notas_manuscritos.json  notas sobre variantes (Sinaítico, Vaticano, Qumrán…)
 ```
 
-Formato de cada versículo:
+Para regenerar los datos: clonar `openscriptures/morphhb`, `morphgnt/sblgnt` y `scrollmapper/bible_databases` (SpaRV.json) junto a `construir.py` y ejecutar `python3 construir.py ../datos`.
 
-```js
-{ v: 1, t: "Texto en español", n: ["notas…"], interlineal: [ { o: "original", tr: "transliteración", g: "significado", s: "Strong" } ] }
-```
+## Fuente de cada texto
 
-Para agregar un libro: crear `libros/<id>.js` y añadir su `<script>` en `index.html`.
+- **Texto original hebreo:** Códice de Leningrado (1008 d. C.), *Westminster Leningrad Codex* (dominio público), con morfología y números Strong de *Open Scriptures Hebrew Bible* (CC BY 4.0).
+- **Texto original griego:** *SBL Greek New Testament* (© 2010 Society of Biblical Literature y Logos Bible Software), texto crítico basado en el Códice Sinaítico, el Códice Vaticano y los papiros más antiguos. Morfología de *MorphGNT* (CC BY-SA).
+- **Español — Traducción Raíces:** traducción nueva desde el original (marcada en verde).
+- **Español — Reina-Valera 1909:** texto provisional de dominio público con ortografía actualizada (marcado en dorado), hasta que se traduzca cada capítulo.
 
-## Avance
+Los versículos que no aparecen en los manuscritos más antiguos (por ejemplo Mateo 17:21, Juan 7:53 – 8:11, Hechos 8:37) se muestran [entre corchetes] con una nota.
 
-| Libro | Capítulos traducidos |
+## Avance de la Traducción Raíces
+
+| Libro | Capítulos |
 |---|---|
 | Génesis | 1 |
 | Salmos | 23 |
 | Juan | 1:1-18 |
 
-## Audio
-
-El botón **🔊 Escuchar** lee el capítulo con la voz en español del dispositivo y resalta cada versículo. Al tocar el número de un versículo, la lectura empieza desde ahí. Se puede cambiar la velocidad y la voz.
+Los 66 libros (1 189 capítulos, 31 102 versículos) ya tienen el texto original palabra por palabra y el español provisional.
 
 ## Nota importante
 
-Esta traducción la hace una inteligencia artificial (Claude) a partir de su conocimiento de los textos originales. Antes de publicarla conviene que la revise alguien que sepa hebreo y griego bíblico.
+La Traducción Raíces la hace una inteligencia artificial (Claude) a partir de los textos originales. Antes de publicarla conviene que la revise alguien que sepa hebreo y griego bíblico.
