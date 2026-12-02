@@ -9,13 +9,13 @@ Traducción de la Biblia al español hecha directamente de los textos en sus idi
 | Parte | Texto original | Manuscritos de comparación |
 |---|---|---|
 | Antiguo Testamento (hebreo / arameo) | Texto masorético, *Códice de Leningrado* (1008 d. C.) | Rollos del Mar Muerto (Qumrán), Septuaginta griega |
-| Nuevo Testamento (griego) | Texto crítico basado en los manuscritos más antiguos | Papiros (P46, P66, P75…), códices Sinaítico, Vaticano y Alejandrino; texto bizantino en las notas |
+| Nuevo Testamento (griego) | **Códice Sinaítico** (siglo IV), texto del copista original | Papiros más antiguos (P46, P66, P75, siglos II–III) |
 
 ## Principios de traducción
 
 1. **Fidelidad antes que estilo.** Se traduce lo que dice el original, sin añadir ni quitar.
 2. **Palabras clave explicadas.** Términos como *rúaj*, *néfesh*, *jésed*, *logos* o *exousía* se explican en notas (†).
-3. **Variantes de manuscritos.** Cuando los manuscritos antiguos difieren de los posteriores (por ejemplo, Juan 1:18), se explica en una nota.
+3. **Variantes de manuscritos.** En el Nuevo Testamento se sigue el Códice Sinaítico (por ejemplo, Juan 1:4 «en él está la vida»); cuando difiere de los papiros o de manuscritos posteriores se explica en una nota.
 4. **Palabras clave.** Solo en palabras importantes (espíritu, alma, gracia, pacto, fe…) se muestra encima la palabra original, y solo si está en el texto hebreo o griego de ese versículo (máximo 2 por versículo).
 5. **El Nombre de Dios.** El tetragrámaton יהוה (YHWH) se guarda como `{YHWH}` en los datos; el lector elige si verlo como SEÑOR, Yahveh o Jehová.
 6. **Español claro y cercano.** Se usa «ustedes» (español de América).
@@ -36,16 +36,16 @@ biblia/
     └── notas_manuscritos.json  notas sobre variantes (Sinaítico, Vaticano, Qumrán…)
 ```
 
-Para regenerar los datos: clonar `openscriptures/morphhb`, `morphgnt/sblgnt` y `scrollmapper/bible_databases` (SpaRV.json) junto a `construir.py` y ejecutar `python3 construir.py ../datos`.
+Para regenerar los datos: clonar `openscriptures/morphhb`, `itsee-birmingham/codex-sinaiticus` y `scrollmapper/bible_databases` (SpaRV.json) junto a `construir.py` y ejecutar `python3 construir.py ../datos`.
 
 ## Fuente de cada texto
 
 - **Texto original hebreo:** Códice de Leningrado (1008 d. C.), *Westminster Leningrad Codex* (dominio público), con morfología y números Strong de *Open Scriptures Hebrew Bible* (CC BY 4.0).
-- **Texto original griego:** *SBL Greek New Testament* (© 2010 Society of Biblical Literature y Logos Bible Software), texto crítico basado en el Códice Sinaítico, el Códice Vaticano y los papiros más antiguos. Morfología de *MorphGNT* (CC BY-SA).
+- **Texto original griego:** Códice Sinaítico (siglo IV), texto del copista original, sin correcciones posteriores. Transcripción del *Codex Sinaiticus Project* (CC BY-NC-SA 3.0), [github.com/itsee-birmingham/codex-sinaiticus](https://github.com/itsee-birmingham/codex-sinaiticus).
 - **Español — Traducción Raíces:** traducción nueva desde el original (marcada en verde).
 - **Español — Reina-Valera 1909:** texto provisional de dominio público con ortografía actualizada (marcado en dorado), hasta que se traduzca cada capítulo.
 
-Los versículos que no aparecen en los manuscritos más antiguos (por ejemplo Mateo 17:21, Juan 7:53 – 8:11, Hechos 8:37) se muestran [entre corchetes] con una nota.
+Los versículos que no escribió el copista original del Códice Sinaítico (por ejemplo Mateo 17:21, Marcos 16:9-20, Juan 7:53 – 8:11, Hechos 8:37) se muestran [entre corchetes] con una nota que dice si faltan del todo o si los añadió después un corrector.
 
 ## Avance de la Traducción Raíces
 

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biblia Raíces</title>
-<meta name="description" content="Biblia en español con el texto hebreo y griego original palabra por palabra, notas sobre los manuscritos (Códice Sinaítico, Vaticano, Leningrado, Qumrán) y audio.">
+<meta name="description" content="Biblia en español traducida de los manuscritos más antiguos: Códice Sinaítico, papiros, Códice de Leningrado y Rollos del Mar Muerto. Con palabras clave en el original, notas y audio.">
 <meta name="robots" content="noindex">
 <style>
   :root{color-scheme:light dark;
@@ -116,7 +116,7 @@
   <h4>Textos originales</h4>
   <ul>
     <li><b>Antiguo Testamento — hebreo y arameo:</b> Códice de Leningrado (año 1008 d. C.), el manuscrito completo más antiguo de la Biblia hebrea, en la edición <i>Westminster Leningrad Codex</i> (dominio público), con los datos de <i>Open Scriptures Hebrew Bible</i> (CC BY 4.0). Esdras y Daniel tienen partes en arameo. Las notas comparan con los Rollos del Mar Muerto (Qumrán, siglos III a. C. – I d. C.) y la Septuaginta.</li>
-    <li><b>Nuevo Testamento — griego:</b> <i>SBL Greek New Testament</i> (© 2010 Society of Biblical Literature y Logos Bible Software), un texto crítico basado sobre todo en los manuscritos más antiguos: el <b>Códice Sinaítico</b> y el Códice Vaticano (siglo IV) y los papiros (P46, P66, P75, siglos II–III). Datos de <i>MorphGNT</i> (CC BY-SA). Los versículos que no están en esos manuscritos antiguos se muestran [entre corchetes] con una nota.</li>
+    <li><b>Nuevo Testamento — griego:</b> <b>Códice Sinaítico</b> (siglo IV, hallado en el monasterio de Santa Catalina del Sinaí), el Nuevo Testamento completo más antiguo que existe. Se usa el texto del <b>copista original</b>, sin las correcciones que se añadieron después. Transcripción del <i>Codex Sinaiticus Project</i> (CC BY-NC-SA 3.0). Las notas lo comparan con los papiros más antiguos (P46, P66, P75, siglos II–III). Los versículos que no están en el Sinaítico se muestran [entre corchetes] con una nota.</li>
   </ul>
   <h4>Texto en español</h4>
   <ul>
@@ -250,7 +250,7 @@ async function pintar(){
     : `<span class="sello s-rv">Reina-Valera 1909</span> provisional (dominio público, ortografía actualizada) · pendiente de Traducción Raíces`;
   const fuenteOrig = heb
     ? `Códice de Leningrado (1008 d. C.) · <i>Westminster Leningrad Codex</i> / <i>Open Scriptures Hebrew Bible</i>`
-    : `<i>SBL Greek New Testament</i>, basado en el <b>Códice Sinaítico</b>, el Códice Vaticano y los papiros antiguos`;
+    : `<b>Códice Sinaítico</b> (siglo IV), texto del copista original · comparado con los papiros más antiguos (siglos II–III)`;
   let h = `<div class="cab"><h2>${esc(datos.nombre)} ${cap}</h2><div class="orig">${esc(datos.orig)}</div></div>
     <div class="fuentes"><div><b>Español:</b> ${selloEs}</div><div><b>Idioma original:</b> ${esc(datos.idioma)} — ${fuenteOrig}</div></div>`;
   if(ch.titulo) h += `<div class="titulo-salmo">${htmlTexto(ch.titulo)}</div>`;

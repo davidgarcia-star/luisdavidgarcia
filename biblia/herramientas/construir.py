@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Construye los datos de Biblia Raíces (66 libros) a partir de:
  - Hebreo: Open Scriptures Hebrew Bible (Códice de Leningrado / WLC), CC BY 4.0
- - Griego: SBL Greek New Testament + MorphGNT (lemas y morfología)
+ - Griego: Códice Sinaítico (siglo IV), texto del copista original, transcripción del
+   Codex Sinaiticus Project (CC BY-NC-SA 3.0), github.com/itsee-birmingham/codex-sinaiticus
  - Español provisional: Reina-Valera 1909 (dominio público), ortografía actualizada
  - Traducción Raíces: capítulos ya traducidos desde el original (raices.json)
 """
@@ -122,6 +123,9 @@ def griego(idx):
     return datos
 
 CLAVES = json.load(open(f"{F}/claves.json"))
+STRONG_G = {str(v["n"]): k for k, v in CLAVES["g"].items()}
+import sinaitico
+SIN = sinaitico.leer(f"{F}/codex-sinaiticus/sinaiticus_full_v195.xml")
 RAICES = json.load(open(f"{F}/raices.json"))
 VERSIF = {
  "2corintios.13.14": "En el texto griego este versículo es el 13:13 (las Biblias en español dividen 13:12 en dos).",
@@ -136,7 +140,9 @@ frec_h, frec_g = collections.Counter(), collections.Counter()
 resumen = []
 for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
     at = i < 39
-    orig_words = hebreo(osis) if at else griego(i-39)
+    if at: orig_words = hebreo(osis)
+    else:
+        orig_words = DD(list); orig_words.nativo = orig_words
     caps = []
     trad_caps = 0
     for cap in RV[i]["chapters"]:
@@ -164,28 +170,39 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
                 if tit: tit = moderno(tit)
             t = moderno(t)
             o = {"v": v, "t": t}
-            w = fuente.get((c, v))
-            if w:
-                ks = []
-                for x in w:
-                    for lem in x[1].split("/"):
-                        k = re.sub(r"\D","",lem) if at else lem
-                        if k in CLAVES["h" if at else "g"] and k not in ks: ks.append(k)
-                if ks: o["k"] = ks
-                for x in w:
-                    for lem in x[1].split("/"):
-                        if at:
-                            n = re.sub(r"\D","",lem)
-                            if n: frec_h[n] += 1
-                        else: frec_g[lem] += 1
-            elif f"{lid}.{c}.{v}" in VERSIF:
-                o["n"] = [VERSIF[f"{lid}.{c}.{v}"]]
-            elif not at:
-                o["sin"] = 1
-                if lid == "juan" and c == 8:
-                    o["n"] = ["Ver la nota de Juan 7:53: este pasaje (7:53 – 8:11) no está en los manuscritos más antiguos."]
-                elif f"{lid}.{c}.{v}" not in NOTAS_MSS:
-                    o["n"] = ["Este versículo no aparece en los manuscritos griegos más antiguos (Códice Sinaítico, Códice Vaticano y papiros). Se encuentra en manuscritos posteriores (texto bizantino / Texto Recibido), de donde lo tomó la Reina-Valera."]
+            clave_ref = f"{lid}.{c}.{v}"
+            if at:
+                w = fuente.get((c, v))
+                if w:
+                    ks = []
+                    for x in w:
+                        for lem in x[1].split("/"):
+                            k = re.sub(r"\D","",lem)
+                            if k: frec_h[k] += 1
+                            if k in CLAVES["h"] and k not in ks: ks.append(k)
+                    if ks: o["k"] = ks
+                elif clave_ref in VERSIF:
+                    o["n"] = [VERSIF[clave_ref]]
+            else:
+                sv = SIN.get(lid, {}).get((c, v))
+                if sv and sv["strongs"]:
+                    ks = []
+                    for n in sv["strongs"]:
+                        k = STRONG_G.get(n)
+                        if k and k not in ks: ks.append(k)
+                    if ks: o["k"] = ks
+                elif clave_ref in VERSIF:
+                    o["n"] = [VERSIF[clave_ref]]
+                else:
+                    o["sin"] = 1
+                    if lid == "juan" and c == 8:
+                        o["n"] = ["Ver la nota de Juan 7:53: este pasaje (7:53 – 8:11) no está en el Códice Sinaítico ni en los papiros más antiguos."]
+                    elif clave_ref in NOTAS_MSS:
+                        pass
+                    elif sv and sv["corr"]:
+                        o["n"] = ["Este versículo no lo escribió el copista original del Códice Sinaítico (siglo IV); lo añadió después un corrector. Aparece en manuscritos posteriores, de donde lo tomó la Reina-Valera."]
+                    else:
+                        o["n"] = ["Este versículo no aparece en el Códice Sinaítico (siglo IV), el Nuevo Testamento completo más antiguo que existe. Aparece en manuscritos posteriores, de donde lo tomó la Reina-Valera."]
             nm = NOTAS_MSS.get(f"{lid}.{c}.{v}")
             if nm: o.setdefault("n", []).extend(nm)
             versos.append(o)
