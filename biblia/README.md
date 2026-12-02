@@ -1,6 +1,6 @@
 # Biblia Raíces
 
-Traducción de la Biblia al español hecha directamente de los textos en sus idiomas originales (hebreo, arameo y griego), conservando su sentido original lo más fielmente posible. Incluye notas sobre las palabras clave, vista interlineal y audio.
+Traducción de la Biblia al español hecha directamente de los textos en sus idiomas originales (hebreo, arameo y griego), conservando su sentido original lo más fielmente posible. Cada capítulo indica su idioma y manuscrito de origen; las palabras clave muestran encima la palabra original. Incluye notas, audio y contador de visitantes.
 
 > **Estado:** versión de revisión. Está en la rama `biblia` y **no está enlazada en la página web** hasta que se apruebe.
 
@@ -16,21 +16,22 @@ Traducción de la Biblia al español hecha directamente de los textos en sus idi
 1. **Fidelidad antes que estilo.** Se traduce lo que dice el original, sin añadir ni quitar.
 2. **Palabras clave explicadas.** Términos como *rúaj*, *néfesh*, *jésed*, *logos* o *exousía* se explican en notas (†).
 3. **Variantes de manuscritos.** Cuando los manuscritos antiguos difieren de los posteriores (por ejemplo, Juan 1:18), se explica en una nota.
-4. **El Nombre de Dios.** El tetragrámaton יהוה (YHWH) se guarda como `{YHWH}` en los datos; el lector elige si verlo como SEÑOR, Yahveh o Jehová.
-5. **Español claro y cercano.** Se usa «ustedes» (español de América).
+4. **Palabras clave.** Solo en palabras importantes (espíritu, alma, gracia, pacto, fe…) se muestra encima la palabra original, y solo si está en el texto hebreo o griego de ese versículo (máximo 2 por versículo).
+5. **El Nombre de Dios.** El tetragrámaton יהוה (YHWH) se guarda como `{YHWH}` en los datos; el lector elige si verlo como SEÑOR, Yahveh o Jehová.
+6. **Español claro y cercano.** Se usa «ustedes» (español de América).
 
 ## Estructura
 
 ```
 biblia/
-├── index.html              lector: 66 libros, interlineal, notas, fuentes, audio
+├── index.html              lector: 66 libros, fuentes, palabras clave, notas, audio, visitantes
 ├── datos/
 │   ├── indice.json         lista de libros y capítulos
-│   ├── glosas.json         significado en español de las palabras más frecuentes
+│   ├── claves.json         palabras clave (original, pronunciación, significado)
 │   └── <libro>.json        un archivo por libro (66)
 └── herramientas/
     ├── construir.py        genera datos/ a partir de las fuentes
-    ├── glosas.py           glosas en español (hebreo por número Strong, griego por lema)
+    ├── claves.json         lista de palabras clave que se muestran en el original
     ├── raices.json         ← AQUÍ va la Traducción Raíces, capítulo por capítulo
     └── notas_manuscritos.json  notas sobre variantes (Sinaítico, Vaticano, Qumrán…)
 ```
@@ -54,7 +55,7 @@ Los versículos que no aparecen en los manuscritos más antiguos (por ejemplo Ma
 | Salmos | 23 |
 | Juan | 1:1-18 |
 
-Los 66 libros (1 189 capítulos, 31 102 versículos) ya tienen el texto original palabra por palabra y el español provisional.
+Los 66 libros (1 189 capítulos, 31 102 versículos) ya están completos con el español provisional y las palabras clave en el original.
 
 ## Nota importante
 

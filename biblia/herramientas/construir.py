@@ -121,6 +121,7 @@ def griego(idx):
         datos[(int(ref[2:4]), int(ref[4:6]))].append([texto, lema, pos+par])
     return datos
 
+CLAVES = json.load(open(f"{F}/claves.json"))
 RAICES = json.load(open(f"{F}/raices.json"))
 VERSIF = {
  "2corintios.13.14": "En el texto griego este versículo es el 13:13 (las Biblias en español dividen 13:12 en dos).",
@@ -165,7 +166,12 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
             o = {"v": v, "t": t}
             w = fuente.get((c, v))
             if w:
-                o["w"] = w
+                ks = []
+                for x in w:
+                    for lem in x[1].split("/"):
+                        k = re.sub(r"\D","",lem) if at else lem
+                        if k in CLAVES["h" if at else "g"] and k not in ks: ks.append(k)
+                if ks: o["k"] = ks
                 for x in w:
                     for lem in x[1].split("/"):
                         if at:
@@ -195,7 +201,9 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
         entrada = {"c": c, "versos": versos}
         if tit: entrada["titulo"] = tit
         caps.append(entrada)
-    libro = {"id": lid, "nombre": nombre, "orig": orig, "idioma": "hebreo" if at else "griego", "caps": caps}
+    idioma = "hebreo" if at else "griego"
+    if lid in ("esdras", "daniel"): idioma = "hebreo y arameo"
+    libro = {"id": lid, "nombre": nombre, "orig": orig, "idioma": idioma, "caps": caps}
     with open(f"{OUT}/{lid}.json", "w", encoding="utf-8") as fh:
         json.dump(libro, fh, ensure_ascii=False, separators=(",", ":"))
     resumen.append({"id": lid, "nombre": nombre, "caps": len(caps), "at": at,
