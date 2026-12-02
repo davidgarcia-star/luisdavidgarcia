@@ -33,7 +33,7 @@ biblia/
     ├── construir.py        genera datos/ a partir de las fuentes
     ├── claves.json         lista de palabras clave que se muestran en el original
     ├── raices.json         ← AQUÍ va la Traducción Raíces, capítulo por capítulo
-    └── notas_manuscritos.json  notas sobre variantes (Sinaítico, Vaticano, Qumrán…)
+    └── notas_manuscritos.json  notas sobre variantes (Sinaítico, papiros, Qumrán…)
 ```
 
 Para regenerar los datos: clonar `openscriptures/morphhb`, `itsee-birmingham/codex-sinaiticus` y `scrollmapper/bible_databases` (SpaRV.json) junto a `construir.py` y ejecutar `python3 construir.py ../datos`.
