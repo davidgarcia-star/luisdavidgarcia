@@ -1,6 +1,12 @@
 {
  "_explicacion": "Palabras clave: la palabra original se muestra encima de la palabra en español, solo si esa palabra está de verdad en el original de ese versículo. h = número Strong hebreo; g = lema griego (n = número Strong, para buscarlo en el Códice Sinaítico); o = palabra original; tr = pronunciación; s = significado; re = palabras en español donde se coloca.",
  "h": {
+  "7549": {
+   "o": "רָקִיעַ",
+   "tr": "raquía",
+   "s": "expansión: algo extendido o batido, el espacio del cielo",
+   "re": "expansión|firmamento"
+  },
   "7307": {
    "o": "רוּחַ",
    "tr": "rúaj",

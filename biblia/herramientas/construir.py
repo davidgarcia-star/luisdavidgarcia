@@ -4,7 +4,7 @@
  - Griego: Códice Sinaítico (siglo IV), texto del copista original, transcripción del
    Codex Sinaiticus Project (CC BY-NC-SA 3.0), github.com/itsee-birmingham/codex-sinaiticus
  - Español provisional: Reina-Valera 1909 (dominio público), ortografía actualizada
- - Traducción Raíces: capítulos ya traducidos desde el original (raices.json)
+ - Versión moderna: capítulos ya traducidos directamente de los manuscritos (moderna.json)
 """
 import json, re, sys, os, collections
 import xml.etree.ElementTree as ET
@@ -56,18 +56,49 @@ assert len(LIBROS) == 66
 RV = json.load(open(f"{F}/sm/formats/json/SpaRV.json"))["books"]
 REEMPL = [(r"\bá\b","a"),(r"\bÁ\b","A"),(r"\bé\b","e"),(r"\bó\b","o"),(r"\bú\b","u"),
   (r"\bfué\b","fue"),(r"\bFué\b","Fue"),(r"\bfuí\b","fui"),(r"\bdió\b","dio"),(r"\bDió\b","Dio"),
-  (r"\bvió\b","vio"),(r"\bVió\b","Vio"),(r"\bví\b","vi"),(r"\btí\b","ti"),(r"\bcrió\b","creó"),
-  (r"\bcriado\b","creado"),(r"\bcriados\b","creados"),(r"\bcriar\b","crear"),
+  (r"\bvió\b","vio"),(r"\bVió\b","Vio"),(r"\bví\b","vi"),(r"\btí\b","ti"),
+  (r"\bCriador\b","Creador"),(r"\bcriador\b","creador"),
   (r"\bla haz\b","la faz"),(r"\bLa haz\b","La faz"),
   (r"\b([ée])st([aeo]s?)\b", lambda m: "est"+m.group(2) if m.group(1)=="é" else m.group(0)),
   (r"\bÉst([aeo]s?)\b", r"Est\1"),(r"\bés([aeo]s?)\b", r"es\1"),(r"\baqu[ée]l(l[ao]s?)?\b", lambda m: "aquel"+(m.group(1) or "")),
+  # palabras partidas en el texto digital («oyéndo lo» → «oyéndolo»)
+  (r"\b((?!cuándo\b|Cuándo\b)\w+[áéí]ndo) (la|lo|le|los|las|les|me|te|nos|os|se)\b", r"\1\2"),
+  (r"\benvía lo\b","envíalo"),
+  (r"\bJESUS\b","JESÚS"),(r"\bJUDIOS\b","JUDÍOS"),
   (r"\bJEHOVÁ\b","{YHWH}"),(r"\bJehová\b","{YHWH}")]
-MAYUS = re.compile(r"(?<![{\w])([¡¿«(]?)([A-ZÁÉÍÓÚÑ]{2,})(?![\w}])")
-def moderno(t):
+# «crió/criado…» significa «creó/creado…» solo cuando el original tiene «crear» (hebreo bará, griego ktízo);
+# en otros lugares «criar» significa «criar (a un niño)» y «criado» significa «siervo».
+CREAR = [(r"\bcrió\b","creó"),(r"\bCrió\b","Creó"),(r"\bcriado\b","creado"),(r"\bcriados\b","creados"),(r"\bcriada\b","creada"),
+  (r"\bcriadas\b","creadas"),(r"\bcriar\b","crear"),(r"\bcriaste\b","creaste"),(r"\bcrié\b","creé"),(r"\bcriaré\b","crearé"),
+  (r"\bcriará\b","creará"),(r"\bcriaba\b","creaba"),(r"\bcriando\b","creando"),(r"\bcría\b","crea"),(r"\bcrío\b","creo"),
+  (r"\bcriaron\b","crearon"),(r"\bcriadas\b","creadas"),(r"\bcriólos\b","los creó"),(r"\bcriólo\b","lo creó")]
+PALABRA_MAYUS = re.compile(r"^([¡¿«(]?)([A-ZÁÉÍÓÚÑ]{2,})(?![\w}])")
+# palabras que aparecen en minúscula en el texto (para saber si una palabra es común o nombre propio)
+MINUS = collections.Counter(w for b in RV for ch in b["chapters"] for v in ch["verses"]
+                            for w in re.findall(r"\b[a-záéíóúñü]\w*", v["text"]))
+def mayusculas(t):
+    """La RV1909 escribe en MAYÚSCULAS la primera palabra de cada capítulo: se pasa a minúscula.
+    Las inscripciones a mitad de versículo («YO SOY EL QUE SOY», «SANTIDAD A…») se dejan como están."""
+    pal = t.split(" ")
+    for i in range(min(3, len(pal))):
+        m = PALABRA_MAYUS.match(pal[i])
+        if m:
+            # si la siguiente palabra también está en mayúsculas, es una inscripción: no tocar
+            sig = pal[i+1] if i+1 < len(pal) else ""
+            if re.match(r"^[A-ZÁÉÍÓÚÑ]{2,}\b", sig): break
+            def cambiar(x):
+                palabra = x.group(2).lower()
+                if i > 0 and MINUS[palabra] > 0: return x.group(1) + palabra  # «Y ACUÉRDATE» → «Y acuérdate»
+                return x.group(1) + palabra[0].upper() + palabra[1:]          # «Y JACOB» → «Y Jacob»
+            pal[i] = PALABRA_MAYUS.sub(cambiar, pal[i])
+            break
+    return " ".join(pal)
+def moderno(t, crear=False):
     t = t.strip()
     for a,b in REEMPL: t = re.sub(a,b,t)
-    t = MAYUS.sub(lambda m: m.group(1)+m.group(2)[0]+m.group(2)[1:].lower(), t)
-    return t
+    if crear:
+        for a,b in CREAR: t = re.sub(a,b,t)
+    return mayusculas(t)
 
 def titulo_salmo(t):
     """En la RV1909 el título del salmo va pegado al v. 1; la 1.ª palabra del salmo va en MAYÚSCULAS."""
@@ -125,8 +156,9 @@ def griego(idx):
 CLAVES = json.load(open(f"{F}/claves.json"))
 STRONG_G = {str(v["n"]): k for k, v in CLAVES["g"].items()}
 import sinaitico
+from variantes import VARIANTES
 SIN = sinaitico.leer(f"{F}/codex-sinaiticus/sinaiticus_full_v195.xml")
-RAICES = json.load(open(f"{F}/raices.json"))
+MODERNA = json.load(open(f"{F}/moderna.json"))
 VERSIF = {
  "2corintios.13.14": "En el texto griego este versículo es el 13:13 (las Biblias en español dividen 13:12 en dos).",
  "hechos.19.41": "En el texto griego estas palabras forman parte del versículo 19:40.",
@@ -135,8 +167,21 @@ VERSIF = {
 }
 NOTAS_MSS = json.load(open(f"{F}/notas_manuscritos.json"))
 
-AJUSTES = []
-frec_h, frec_g = collections.Counter(), collections.Counter()
+def comprobar(var, sv, texto_rv):
+    """Una nota sobre el Códice Sinaítico solo se pone si los datos del manuscrito la confirman."""
+    if sv is None: return False
+    st, cr = sv["strongs"], sv["crudo"]
+    if any(str(n) in st for n in var.get("falta", [])): return False
+    if any(str(n) not in st for n in var.get("tiene", [])): return False
+    if any(s not in cr for s in var.get("crudo", [])): return False
+    if any(s in cr for s in var.get("sin", [])): return False
+    for n, k in var.get("cuenta", {}).items():
+        if st.count(str(n)) != k: return False
+    if var.get("rv") and not re.search(var["rv"], texto_rv): return False
+    return True
+
+AJUSTES, SIN_CLAVES, RECHAZADAS, NO_ENCONTRADO, CORREGIDOS = [], [], [], [], [0]
+frec_h = collections.Counter()
 resumen = []
 for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
     at = i < 39
@@ -144,53 +189,51 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
     else:
         orig_words = DD(list); orig_words.nativo = orig_words
     caps = []
-    trad_caps = 0
     for cap in RV[i]["chapters"]:
         c = cap["chapter"]
-        rai = RAICES.get(lid, {}).get(str(c))
+        mod = MODERNA.get(lid, {}).get(str(c))
         versos = []
         tit = None
-        nums = {vv["verse"] for vv in cap["verses"]}
         fuente = orig_words
-        k1 = {v for (cc, v) in orig_words if cc == c}
-        k2 = {v for (cc, v) in orig_words.nativo if cc == c}
         def ajuste(m):
             # qué tan bien coinciden las longitudes de los versículos (español vs. original)
             import math
             r = [math.log((len(vv["text"])+20)/(len(m.get((c, vv["verse"]), []))*6+20)) for vv in cap["verses"]]
             med = sum(r)/len(r)
             return sum(abs(x-med) for x in r)/len(r)
-        a1, a2 = ajuste(orig_words), ajuste(orig_words.nativo)
-        if a2 < a1 - 0.01: fuente = orig_words.nativo
-        AJUSTES.append((min(a1,a2), lid, c))
+        claves_ok = True
+        if at:
+            a1, a2 = ajuste(orig_words), ajuste(orig_words.nativo)
+            if a2 < a1 - 0.01: fuente = orig_words.nativo
+            AJUSTES.append((round(min(a1,a2),3), lid, c))
+            vacios = any(not vv["text"].strip() for vv in cap["verses"])
+            n_orig = len({v for (cc, v) in fuente if cc == c})
+            # si la numeración no coincide bien con el hebreo, no se ponen palabras clave (para no equivocarse)
+            if min(a1, a2) > 0.2 or vacios or n_orig != len(cap["verses"]):
+                claves_ok = False; SIN_CLAVES.append(f"{lid} {c}")
         for vv in cap["verses"]:
             v = vv["verse"]; t = vv["text"]
-            if lid == "salmos" and v == 1:
-                tit, t = titulo_salmo(t)
-                if tit: tit = moderno(tit)
-            t = moderno(t)
-            o = {"v": v, "t": t}
             clave_ref = f"{lid}.{c}.{v}"
+            o = {"v": v}
+            ks = []
+            crear = False
             if at:
-                w = fuente.get((c, v))
-                if w:
-                    ks = []
-                    for x in w:
-                        for lem in x[1].split("/"):
-                            k = re.sub(r"\D","",lem)
-                            if k: frec_h[k] += 1
-                            if k in CLAVES["h"] and k not in ks: ks.append(k)
-                    if ks: o["k"] = ks
-                elif clave_ref in VERSIF:
-                    o["n"] = [VERSIF[clave_ref]]
+                w = fuente.get((c, v)) or []
+                for x in w:
+                    for lem in x[1].split("/"):
+                        k = re.sub(r"\D","",lem)
+                        if k: frec_h[k] += 1
+                        if k == "1254": crear = True
+                        if claves_ok and k in CLAVES["h"] and k not in ks: ks.append(k)
+                if not w and clave_ref in VERSIF: o["n"] = [VERSIF[clave_ref]]
+                sv = None
             else:
                 sv = SIN.get(lid, {}).get((c, v))
                 if sv and sv["strongs"]:
-                    ks = []
+                    crear = "2936" in sv["strongs"]
                     for n in sv["strongs"]:
                         k = STRONG_G.get(n)
                         if k and k not in ks: ks.append(k)
-                    if ks: o["k"] = ks
                 elif clave_ref in VERSIF:
                     o["n"] = [VERSIF[clave_ref]]
                 else:
@@ -200,23 +243,52 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
                     elif clave_ref in NOTAS_MSS:
                         pass
                     elif sv and sv["corr"]:
-                        o["n"] = ["Este versículo no lo escribió el copista original del Códice Sinaítico (siglo IV); lo añadió después un corrector. Aparece en manuscritos posteriores, de donde lo tomó la Reina-Valera."]
+                        o["n"] = ["El copista original del Códice Sinaítico no escribió este versículo; lo añadió después un corrector. Por eso no forma parte del texto. La Reina-Valera 1909 lo tomó de manuscritos posteriores."]
                     else:
-                        o["n"] = ["Este versículo no aparece en el Códice Sinaítico (siglo IV), el Nuevo Testamento completo más antiguo que existe. Aparece en manuscritos posteriores, de donde lo tomó la Reina-Valera."]
-            nm = NOTAS_MSS.get(f"{lid}.{c}.{v}")
-            if nm: o.setdefault("n", []).extend(nm)
+                        o["n"] = ["Este versículo no está en el Códice Sinaítico (siglo IV), el Nuevo Testamento completo más antiguo que existe. Por eso no forma parte del texto. La Reina-Valera 1909 lo tomó de manuscritos posteriores."]
+            if lid == "salmos" and v == 1:
+                tit, t = titulo_salmo(t)
+                if tit: tit = moderno(tit)
+            o["t"] = moderno(t, crear)
+            if ks: o["k"] = ks
+            # notas sobre manuscritos (comprobadas con los datos cuando es posible)
+            # El Códice Sinaítico manda: donde la Reina-Valera difiere, se corrige según él
+            var = VARIANTES.get(clave_ref)
+            if var:
+                if not comprobar(var, sv, o["t"]):
+                    RECHAZADAS.append(clave_ref)
+                elif var.get("info"):
+                    o.setdefault("n", []).append(var["info"])
+                else:
+                    original, t2, ok = o["t"], o["t"], True
+                    for de, a in var["cambios"]:
+                        if de not in t2: ok = False; break
+                        t2 = t2.replace(de, a, 1)
+                    if ok:
+                        o["t"] = t2; o["aj"] = 1; CORREGIDOS[0] += 1
+                        nota = f"Corregido según el Códice Sinaítico. La Reina-Valera 1909 dice: «{original.rstrip('.')}»."
+                        if var.get("extra"): nota += " " + var["extra"]
+                        o.setdefault("n", []).insert(0, nota)
+                    else:
+                        NO_ENCONTRADO.append(clave_ref)
+            nm = NOTAS_MSS.get(clave_ref)
+            if nm:
+                for x in nm:
+                    if x not in o.get("n", []): o.setdefault("n", []).append(x)
             versos.append(o)
-        if rai:
-            trad_caps += 1
-            por_v = {x["v"]: x for x in rai["versos"]}
-            if rai.get("titulo"): tit = rai["titulo"]
+        if mod:
+            por_v = {x["v"]: x for x in mod["versos"]}
+            faltan = [o["v"] for o in versos if o["v"] not in por_v]
+            if faltan: print("AVISO: versión moderna incompleta", lid, c, faltan)
+            if mod.get("titulo"): tit_m = mod["titulo"]
             for o in versos:
                 r = por_v.get(o["v"])
                 if r:
-                    o["t"] = r["t"]; o["r"] = 1
-                    if r.get("n"): o["n"] = r["n"] + [x for x in o.get("n", []) if x not in r["n"]]
+                    o["m"] = r["t"]
+                    if r.get("n"): o["nm"] = r["n"]
         entrada = {"c": c, "versos": versos}
         if tit: entrada["titulo"] = tit
+        if mod and mod.get("titulo"): entrada["tituloM"] = mod["titulo"]
         caps.append(entrada)
     idioma = "hebreo" if at else "griego"
     if lid in ("esdras", "daniel"): idioma = "hebreo y arameo"
@@ -224,7 +296,10 @@ for i, (lid, nombre, osis, orig) in enumerate(LIBROS):
     with open(f"{OUT}/{lid}.json", "w", encoding="utf-8") as fh:
         json.dump(libro, fh, ensure_ascii=False, separators=(",", ":"))
     resumen.append({"id": lid, "nombre": nombre, "caps": len(caps), "at": at,
-                    "raices": sorted(int(k) for k in RAICES.get(lid, {}))})
+                    "mod": sorted(int(k) for k in MODERNA.get(lid, {}))})
 json.dump(resumen, open(f"{OUT}/indice.json","w",encoding="utf-8"), ensure_ascii=False, separators=(",",":"))
-json.dump({"h": frec_h.most_common(), "g": frec_g.most_common()}, open(f"{F}/frecuencias.json","w"), ensure_ascii=False)
-AJUSTES.sort(reverse=True); print("peores:", AJUSTES[:25]); print("libros:", len(resumen), "capítulos:", sum(r["caps"] for r in resumen))
+print("Capítulos sin palabras clave (numeración distinta):", len(SIN_CLAVES), SIN_CLAVES)
+print("Correcciones NO confirmadas por el manuscrito (no se aplicaron):", RECHAZADAS)
+print("Correcciones cuyo texto no se encontró en la Reina-Valera:", NO_ENCONTRADO)
+print("Versículos corregidos según el Sinaítico:", CORREGIDOS[0])
+print("libros:", len(resumen), "capítulos:", sum(r["caps"] for r in resumen))

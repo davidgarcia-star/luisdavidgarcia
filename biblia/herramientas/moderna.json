@@ -1,0 +1,829 @@
+{
+ "_explicacion": "Versión moderna: traducción directa de los manuscritos. Antiguo Testamento: hebreo del Códice de Leningrado, comparado con los Rollos del Mar Muerto y la Septuaginta. Nuevo Testamento: texto del copista original del Códice Sinaítico; solo donde el copista se saltó palabras por descuido se toman de los papiros más antiguos y del corrector, con nota. {YHWH} = el Nombre de Dios.",
+ "genesis": {
+  "1": {
+   "versos": [
+    {
+     "v": 1,
+     "t": "En el principio, Dios creó los cielos y la tierra.",
+     "n": [
+      "«Creó» traduce bará (בָּרָא): en la Biblia este verbo siempre tiene a Dios como sujeto; es un crear que solo Dios realiza.",
+      "«Dios» traduce Elohim (אֱלֹהִים), palabra en plural en hebreo pero usada aquí con el verbo en singular."
+     ]
+    },
+    {
+     "v": 2,
+     "t": "La tierra estaba sin forma y vacía; había oscuridad sobre la superficie del abismo, y el Espíritu de Dios revoloteaba sobre la superficie de las aguas.",
+     "n": [
+      "«Sin forma y vacía» traduce tohu vabohu (תֹהוּ וָבֹהוּ): desolada y sin habitantes.",
+      "«Espíritu» traduce rúaj (רוּחַ), que también significa «viento» y «aliento».",
+      "«Revoloteaba» traduce merajéfet, el mismo verbo que describe al águila que revolotea sobre sus polluelos (Deuteronomio 32:11)."
+     ]
+    },
+    {
+     "v": 3,
+     "t": "Entonces Dios dijo: «Que haya luz». Y hubo luz."
+    },
+    {
+     "v": 4,
+     "t": "Dios vio que la luz era buena, y separó la luz de la oscuridad."
+    },
+    {
+     "v": 5,
+     "t": "A la luz Dios la llamó «día», y a la oscuridad la llamó «noche». Y hubo tarde y hubo mañana: día uno.",
+     "n": [
+      "El hebreo dice yom ejad, «día uno», no «primer día»; los días siguientes sí se cuentan con ordinales (segundo, tercero…)."
+     ]
+    },
+    {
+     "v": 6,
+     "t": "Luego Dios dijo: «Que haya una expansión en medio de las aguas, para que separe unas aguas de otras».",
+     "n": [
+      "«Expansión» traduce raquía (רָקִיעַ), de un verbo que significa «extender» o «batir una lámina de metal»: es el espacio extendido del cielo, que separa las aguas de arriba de las aguas de abajo. Otras Biblias dicen «firmamento»."
+     ]
+    },
+    {
+     "v": 7,
+     "t": "Dios hizo la expansión y separó las aguas que estaban debajo de la expansión de las aguas que estaban encima de ella. Y así fue."
+    },
+    {
+     "v": 8,
+     "t": "A la expansión Dios la llamó «cielos». Y hubo tarde y hubo mañana: segundo día."
+    },
+    {
+     "v": 9,
+     "t": "Después Dios dijo: «Que las aguas que están debajo de los cielos se junten en un solo lugar, y que aparezca lo seco». Y así fue.",
+     "n": [
+      "La Septuaginta (traducción griega hecha en el siglo III a. C., más antigua que el Códice de Leningrado) añade al final: «Y las aguas que estaban debajo del cielo se juntaron en sus depósitos, y apareció lo seco»."
+     ]
+    },
+    {
+     "v": 10,
+     "t": "A lo seco Dios lo llamó «tierra», y al conjunto de las aguas lo llamó «mares». Y Dios vio que era bueno."
+    },
+    {
+     "v": 11,
+     "t": "Entonces Dios dijo: «Que la tierra produzca vegetación: plantas que den semilla y árboles frutales que den fruto según su especie, con su semilla dentro, sobre la tierra». Y así fue."
+    },
+    {
+     "v": 12,
+     "t": "La tierra produjo vegetación: plantas que dan semilla según su especie, y árboles que dan fruto con su semilla dentro, según su especie. Y Dios vio que era bueno."
+    },
+    {
+     "v": 13,
+     "t": "Y hubo tarde y hubo mañana: tercer día."
+    },
+    {
+     "v": 14,
+     "t": "Luego Dios dijo: «Que haya lumbreras en la expansión de los cielos para separar el día de la noche; que sirvan de señales para marcar los tiempos señalados, los días y los años,",
+     "n": [
+      "«Tiempos señalados» traduce moadim (מוֹעֲדִים), la misma palabra que más adelante designa las fiestas sagradas de Israel."
+     ]
+    },
+    {
+     "v": 15,
+     "t": "y que sirvan de lumbreras en la expansión de los cielos para alumbrar sobre la tierra». Y así fue."
+    },
+    {
+     "v": 16,
+     "t": "Dios hizo las dos grandes lumbreras: la lumbrera mayor para gobernar el día y la lumbrera menor para gobernar la noche; hizo también las estrellas.",
+     "n": [
+      "El texto no usa las palabras «sol» y «luna» (shémesh y yaréaj), sino «lumbreras». En los pueblos vecinos el sol y la luna eran adorados como dioses; aquí son solo luces creadas por Dios."
+     ]
+    },
+    {
+     "v": 17,
+     "t": "Dios las puso en la expansión de los cielos para alumbrar sobre la tierra,"
+    },
+    {
+     "v": 18,
+     "t": "para gobernar el día y la noche, y para separar la luz de la oscuridad. Y Dios vio que era bueno."
+    },
+    {
+     "v": 19,
+     "t": "Y hubo tarde y hubo mañana: cuarto día."
+    },
+    {
+     "v": 20,
+     "t": "Después Dios dijo: «Que las aguas se llenen de multitud de seres vivientes, y que vuelen aves sobre la tierra, a lo ancho de la expansión de los cielos»."
+    },
+    {
+     "v": 21,
+     "t": "Y Dios creó los grandes animales del mar y todos los seres vivientes que se mueven y llenan las aguas, según su especie, y todas las aves con alas, según su especie. Y Dios vio que era bueno.",
+     "n": [
+      "«Grandes animales del mar» traduce taninim (תַּנִּינִם), criaturas enormes del mar. Aquí aparece otra vez el verbo bará (crear)."
+     ]
+    },
+    {
+     "v": 22,
+     "t": "Dios los bendijo y les dijo: «Sean fecundos y multiplíquense; llenen las aguas de los mares, y que las aves se multipliquen sobre la tierra»."
+    },
+    {
+     "v": 23,
+     "t": "Y hubo tarde y hubo mañana: quinto día."
+    },
+    {
+     "v": 24,
+     "t": "Entonces Dios dijo: «Que la tierra produzca seres vivientes según su especie: ganado, reptiles y animales salvajes, según su especie». Y así fue."
+    },
+    {
+     "v": 25,
+     "t": "Dios hizo los animales salvajes según su especie, el ganado según su especie y todos los reptiles del suelo según su especie. Y Dios vio que era bueno."
+    },
+    {
+     "v": 26,
+     "t": "Luego Dios dijo: «Hagamos al ser humano a nuestra imagen, conforme a nuestra semejanza; y que gobiernen sobre los peces del mar, sobre las aves de los cielos, sobre el ganado, sobre toda la tierra y sobre todos los reptiles que se arrastran sobre la tierra».",
+     "n": [
+      "«Ser humano» traduce adam (אָדָם), palabra relacionada con adamá, «tierra, suelo». Por eso el verbo siguiente va en plural: «que gobiernen».",
+      "«Imagen» (tsélem) y «semejanza» (demut): el ser humano representa a Dios en la creación."
+     ]
+    },
+    {
+     "v": 27,
+     "t": "Y Dios creó al ser humano a su imagen; a imagen de Dios lo creó; varón y mujer los creó.",
+     "n": [
+      "En hebreo este versículo es un pequeño poema de tres líneas, y el verbo bará (crear) se repite tres veces."
+     ]
+    },
+    {
+     "v": 28,
+     "t": "Dios los bendijo y les dijo: «Sean fecundos y multiplíquense; llenen la tierra y sométanla; gobiernen sobre los peces del mar, sobre las aves de los cielos y sobre todo ser viviente que se mueve sobre la tierra»."
+    },
+    {
+     "v": 29,
+     "t": "Y Dios dijo: «Miren, les he dado toda planta que da semilla sobre la superficie de toda la tierra, y todo árbol que da fruto con semilla; les servirán de alimento."
+    },
+    {
+     "v": 30,
+     "t": "Y a todos los animales de la tierra, a todas las aves de los cielos y a todo lo que se arrastra sobre la tierra y tiene aliento de vida, les doy toda planta verde como alimento». Y así fue.",
+     "n": [
+      "«Aliento de vida» traduce néfesh jayá (נֶפֶשׁ חַיָּה), literalmente «alma viviente»."
+     ]
+    },
+    {
+     "v": 31,
+     "t": "Dios vio todo lo que había hecho, y era muy bueno. Y hubo tarde y hubo mañana: el sexto día.",
+     "n": [
+      "«Muy bueno» traduce tov meod (טוֹב מְאֹד). Solo el sexto día lleva artículo en hebreo («el sexto día»), como señal de que es la culminación."
+     ]
+    }
+   ]
+  }
+ },
+ "salmos": {
+  "23": {
+   "titulo": "Salmo de David.",
+   "versos": [
+    {
+     "v": 1,
+     "t": "{YHWH} es mi pastor; nada me faltará.",
+     "n": [
+      "En hebreo son solo cuatro palabras: YHWH roí lo ejsar."
+     ]
+    },
+    {
+     "v": 2,
+     "t": "En verdes pastos me hace descansar; junto a aguas tranquilas me conduce.",
+     "n": [
+      "«Aguas tranquilas» es literalmente «aguas de reposo» (mé menujot)."
+     ]
+    },
+    {
+     "v": 3,
+     "t": "Él restaura mi vida; me guía por caminos de justicia por amor de su nombre.",
+     "n": [
+      "«Mi vida» traduce nafshí (נַפְשִׁי), «mi alma, mi ser entero». «Restaura» es literalmente «hace volver»."
+     ]
+    },
+    {
+     "v": 4,
+     "t": "Aunque camine por el valle de sombra de muerte, no temeré ningún mal, porque tú estás conmigo; tu vara y tu cayado me consuelan.",
+     "n": [
+      "«Sombra de muerte» traduce tsalmávet (צַלְמָוֶת), oscuridad profunda.",
+      "Aquí el salmista deja de hablar de Dios («él») y comienza a hablarle a Dios («tú»)."
+     ]
+    },
+    {
+     "v": 5,
+     "t": "Preparas una mesa delante de mí en presencia de mis enemigos; unges mi cabeza con aceite; mi copa rebosa."
+    },
+    {
+     "v": 6,
+     "t": "Ciertamente el bien y el amor leal irán tras de mí todos los días de mi vida, y habitaré en la casa de {YHWH} por largos días.",
+     "n": [
+      "«Amor leal» traduce jésed (חֶסֶד): amor fiel al pacto, misericordia que no abandona.",
+      "«Irán tras de mí» traduce yirdefúni, el verbo que se usa para alguien que persigue sin rendirse: la bondad de Dios va detrás del creyente.",
+      "«Habitaré»: las consonantes hebreas (ושבתי) pueden leerse «habitaré» o «volveré». Las vocales del Códice de Leningrado (siglo XI) dicen «volveré»; la Septuaginta, mucho más antigua (siglo III–II a. C.), entendió «habitaré», y así se traduce aquí.",
+      "«Por largos días» traduce leórej yamim, literalmente «por largura de días»."
+     ]
+    }
+   ]
+  }
+ },
+ "juan": {
+  "1": {
+   "versos": [
+    {
+     "v": 1,
+     "t": "En el principio era el Verbo, y el Verbo estaba con Dios, y el Verbo era Dios.",
+     "n": [
+      "«Verbo» traduce Logos (λόγος): palabra, mensaje, la expresión viva de Dios.",
+      "«Con Dios» traduce pros ton theón: literalmente «hacia Dios», en relación cara a cara.",
+      "En «el Verbo era Dios», la palabra theós va sin artículo y al principio de la frase para destacar lo que el Verbo es: plenamente Dios, sin ser la misma persona que el Padre."
+     ]
+    },
+    {
+     "v": 2,
+     "t": "Él estaba en el principio con Dios."
+    },
+    {
+     "v": 3,
+     "t": "Todas las cosas llegaron a existir por medio de él, y sin él no llegó a existir nada.",
+     "n": [
+      "«Llegaron a existir» traduce egéneto, distinto de «era» (en) del versículo 1: las cosas comenzaron a existir; el Verbo ya existía.",
+      "El copista original del Sinaítico escribió «nada» (oudén) y puso un punto después; un corrector posterior lo cambió a «ni una sola cosa» (oudé hen)."
+     ]
+    },
+    {
+     "v": 4,
+     "t": "Lo que ha llegado a existir, en él es vida, y la vida era la luz de los seres humanos.",
+     "n": [
+      "El Códice Sinaítico dice «en él es vida» (estín, en presente); otros manuscritos dicen «en él estaba la vida». Según la puntuación del Sinaítico, las palabras «lo que ha llegado a existir» comienzan esta frase.",
+      "«Vida» traduce zoé (ζωή), la vida verdadera que viene de Dios, no solo la vida física."
+     ]
+    },
+    {
+     "v": 5,
+     "t": "La luz brilla en la oscuridad, y la oscuridad no ha podido vencerla.",
+     "n": [
+      "El verbo katélaben puede significar «comprender» o «apoderarse, vencer»: la oscuridad no la entendió ni la pudo dominar."
+     ]
+    },
+    {
+     "v": 6,
+     "t": "Hubo un hombre enviado por Dios; su nombre era Juan."
+    },
+    {
+     "v": 7,
+     "t": "Él vino como testigo, para dar testimonio de la luz, a fin de que todos creyeran por medio de él."
+    },
+    {
+     "v": 8,
+     "t": "Él no era la luz, sino que vino para dar testimonio de la luz."
+    },
+    {
+     "v": 9,
+     "t": "La luz verdadera, la que alumbra a todo ser humano, estaba llegando al mundo."
+    },
+    {
+     "v": 10,
+     "t": "Estaba en el mundo, y el mundo llegó a existir por causa de él, pero el mundo no lo reconoció.",
+     "n": [
+      "El copista original del Sinaítico escribió di' autón, «por causa de él»; un corrector lo cambió a di' autoú, «por medio de él», como en el versículo 3."
+     ]
+    },
+    {
+     "v": 11,
+     "t": "Vino a lo que era suyo, pero los suyos no lo recibieron.",
+     "n": [
+      "En griego hay un juego de palabras: vino a «lo suyo» (ta ídia: su propia casa o tierra), y «los suyos» (hoi ídioi: su propio pueblo) no lo recibieron."
+     ]
+    },
+    {
+     "v": 12,
+     "t": "Pero a todos los que lo recibieron, a los que creen en su nombre, les dio el derecho de llegar a ser hijos de Dios.",
+     "n": [
+      "«Derecho» traduce exousía (ἐξουσία): autoridad, poder legítimo."
+     ]
+    },
+    {
+     "v": 13,
+     "t": "Estos no nacieron de sangre, ni por deseo humano, ni por voluntad de un hombre, sino que nacieron de Dios.",
+     "n": [
+      "El griego dice literalmente «no de sangres», en plural, y «ni de voluntad de carne, ni de voluntad de varón»."
+     ]
+    },
+    {
+     "v": 14,
+     "t": "Y el Verbo se hizo carne y habitó entre nosotros, y vimos su gloria, la gloria que corresponde al Hijo único del Padre, lleno de gracia y de verdad.",
+     "n": [
+      "«Habitó» traduce eskénosen, de skené, «tienda»: literalmente «puso su tienda entre nosotros», como Dios habitaba en el tabernáculo en el desierto.",
+      "«Hijo único» traduce monogenés (μονογενής): único, el único de su clase.",
+      "«Gracia y verdad» corresponde a la expresión hebrea jésed veemet (Éxodo 34:6)."
+     ]
+    },
+    {
+     "v": 15,
+     "t": "Juan da testimonio de él y clamó: «Este era el que viene después de mí, el que ha llegado a estar delante de mí, porque existía antes que yo».",
+     "n": [
+      "El copista original del Sinaítico no tiene las palabras «diciendo» ni «de quien yo dije»; las añadieron correctores posteriores."
+     ]
+    },
+    {
+     "v": 16,
+     "t": "Porque de su plenitud todos nosotros hemos recibido, y gracia sobre gracia.",
+     "n": [
+      "«Gracia sobre gracia» es literalmente «gracia en lugar de gracia» (járin antí járitos): una gracia sigue a otra sin parar."
+     ]
+    },
+    {
+     "v": 17,
+     "t": "Porque la ley fue dada por medio de Moisés; la gracia y la verdad vinieron por medio de Jesús.",
+     "n": [
+      "El copista original del Sinaítico escribió solo «Jesús»; un corrector posterior añadió «Cristo» (Mesías), como dicen otros manuscritos."
+     ]
+    },
+    {
+     "v": 18,
+     "t": "Nadie ha visto jamás a Dios; el Único, que es Dios y está en el seno del Padre, él lo ha dado a conocer.",
+     "n": [
+      "El Códice Sinaítico y los papiros más antiguos (P66 y P75, siglos II–III) dicen monogenés theós, «el Único, que es Dios». Manuscritos posteriores dicen «el Hijo unigénito».",
+      "«En el seno del Padre»: en la relación más cercana e íntima.",
+      "«Lo ha dado a conocer» traduce exeguésato, de donde viene la palabra «exégesis»: el Hijo es quien nos explica a Dios."
+     ]
+    },
+    {
+     "v": 19,
+     "t": "Este es el testimonio de Juan, cuando los judíos de Jerusalén enviaron sacerdotes y levitas para preguntarle: «¿Tú quién eres?»."
+    },
+    {
+     "v": 20,
+     "t": "Él lo confesó y no lo negó: «Yo no soy el Mesías».",
+     "n": [
+      "«Mesías» traduce Jristós (Χριστός), «Ungido», igual que el hebreo Mashíaj."
+     ]
+    },
+    {
+     "v": 21,
+     "t": "Le volvieron a preguntar: «¿Entonces qué? ¿Eres tú Elías?». Él dijo: «No lo soy». «¿Eres tú profeta?». Y respondió: «No».",
+     "n": [
+      "El copista original del Sinaítico escribió «¿Eres tú profeta?», sin artículo; un corrector añadió «el profeta», como en otros manuscritos (ver Deuteronomio 18:15)."
+     ]
+    },
+    {
+     "v": 22,
+     "t": "Entonces le dijeron: «¿Quién eres? Tenemos que dar una respuesta a los que nos enviaron. ¿Qué dices de ti mismo?»."
+    },
+    {
+     "v": 23,
+     "t": "Él respondió: «Yo soy la voz del que grita en el desierto: “Enderecen el camino del Señor”, como dijo el profeta Isaías».",
+     "n": [
+      "Cita de Isaías 40:3, donde el hebreo dice YHWH; el griego lo traduce kyríou, «del Señor»."
+     ]
+    },
+    {
+     "v": 24,
+     "t": "Ellos habían sido enviados por los fariseos."
+    },
+    {
+     "v": 25,
+     "t": "Y le dijeron: «Entonces, ¿por qué bautizas, si tú no eres el Mesías, ni Elías, ni el profeta?»."
+    },
+    {
+     "v": 26,
+     "t": "Juan les respondió: «Yo bautizo con agua; pero en medio de ustedes está uno a quien ustedes no conocen:"
+    },
+    {
+     "v": 27,
+     "t": "el que viene después de mí, al cual yo no soy digno de desatarle la correa de la sandalia».",
+     "n": [
+      "Manuscritos posteriores (y la Reina-Valera) añaden «este es» y «el cual es antes de mí»; no están en el Códice Sinaítico."
+     ]
+    },
+    {
+     "v": 28,
+     "t": "Esto sucedió en Betania, al otro lado del río Jordán, donde Juan estaba bautizando.",
+     "n": [
+      "El Códice Sinaítico dice «Betania»; un corrector posterior escribió «Betábara», que es lo que dice la Reina-Valera."
+     ]
+    },
+    {
+     "v": 29,
+     "t": "Al día siguiente vio a Jesús que venía hacia él, y dijo: «¡Miren, el Cordero de Dios, que quita el pecado del mundo!",
+     "n": [
+      "El Códice Sinaítico no nombra aquí a Juan («vio a Jesús»); la Reina-Valera añade «Juan», como manuscritos posteriores."
+     ]
+    },
+    {
+     "v": 30,
+     "t": "Este es aquel de quien yo dije: “Después de mí viene un hombre que ha llegado a estar delante de mí, porque existía antes que yo”."
+    },
+    {
+     "v": 31,
+     "t": "Yo no lo conocía, pero vine bautizando con agua para que él fuera dado a conocer a Israel»."
+    },
+    {
+     "v": 32,
+     "t": "Juan dio testimonio: «He visto al Espíritu bajar del cielo como una paloma y quedarse sobre él."
+    },
+    {
+     "v": 33,
+     "t": "Yo no lo conocía, pero el que me envió a bautizar con agua me dijo: “Aquel sobre quien veas que el Espíritu baja y se queda, ese es el que bautiza con el Espíritu Santo”."
+    },
+    {
+     "v": 34,
+     "t": "Yo lo he visto, y doy testimonio de que este es el Escogido de Dios».",
+     "n": [
+      "El copista original del Sinaítico escribió «el Escogido (eklektós) de Dios», y al parecer así dicen también dos papiros del siglo III. Un corrector posterior lo cambió a «el Hijo de Dios», como dicen otros manuscritos y la Reina-Valera. Ver Isaías 42:1: «mi escogido, en quien mi alma se complace»."
+     ]
+    },
+    {
+     "v": 35,
+     "t": "Al día siguiente, Juan estaba otra vez allí con dos de sus discípulos."
+    },
+    {
+     "v": 36,
+     "t": "Al ver a Jesús que pasaba, dijo: «¡Miren, el Cordero de Dios!»."
+    },
+    {
+     "v": 37,
+     "t": "Sus dos discípulos lo oyeron hablar y siguieron a Jesús."
+    },
+    {
+     "v": 38,
+     "t": "Jesús se volvió, vio que lo seguían y les preguntó: «¿Qué buscan?». Ellos le dijeron: «Rabí (que traducido significa “Maestro”), ¿dónde vives?»."
+    },
+    {
+     "v": 39,
+     "t": "Él les dijo: «Vengan y vean». Fueron, vieron dónde vivía y se quedaron con él aquel día. Eran como las cuatro de la tarde.",
+     "n": [
+      "El griego dice «la hora décima», contando las horas desde el amanecer: alrededor de las cuatro de la tarde."
+     ]
+    },
+    {
+     "v": 40,
+     "t": "Andrés, el hermano de Simón Pedro, era uno de los dos que oyeron a Juan y siguieron a Jesús."
+    },
+    {
+     "v": 41,
+     "t": "Él fue el primero en encontrar a su propio hermano Simón, y le dijo: «Hemos encontrado al Mesías» (que traducido es «Cristo»).",
+     "n": [
+      "El copista original del Sinaítico escribió prótos, «él fue el primero»; un corrector lo cambió a próton, «primeramente»."
+     ]
+    },
+    {
+     "v": 42,
+     "t": "Lo llevó a Jesús. Jesús lo miró y le dijo: «Tú eres Simón, hijo de Juan; tú te llamarás Cefas» (que significa «Piedra»).",
+     "n": [
+      "El Códice Sinaítico dice «hijo de Juan» (Ioánnou); la Reina-Valera dice «hijo de Jonás», como manuscritos posteriores.",
+      "Cefas (arameo) y Pedro (griego) significan «piedra»."
+     ]
+    },
+    {
+     "v": 43,
+     "t": "Al día siguiente quiso salir hacia Galilea. Encontró a Felipe, y Jesús le dijo: «Sígueme»."
+    },
+    {
+     "v": 44,
+     "t": "Felipe era de Betsaida, el pueblo de Andrés y de Pedro."
+    },
+    {
+     "v": 45,
+     "t": "Felipe encontró a Natanael y le dijo: «Hemos encontrado a aquel de quien escribieron Moisés en la ley y los profetas: Jesús, hijo de José, el de Nazaret»."
+    },
+    {
+     "v": 46,
+     "t": "Natanael le dijo: «¿De Nazaret puede salir algo bueno?». Felipe le contestó: «Ven y ve»."
+    },
+    {
+     "v": 47,
+     "t": "Jesús vio que Natanael se acercaba y dijo de él: «Aquí está un verdadero israelita, en quien no hay engaño»."
+    },
+    {
+     "v": 48,
+     "t": "Natanael le preguntó: «¿De dónde me conoces?». Jesús le respondió: «Antes de que Felipe te llamara, cuando estabas debajo de la higuera, te vi»."
+    },
+    {
+     "v": 49,
+     "t": "Natanael respondió: «Rabí, tú eres el Hijo de Dios; tú eres el Rey de Israel»."
+    },
+    {
+     "v": 50,
+     "t": "Jesús le contestó: «¿Crees porque te dije que te vi debajo de la higuera? Cosas más grandes que estas verás»."
+    },
+    {
+     "v": 51,
+     "t": "Y le dijo: «En verdad, en verdad les digo que verán el cielo abierto, y a los ángeles de Dios subiendo y bajando sobre el Hijo del hombre».",
+     "n": [
+      "«En verdad, en verdad» traduce amén, amén: Jesús repite la palabra para dar total seguridad.",
+      "La Reina-Valera añade «de aquí adelante» (ap' árti), que no está en el Códice Sinaítico."
+     ]
+    }
+   ]
+  },
+  "2": {
+   "versos": [
+    {
+     "v": 1,
+     "t": "Al tercer día hubo una boda en Caná de Galilea, y la madre de Jesús estaba allí."
+    },
+    {
+     "v": 2,
+     "t": "También Jesús y sus discípulos fueron invitados a la boda."
+    },
+    {
+     "v": 3,
+     "t": "No tenían vino, porque el vino de la boda se había acabado. Entonces la madre de Jesús le dijo: «No hay vino».",
+     "n": [
+      "Así dice el copista original del Códice Sinaítico. Un corrector lo cambió a «Y faltando el vino, la madre de Jesús le dijo: “No tienen vino”», como dicen otros manuscritos."
+     ]
+    },
+    {
+     "v": 4,
+     "t": "Jesús le respondió: «Mujer, ¿qué tiene que ver esto conmigo y contigo? Todavía no ha llegado mi hora».",
+     "n": [
+      "«Mujer» (gýnai) era en griego una forma respetuosa de dirigirse a una mujer; Jesús la usa también en la cruz (Juan 19:26).",
+      "«¿Qué tiene que ver esto conmigo y contigo?» es literalmente «¿qué a mí y a ti?»."
+     ]
+    },
+    {
+     "v": 5,
+     "t": "Su madre dijo a los que servían: «Hagan lo que él les diga»."
+    },
+    {
+     "v": 6,
+     "t": "Había allí seis tinajas de piedra, de las que usaban los judíos para sus ritos de purificación; en cada una cabían dos o tres medidas.",
+     "n": [
+      "La medida (metretés) equivalía a unos 39 litros: cada tinaja tenía entre 80 y 120 litros."
+     ]
+    },
+    {
+     "v": 7,
+     "t": "Jesús les dijo: «Llenen de agua las tinajas». Y las llenaron hasta arriba."
+    },
+    {
+     "v": 8,
+     "t": "Luego les dijo: «Saquen ahora un poco y llévenselo al encargado de la fiesta». Y se lo llevaron."
+    },
+    {
+     "v": 9,
+     "t": "El encargado de la fiesta probó el agua convertida en vino sin saber de dónde era (aunque sí lo sabían los sirvientes que habían sacado el agua). Entonces llamó al novio"
+    },
+    {
+     "v": 10,
+     "t": "y le dijo: «Todo el mundo sirve primero el vino bueno, y cuando los invitados ya han bebido mucho, sirve el de menor calidad; pero tú has guardado el vino bueno hasta ahora»."
+    },
+    {
+     "v": 11,
+     "t": "Esta fue la primera de las señales que Jesús hizo, en Caná de Galilea. Así manifestó su gloria, y sus discípulos creyeron en él.",
+     "n": [
+      "Juan llama a los milagros «señales» (semeía): hechos que muestran quién es Jesús."
+     ]
+    },
+    {
+     "v": 12,
+     "t": "Después de esto bajó a Capernaúm con su madre y sus hermanos, y se quedaron allí pocos días.",
+     "n": [
+      "El copista original del Sinaítico no menciona aquí a «sus discípulos», que sí aparecen en otros manuscritos y en la Reina-Valera."
+     ]
+    },
+    {
+     "v": 13,
+     "t": "Estaba cerca la Pascua de los judíos, y Jesús subió a Jerusalén."
+    },
+    {
+     "v": 14,
+     "t": "En el templo encontró a los vendedores con las ovejas, los bueyes y las palomas, y a los que cambiaban dinero, sentados a sus mesas."
+    },
+    {
+     "v": 15,
+     "t": "Hizo un látigo de cuerdas y echó a todos del templo, con las ovejas y los bueyes; desparramó las monedas de los cambistas y volcó sus mesas."
+    },
+    {
+     "v": 16,
+     "t": "A los que vendían palomas les dijo: «¡Saquen esto de aquí! No conviertan la casa de mi Padre en un mercado»."
+    },
+    {
+     "v": 17,
+     "t": "Sus discípulos se acordaron de que está escrito: «El celo por tu casa me consumirá».",
+     "n": [
+      "Cita del Salmo 69:9."
+     ]
+    },
+    {
+     "v": 18,
+     "t": "Entonces los judíos le preguntaron: «¿Qué señal nos muestras, ya que haces estas cosas?»."
+    },
+    {
+     "v": 19,
+     "t": "Jesús les respondió: «Destruyan este templo, y en tres días lo levantaré».",
+     "n": [
+      "«Templo» traduce naós: el santuario, la parte más sagrada del templo."
+     ]
+    },
+    {
+     "v": 20,
+     "t": "Los judíos le dijeron: «Cuarenta y seis años se tardó en construir este templo, ¿y tú lo vas a levantar en tres días?»."
+    },
+    {
+     "v": 21,
+     "t": "Pero él hablaba del templo de su cuerpo."
+    },
+    {
+     "v": 22,
+     "t": "Por eso, cuando resucitó de entre los muertos, sus discípulos se acordaron de que había dicho esto, y creyeron en la Escritura y en las palabras que Jesús había dicho."
+    },
+    {
+     "v": 23,
+     "t": "Mientras estaba en Jerusalén, durante la fiesta de la Pascua, muchos creyeron en su nombre al ver las señales que hacía."
+    },
+    {
+     "v": 24,
+     "t": "Pero Jesús no se confiaba a ellos, porque los conocía a todos;"
+    },
+    {
+     "v": 25,
+     "t": "no necesitaba que nadie le informara sobre el ser humano, pues él sabía lo que hay en el interior de cada persona."
+    }
+   ]
+  },
+  "3": {
+   "versos": [
+    {
+     "v": 1,
+     "t": "Había un hombre de los fariseos llamado Nicodemo, un dirigente de los judíos."
+    },
+    {
+     "v": 2,
+     "t": "Este vino de noche a ver a Jesús y le dijo: «Rabí, sabemos que has venido de parte de Dios como maestro, y nadie puede hacer las señales que tú haces si Dios no está con él»."
+    },
+    {
+     "v": 3,
+     "t": "Jesús le respondió: «En verdad, en verdad te digo que el que no nace de nuevo no puede ver el reino de Dios».",
+     "n": [
+      "«De nuevo» traduce ánothen, que significa a la vez «otra vez» y «de arriba»: nacer de nuevo es nacer de Dios."
+     ]
+    },
+    {
+     "v": 4,
+     "t": "Nicodemo le dijo: «¿Cómo puede alguien nacer siendo ya viejo? ¿Acaso puede entrar por segunda vez en el vientre de su madre y nacer?»."
+    },
+    {
+     "v": 5,
+     "t": "Jesús respondió: «En verdad, en verdad te digo que el que no nace del agua y del Espíritu no puede ver el reino de los cielos.",
+     "n": [
+      "El copista original del Sinaítico escribió «ver el reino de los cielos»; un corrector lo cambió a «entrar en el reino de Dios», como dicen otros manuscritos y la Reina-Valera."
+     ]
+    },
+    {
+     "v": 6,
+     "t": "Lo que nace de la carne es carne, y lo que nace del Espíritu es espíritu."
+    },
+    {
+     "v": 7,
+     "t": "No te asombres de que te haya dicho: “Ustedes tienen que nacer de nuevo”."
+    },
+    {
+     "v": 8,
+     "t": "El viento sopla por donde quiere; oyes su sonido, pero no sabes de dónde viene ni a dónde va. Así es todo el que ha nacido del agua y del Espíritu».",
+     "n": [
+      "En griego, pnéuma significa a la vez «viento» y «espíritu»: Jesús hace un juego de palabras.",
+      "El Códice Sinaítico dice «nacido del agua y del Espíritu»; otros manuscritos dicen solo «del Espíritu»."
+     ]
+    },
+    {
+     "v": 9,
+     "t": "Nicodemo le preguntó: «¿Cómo puede ser esto?»."
+    },
+    {
+     "v": 10,
+     "t": "Jesús le contestó: «¿Tú eres el maestro de Israel y no entiendes estas cosas?"
+    },
+    {
+     "v": 11,
+     "t": "En verdad, en verdad te digo que hablamos de lo que sabemos y damos testimonio de lo que hemos visto, pero ustedes no aceptan nuestro testimonio."
+    },
+    {
+     "v": 12,
+     "t": "Si les he hablado de cosas de la tierra y no creen, ¿cómo van a creer si les hablo de cosas del cielo?"
+    },
+    {
+     "v": 13,
+     "t": "Nadie ha subido al cielo, sino el que bajó del cielo: el Hijo del hombre.",
+     "n": [
+      "La Reina-Valera añade «que está en el cielo»; esas palabras no están en el Códice Sinaítico ni en los papiros más antiguos."
+     ]
+    },
+    {
+     "v": 14,
+     "t": "Y así como Moisés levantó la serpiente en el desierto, así también tiene que ser levantado el Hijo del hombre,",
+     "n": [
+      "Ver Números 21:8-9."
+     ]
+    },
+    {
+     "v": 15,
+     "t": "para que todo el que cree en él tenga vida eterna."
+    },
+    {
+     "v": 16,
+     "t": "Porque Dios amó tanto al mundo que dio al Hijo, el único, para que todo el que cree en él no se pierda, sino que tenga vida eterna.",
+     "n": [
+      "El copista original del Sinaítico se saltó por descuido la palabra «dio» (édoken), y la frase quedó incompleta; la añadió el corrector del mismo taller, y la tienen los papiros más antiguos. Ese copista tampoco escribió «su» (Hijo)."
+     ]
+    },
+    {
+     "v": 17,
+     "t": "Dios no envió al Hijo al mundo para condenar al mundo, sino para que el mundo sea salvado por medio de él.",
+     "n": [
+      "«Condenar» traduce krínein, que significa «juzgar», y aquí, juzgar para condenación."
+     ]
+    },
+    {
+     "v": 18,
+     "t": "El que cree en él no es condenado; el que no cree ya ha sido condenado, porque no ha creído en el nombre del Hijo único de Dios."
+    },
+    {
+     "v": 19,
+     "t": "Y este es el juicio: la luz ha venido al mundo, pero los seres humanos amaron más la oscuridad que la luz, porque sus obras eran malas."
+    },
+    {
+     "v": 20,
+     "t": "Porque todo el que hace lo malo odia la luz y no se acerca a la luz, para que sus obras no queden al descubierto.",
+     "n": [
+      "Las palabras «y no se acerca a la luz» se las saltó por descuido el copista original del Sinaítico (dos frases terminan igual, «la luz»); las tienen los papiros más antiguos y las añadió un corrector."
+     ]
+    },
+    {
+     "v": 21,
+     "t": "Pero el que practica la verdad se acerca a la luz, para que se vea claramente que sus obras han sido hechas en Dios».",
+     "n": [
+      "La primera parte de este versículo también se la saltó el copista original del Sinaítico (otra vez dos frases terminan igual, «sus obras»); la tienen los papiros más antiguos y la añadió un corrector."
+     ]
+    },
+    {
+     "v": 22,
+     "t": "Después de esto, Jesús fue con sus discípulos a la región de Judea; allí se quedó un tiempo con ellos y bautizaba."
+    },
+    {
+     "v": 23,
+     "t": "Juan también estaba bautizando en Enón, cerca de Salim, porque allí había mucha agua, y la gente venía y era bautizada."
+    },
+    {
+     "v": 24,
+     "t": "Esto sucedió antes de que Juan fuera encarcelado."
+    },
+    {
+     "v": 25,
+     "t": "Surgió entonces una discusión entre los discípulos de Juan y unos judíos acerca de la purificación.",
+     "n": [
+      "El Códice Sinaítico dice «unos judíos», en plural; otros manuscritos dicen «un judío»."
+     ]
+    },
+    {
+     "v": 26,
+     "t": "Fueron a Juan y le dijeron: «Rabí, el que estaba contigo al otro lado del Jordán, como tú mismo testificaste, ahora está bautizando, y todos acuden a él»."
+    },
+    {
+     "v": 27,
+     "t": "Juan respondió: «Nadie puede recibir nada si no le es dado del cielo."
+    },
+    {
+     "v": 28,
+     "t": "Ustedes mismos son testigos de que dije: “Yo no soy el Mesías, sino que he sido enviado delante de él”."
+    },
+    {
+     "v": 29,
+     "t": "El que tiene a la novia es el novio; pero el amigo del novio, que está a su lado y lo escucha, se llena de alegría al oír la voz del novio. Esa es mi alegría, y ya es completa."
+    },
+    {
+     "v": 30,
+     "t": "Es necesario que él crezca y que yo disminuya."
+    },
+    {
+     "v": 31,
+     "t": "El que viene de arriba está por encima de todos; el que está en la tierra es de la tierra y habla como quien es de la tierra. El que viene del cielo",
+     "n": [
+      "El copista original del Sinaítico dice «el que está en la tierra»; otros manuscritos dicen «el que es de la tierra». Además, otros manuscritos repiten al final «está por encima de todos», que no tiene el copista original."
+     ]
+    },
+    {
+     "v": 32,
+     "t": "da testimonio de lo que ha visto y oído, pero nadie acepta su testimonio."
+    },
+    {
+     "v": 33,
+     "t": "El que acepta su testimonio confirma que Dios dice la verdad.",
+     "n": [
+      "«Confirma» traduce esfráguisen, literalmente «ha puesto su sello»: lo certifica."
+     ]
+    },
+    {
+     "v": 34,
+     "t": "Porque el que Dios ha enviado habla las palabras de Dios, pues él no da el Espíritu con medida."
+    },
+    {
+     "v": 35,
+     "t": "El Padre ama al Hijo y ha puesto todo en su mano."
+    },
+    {
+     "v": 36,
+     "t": "El que cree en el Hijo tiene vida eterna; el que se niega a obedecer al Hijo no verá la vida, sino que la ira de Dios permanece sobre él».",
+     "n": [
+      "«Se niega a obedecer» traduce apeithón, que significa «desobedecer» y también «no creer»: no creer en el Hijo es desobedecerle."
+     ]
+    }
+   ]
+  }
+ }
+}
