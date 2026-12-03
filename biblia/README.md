@@ -49,6 +49,11 @@ Texto hebreo del Códice de Leningrado (año 1008), comparado en las notas con l
   es «fijo» (era lo que trababa el desplazamiento); los versículos fuera de pantalla no se dibujan hasta que llegan;
   los datos de cada capítulo se cargan en paralelo.
 
+## 📤 Compartir la Biblia (3 de diciembre de 2026) — `compartir.js`
+- Botón **📤 Compartir la Biblia** arriba en la portada, **📤 Compartir** en la cabecera del lector y **📤 Compartir para usar sin internet** en la caja «Disponible sin internet».
+- Dos enlaces: **🌐 En línea** (`…/biblia/`, y en el lector con el capítulo abierto, por ejemplo `#juan-3`) y **📥 Sin conexión** (`…/biblia/#sin-conexion`, que abre la portada en la caja para descargar todo e instalarla).
+- WhatsApp, Facebook, Telegram, X, Copiar enlace y el menú de compartir del teléfono. Siempre comparte el enlace público, también desde la app instalada y sin internet (el mensaje sale cuando vuelve la señal).
+
 ## Herramientas de la portada
 
 - **🗺️ Mapas bíblicos** (`mapas.html`) — 18 mapas de Génesis a Apocalipsis, ordenados por época. Fondo a elegir (relieve antiguo, satélite, tierra y mar, mapa actual), nombres bíblicos, actuales o ambos, comparación lado a lado, pantalla completa, viajes con flechas, distancias en km y botón «▶ Recorrer el viaje». Cada lugar dice qué tan segura es su identificación. Fuente: OpenBible.info Bible Geocoding Data (CC BY 4.0).
