@@ -112,7 +112,7 @@ async function todo() {
     lista = await (await fetch("datos/offline.json?v=" + version(), { cache: "no-store" })).json();
     const v = version();
     const tareas = [
-      ...["index.html", "mapas.html", "diccionario.html", "descendencia.html"].map(p => () => bajar(p)),
+      ...["index.html", "mapas.html", "diccionario.html", "descendencia.html", "sonidos.js?v=1", "audio/instrumental-hebreo.mp3?v=1"].map(p => () => bajar(p)),
       ...lista.completo.map(p => () => bajar(p + "?v=" + v)),
       ...LEAFLET.map(u => () => bajar(u, { mode: "cors" })),
       ...FUENTES.map(u => async () => {

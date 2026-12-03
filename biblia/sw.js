@@ -6,8 +6,10 @@
    - Datos (?v=…): si ya están guardados en esa versión se usan al instante; si no hay internet,
      se usa la versión guardada anterior.
    - Letras (Google Fonts), Leaflet y los cuadros del mapa que se vean se guardan para usarlos sin conexión.
+   - El instrumental hebreo (audio/…mp3) se toma de internet; se guarda entero la primera vez que se descarga
+     completo (botón «Descargar todo») y, sin conexión, se entrega desde el teléfono, también por partes.
    Al cambiar algo en esta lista de páginas, subir el número de VERSION. */
-const VERSION = "3";
+const VERSION = "4";
 const APP = "biblia-app-v" + VERSION;
 const DATOS = "biblia-datos";
 const EXT = "biblia-ext";
@@ -18,7 +20,7 @@ const ESPERA_HTML = 3500;
 const PAGINAS = ["./", "index.html", "mapas.html", "diccionario.html", "descendencia.html",
   "manifest.webmanifest", "img/logo-miproaa.png", "img/oro.jpg", "img/icono-192.png", "img/icono-512.png",
   "img/escena-alta-600.webp", "img/escena-alta.webp", "img/escena-ancha-1000.webp", "img/escena-ancha.webp",
-  "offline.js"];
+  "offline.js", "sonidos.js"];
 
 const BASE = new URL("./", self.location).href;
 const EXTERNOS = /^https:\/\/(fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com)\//;
@@ -88,6 +90,27 @@ async function datos(req) {
   }
 }
 
+// instrumental: internet primero; sin conexión, la copia guardada (también cuando el reproductor pide un pedazo)
+async function musica(req) {
+  const clave = req.url.split("?")[0];
+  try {
+    const r = await fetch(req);
+    if (r.ok && r.status === 200 && !req.headers.has("range")) { const c = await caches.open("biblia-musica"); await c.put(clave, r.clone()); }
+    return r;
+  } catch (err) {
+    const hit = await caches.match(clave);
+    if (!hit) throw err;
+    const rango = req.headers.get("range");
+    if (!rango) return hit;
+    const buf = await hit.arrayBuffer(), n = buf.byteLength, m = /bytes=(\d*)-(\d*)/.exec(rango) || [];
+    let ini = m[1] ? +m[1] : 0, fin = m[2] ? Math.min(+m[2], n - 1) : n - 1;
+    if (!m[1] && m[2]) { ini = Math.max(0, n - +m[2]); fin = n - 1; }
+    if (ini > fin) return new Response(null, { status: 416, headers: { "Content-Range": "bytes */" + n } });
+    return new Response(buf.slice(ini, fin + 1), { status: 206, headers: { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes",
+      "Content-Range": "bytes " + ini + "-" + fin + "/" + n, "Content-Length": String(fin - ini + 1) } });
+  }
+}
+
 async function primeroGuardado(req, nombre) {
   const c = await caches.open(nombre);
   const hit = await c.match(req);
@@ -115,8 +138,10 @@ async function cuadro(req) {
 
 self.addEventListener("fetch", e => {
   const req = e.request;
-  if (req.method !== "GET" || req.headers.has("range")) return;
+  if (req.method !== "GET") return;
   const url = req.url;
+  if (url.startsWith(BASE) && /\/audio\/[^/]+\.mp3$/i.test(new URL(url).pathname)) { e.respondWith(musica(req)); return; }
+  if (req.headers.has("range")) return;
   if (url.startsWith(BASE)) {
     const p = new URL(url).pathname;
     if (/\/sw\.js$/.test(p) || /\.(mp3|mp4|m4a|ogg|wav|webm)$/i.test(p)) return;

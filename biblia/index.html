@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://server.arcgisonline.com https://*.basemaps.cartocdn.com https://unpkg.com; media-src 'self' data: blob:; connect-src 'self' https://abacus.jasoncameron.dev https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://server.arcgisonline.com https://*.basemaps.cartocdn.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biblia Rollo y Códice</title>
-<meta name="description" content="Biblia Rollo y Códice: Biblia en español extraída de los manuscritos más antiguos (Códice Sinaítico, papiros griegos, Códice de Leningrado y Rollos del Mar Muerto). Lenguaje moderno y lenguaje antiguo, palabras clave en hebreo y griego, notas y audio.">
+<title>Biblia Rollo y Códice – Biblia en español desde los manuscritos más antiguos | MIPROAA</title>
+<meta name="description" content="Biblia en español extraída de los manuscritos más antiguos: Códice Sinaítico, papiros, Códice de Leningrado y Rollos del Mar Muerto. Gratis, con audio y sin internet.">
 <link rel="canonical" href="https://davidgarcia-star.github.io/luisdavidgarcia/biblia/">
 <meta property="og:title" content="Biblia Rollo y Códice — extraída de los manuscritos más antiguos">
 <meta property="og:description" content="Códice Sinaítico, papiros griegos, Códice de Leningrado y Rollos del Mar Muerto. Lenguaje moderno y antiguo, con audio.">
@@ -48,7 +48,7 @@
     background:radial-gradient(70% 34% at 50% 58%,rgba(255,190,110,.17),transparent 72%),
       radial-gradient(ellipse at 50% 0%,#1a3266 0%,var(--real) 35%,var(--noche) 75%)}
   .logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}
-  .logo img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 2px #f4b73f80,0 6px 20px #0008;background:#fff}
+  .logo img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 2px #f4b73f80,0 6px 20px #0008;background:#fff;padding:7px;object-fit:contain}
   .logo span{font:600 14px/1.3 "Newsreader",serif;text-align:left;color:#e9d9b6;max-width:230px}
   /* título: «BIBLIA» en pan de oro y «ROLLO Y CÓDICE» en relieve 3D con la misma textura real de oro
      (cuerpo extruido hacia atrás y sombra sobre la página; sin brillos de caricatura) */
@@ -94,7 +94,7 @@
   .creditos dt small{display:block;font:italic 400 14px "Newsreader",serif;color:#8a6a45;margin-top:2px}
   .creditos dd{margin:0;font-size:16px;line-height:1.55}
   .creditos .obra{margin:22px 0 0;padding-top:16px;border-top:1px solid #d9c7a4;text-align:center;font-size:16px}
-  .creditos .obra img{width:54px;height:54px;border-radius:50%;vertical-align:middle;margin-right:8px;background:#fff}
+  .creditos .obra img{width:54px;height:54px;border-radius:50%;vertical-align:middle;margin-right:8px;background:#fff;padding:5px;object-fit:contain}
   @media(max-width:640px){.entrar{grid-template-columns:minmax(0,1fr)}.creditos dl{grid-template-columns:minmax(0,1fr)}.creditos dt{margin-top:6px}
     .logo span{font-size:13px}}
 
@@ -271,6 +271,54 @@
   #tarjeta button{float:right;min-height:36px;padding:2px 10px}
   @media(max-width:600px){body{font-size:17px}.verso{line-height:2.25}}
   @media(prefers-reduced-motion:reduce){.verso{transition:none}}
+  .musica-portada{max-width:760px;margin:14px auto 0}
+  .musica-portada button{width:100%;display:flex;align-items:center;gap:14px;text-align:left;border-radius:16px;padding:14px 18px;min-height:76px;
+    background:linear-gradient(100deg,#1a3266,#10224A 60%,#2a1d0c);color:#f7ecd4;border:1px solid #f4b73f99;box-shadow:0 8px 24px #0005}
+  .musica-portada .ico{font-size:30px}
+  .musica-portada b{display:block;font:700 18px/1.2 "Cinzel",serif;color:var(--oro);margin-bottom:3px}
+  .musica-portada .tx span{font-size:15px;color:#e2d3b3}
+  #btnMusica[aria-pressed=true]{background:var(--noche);color:var(--oro);border-color:var(--oro)}
+  /* ---------- Lector: tamaño de letra, versículo, flechas, palabras de Jesús y palabras antiguas ---------- */
+  :root{--jesus:light-dark(#b3141c,#ff7b72)}
+  #contenido{zoom:var(--escala,1)}
+  main{padding-bottom:96px}
+  .zoom{display:inline-flex;border:1px solid var(--linea);border-radius:12px;overflow:hidden}
+  .zoom button{border:none;border-radius:0;min-width:50px;font-weight:700;font-family:Georgia,serif}
+  .zoom button+button{border-left:1px solid var(--linea)}
+  .zoom button:disabled{opacity:.4;cursor:default}
+  #selVer{max-width:10em}
+  .rojo .jr,.rojo .il.jr .ie,.rojo .clave.jr .es{color:var(--jesus)}
+  .testimonio{margin:10px 0 6px;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--dorado) 50%,transparent);
+    border-left:5px solid var(--dorado);background:color-mix(in srgb,var(--dorado) 8%,var(--papel));font-size:16px;line-height:1.55;color:var(--tinta)}
+  .testimonio .ts-cab{font:700 16px/1.3 "Cinzel",serif;color:var(--acento);margin-bottom:6px}
+  .testimonio p{margin:6px 0}
+  .ts-esc{margin:6px 0;padding-left:20px}.ts-esc li{margin:7px 0}
+  .ts-f{display:block;font-size:14px;color:var(--suave);font-style:italic}
+  .testimonio a{color:var(--acento)}
+  .ts-fg{font-size:13.5px;color:var(--suave);border-top:1px dashed var(--linea);padding-top:6px;margin-top:8px!important}
+  .arc{text-decoration:underline dotted var(--suave);text-decoration-thickness:1.5px;text-underline-offset:4px;cursor:help}
+  .nota-arc{background:var(--resalte);border-radius:8px;padding:6px 10px;margin:6px 0;font-size:16px;line-height:1.45}
+  .flechas button{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:15;width:58px;height:58px;border-radius:50%;padding:0;
+    font:400 34px/1 Georgia,serif;background:color-mix(in srgb,var(--noche) 88%,transparent);color:#f7ecd4;border:2px solid var(--oro);
+    box-shadow:0 6px 18px #0006;display:flex;align-items:center;justify-content:center;gap:8px}
+  .flechas .izq{left:max(12px,env(safe-area-inset-left,0px))}
+  .flechas .der{right:max(12px,env(safe-area-inset-right,0px))}
+  .flechas button:disabled{opacity:.3;cursor:default}
+  .flechas button span{display:none;font:600 17px "Newsreader",Georgia,serif}
+  @media(min-width:900px){.flechas button{width:auto;height:52px;border-radius:26px;padding:0 20px 2px;font-size:28px}.flechas button span{display:inline}}
+  #btnMas{display:none}
+  .mas{display:contents}
+  @media(max-width:700px){
+    .barra{transition:transform .25s ease;gap:6px;padding:6px}
+    .barra.oculta{transform:translateY(-115%)}
+    #btnMas{display:inline-flex;align-items:center}
+    .barra .mas{display:none}
+    .barra.abierta .mas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;padding-top:4px}
+    .barra.abierta #formIr,.barra.abierta #ir{width:100%}
+    .barra select,.barra button{padding:8px 9px}
+    #selLibro{max-width:9.5em}
+  }
+  @media(prefers-reduced-motion:reduce){.barra{transition:none}}
 </style>
 </head>
 <body>
@@ -300,6 +348,9 @@
   <div class="entrar">
     <button class="b1" id="entrarModerno"><b>Lenguaje moderno</b><span>Español de hoy, traducido directamente de los manuscritos</span></button>
     <button class="b2" id="entrarAntiguo"><b>Lenguaje antiguo</b><span>Reina-Valera 1909, corregida según el Códice Sinaítico</span></button>
+  </div>
+  <div class="musica-portada">
+    <button id="entrarMusica"><span class="ico" aria-hidden="true">🎵</span><span class="tx"><b>Leer la Biblia con instrumental hebreo</b><span>Música suave de fondo: arpa, cuerdas, flauta ney y tof, en la escala hebrea Ahavá Rabá</span></span></button>
   </div>
   <div class="herr" aria-label="Herramientas de estudio">
     <button data-panel="mapas"><span class="ico" aria-hidden="true">🗺️</span><b>Mapas bíblicos</b><span>Relieve, satélite o mapa actual: cada lugar con su nombre bíblico y su nombre de hoy, y los viajes paso a paso</span></button>
@@ -352,22 +403,36 @@
     <span class="marca">BIBLIA ROLLO Y CÓDICE<small>extraída de los manuscritos más antiguos</small></span>
     <span class="visitas" title="Visitantes">👥 <b class="numVisitas">…</b></span>
   </header>
-  <div class="barra">
+  <div class="barra" id="barra">
     <div class="version" role="group" aria-label="Versión">
       <button id="vMod" aria-pressed="true">Moderno</button><button id="vAnt" aria-pressed="false">Antiguo</button>
     </div>
     <select id="selLibro" aria-label="Libro"></select>
     <select id="selCap" aria-label="Capítulo"></select>
-    <form id="formIr"><input id="ir" placeholder="Ir a: Juan 3:16" aria-label="Ir a un pasaje"></form>
-    <label class="chk"><input type="checkbox" id="chkNotas" checked> Notas</label>
-    <label class="chk"><input type="checkbox" id="chkClaves" checked> Palabras originales</label>
+    <select id="selVer" aria-label="Versículo"></select>
     <button class="principal" id="btnPlay">🔊 Escuchar</button>
     <button id="btnPausa" disabled>⏸ Pausa</button>
     <button id="btnStop" disabled aria-label="Detener">⏹</button>
-    <select id="selVel" aria-label="Velocidad"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
-    <select id="selVoz" aria-label="Voz"></select>
+    <div class="zoom" role="group" aria-label="Tamaño de la letra">
+      <button id="letraMenos" title="Letra más pequeña" aria-label="Letra más pequeña">A−</button><button id="letraMas" title="Letra más grande" aria-label="Letra más grande">A+</button>
+    </div>
+    <button id="btnMusica" aria-pressed="false" title="Instrumental hebreo de fondo">🎵 Música</button>
+    <button id="btnMas" aria-expanded="false" aria-controls="masOpc">⚙️ Más</button>
+    <div class="mas" id="masOpc">
+      <form id="formIr"><input id="ir" placeholder="Ir a: Juan 3:16" aria-label="Ir a un pasaje"></form>
+      <label class="chk"><input type="checkbox" id="chkNotas" checked> Notas</label>
+      <label class="chk"><input type="checkbox" id="chkClaves" checked> Palabras originales</label>
+      <label class="chk"><input type="checkbox" id="chkRojo"> Palabras de Jesús en rojo</label>
+      <label class="chk"><input type="checkbox" id="chkSonidos" checked> Sonidos al tocar</label>
+      <select id="selVel" aria-label="Velocidad"><option value="0.8">0.8×</option><option value="0.9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
+      <select id="selVoz" aria-label="Voz"></select>
+    </div>
   </div>
   <main id="contenido"><p class="cargando">Cargando…</p></main>
+  <nav class="flechas" aria-label="Cambiar de capítulo">
+    <button id="flechaAnt" class="izq" aria-label="Capítulo anterior">‹<span>Anterior</span></button>
+    <button id="flechaSig" class="der" aria-label="Capítulo siguiente"><span>Siguiente</span>›</button>
+  </nav>
 </div>
 <div id="tarjeta" role="dialog" aria-live="polite"></div>
 <section class="panel" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panelTitulo">
@@ -383,7 +448,7 @@ const guardar = (k,v)=>{ try{ localStorage.setItem("biblia-"+k, v); }catch(e){} 
 const leer = k => { try{ return localStorage.getItem("biblia-"+k); }catch(e){ return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const VD = "2026-12-02-8"; // versión de los datos: cambiarla cada vez que se actualicen (para que la caché del sitio traiga lo nuevo)
+const VD = "2026-12-03-1"; // versión de los datos: cambiarla cada vez que se actualicen (para que la caché del sitio traiga lo nuevo)
 let INDICE = [], CLAVES = {h:{},g:{}}, cache = {}, libro = null, cap = 1;
 let version = leer("version") || "moderno";
 let esHeb = true; // testamento del capítulo que se muestra (true = Antiguo, en hebreo)
@@ -403,7 +468,66 @@ const htmlTexto = t => conYahweh(esc(t), `<span class="yhwh" title="יהוה (YH
 function htmlVerso(t){
   let h = htmlTexto(t);
   for(const [rx, nom, gr] of (esHeb ? NOM_H : NOM_G)) h = h.replace(rx, `<span class="yhwh" title="${gr}${esHeb ? "" : " en el griego del manuscrito"}">${nom}</span>`);
+  if(ARC) h = h.replace(/(<[^>]*>)|([^<]+)/g, (m, tag, txt) => tag || txt.replace(ARC_RX, w => `<span class="arc" title="Palabra antigua: ${esc(ARCAICAS[w.toLowerCase()])}">${w}</span>`));
   return h;
+}
+// ---------- Palabras de Jesús en rojo: tramos [inicio, fin] del versículo (datos: v.j en la versión antigua, v.jm en la moderna) ----------
+let ROJO = null;   // tramos del versículo que se está pintando
+const enRojo = (a,b) => !!ROJO && ROJO.some(([i,f]) => (a+b)/2 >= i && (a+b)/2 < f);
+function htmlRango(t, a, b){
+  if(a >= b) return "";
+  if(!ROJO) return htmlVerso(t.slice(a,b));
+  let h = "", p = a;
+  for(const [i,f] of ROJO){
+    const ini = Math.max(i,p), fin = Math.min(f,b);
+    if(fin <= ini) continue;
+    if(ini > p) h += htmlVerso(t.slice(p,ini));
+    h += `<span class="jr">${htmlVerso(t.slice(ini,fin))}</span>`;
+    p = fin;
+  }
+  return h + (p < b ? htmlVerso(t.slice(p,b)) : "");
+}
+function tramosRojo(v, moderno, texto){
+  const r = moderno ? v.jm : v.j;
+  if(!r || !texto) return null;
+  return r === 1 ? [[0, texto.length]] : r;
+}
+// ---------- Palabras antiguas de la Reina-Valera 1909 con su significado de hoy ----------
+let ARC = false;   // true mientras se pinta texto de la versión antigua
+const ARCAICAS = {
+  "término":"territorio, frontera, límite de una tierra (a veces: fin o plazo)", "términos":"territorios, fronteras, límites",
+  "heredad":"propiedad, tierra o campo que se hereda", "heredades":"propiedades, tierras",
+  "mancebo":"joven", "mancebos":"jóvenes", "mozo":"joven, muchacho o criado", "mozos":"jóvenes, muchachos o criados", "moza":"joven, muchacha o criada", "mozas":"jóvenes, muchachas",
+  "ánima":"alma, vida", "ánimas":"almas, vidas", "empero":"pero, sin embargo", "mesmo":"mismo", "mesma":"misma", "agora":"ahora",
+  "asaz":"bastante, mucho", "cuasi":"casi", "otrosí":"además", "presto":"pronto, enseguida", "luengo":"largo", "luengos":"largos",
+  "postrimero":"último", "postrimeros":"últimos", "postrimera":"última", "postrimería":"final, los últimos tiempos", "postrimerías":"los últimos tiempos",
+  "simiente":"semilla, descendencia", "linaje":"familia, descendencia; también: clase o tipo", "allegaos":"acérquense",
+  "menester":"necesario", "galardón":"recompensa", "potestad":"autoridad, poder", "potestades":"autoridades, poderes",
+  "aposento":"habitación, cuarto", "aposentos":"habitaciones", "ayo":"tutor, encargado de criar a un niño", "ayos":"tutores",
+  "alfolí":"granero, depósito", "alfolíes":"graneros", "almud":"medida para granos (unos 8 litros)", "cerviz":"cuello (terquedad)",
+  "denuedo":"valentía, valor", "deudo":"pariente", "deudos":"parientes", "estío":"verano", "holgar":"descansar, alegrarse",
+  "majada":"corral de ovejas", "mancilla":"mancha, deshonra", "pujanza":"fuerza, poder", "señorear":"dominar, gobernar",
+  "salutación":"saludo", "salutaciones":"saludos", "solícito":"diligente, atento", "vituallas":"provisiones, comida",
+  "tálamo":"cámara de los novios", "lebrillo":"palangana, vasija", "prosélito":"persona convertida al judaísmo", "prosélitos":"personas convertidas al judaísmo",
+  "concupiscencia":"deseo malo", "concupiscencias":"deseos malos", "redargüir":"convencer, reprender", "redargüidos":"convencidos, reprendidos",
+  "escarnio":"burla", "escarnecer":"burlarse", "escarnecido":"burlado", "fenecer":"morir, acabarse", "feneció":"murió, se acabó",
+  "cohorte":"tropa de soldados romanos", "centurión":"capitán de cien soldados romanos", "tetrarca":"gobernador de una región",
+  "publicano":"cobrador de impuestos", "publicanos":"cobradores de impuestos", "jornal":"pago de un día de trabajo",
+  "aguinaldo":"regalo", "zurrón":"bolsa de cuero", "alforja":"bolsa de viaje", "alforjas":"bolsas de viaje", "ceñidor":"cinturón",
+  "candelero":"soporte para la lámpara", "denario":"moneda romana: el pago de un día de trabajo", "dracma":"moneda griega",
+  "talento":"gran peso de plata u oro (unos 34 kilos)", "talentos":"grandes pesos de plata u oro", "codo":"medida (unos 45 cm)", "codos":"medidas de unos 45 cm",
+  "ungüento":"perfume, aceite aromático", "mirra":"resina aromática", "hisopo":"planta pequeña usada para rociar",
+  "atalaya":"vigía; torre para vigilar", "atalayas":"vigías", "asechanza":"trampa", "asechanzas":"trampas",
+  "ayuntamiento":"reunión, unión", "ayuntaron":"reunieron", "ayuntó":"reunió", "allegó":"acercó, reunió", "allegaron":"acercaron, reunieron",
+  "hollar":"pisar", "holló":"pisó", "hollada":"pisada", "lontananza":"a lo lejos", "vergel":"jardín", "dehesa":"campo de pasto",
+  "ejido":"campo común junto a la ciudad", "ejidos":"campos comunes junto a la ciudad", "prepucio":"no circuncidados (los no judíos)"
+};
+const ARC_RX = new RegExp("(?<![\\p{L}])(?:" + Object.keys(ARCAICAS).sort((a,b)=>b.length-a.length).join("|") + ")(?![\\p{L}])", "giu");
+const notaArc = w => { const s = ARCAICAS[String(w).toLowerCase()]; return s ? `<div class="nota-arc">📜 <b>«${esc(w)}»</b> es español antiguo: significa <b>${esc(s)}</b>.</div>` : ""; };
+function mostrarArcaica(w){
+  const tar = $("tarjeta");
+  tar.innerHTML = `<button aria-label="Cerrar">✕</button>${notaArc(w)}<div class="tr">Así se decía en la Reina-Valera de 1909.</div>`;
+  tar.classList.add("ver"); tar.querySelector("button").onclick = ()=>tar.classList.remove("ver");
 }
 function vozTexto(t){
   t = conYahweh(t, "Yahvé");
@@ -422,7 +546,7 @@ function prepararClaves(c){
 const IDIOMA = {"heb.":"hebreo","aram.":"arameo","gr.":"griego"};
 const abrev = (c, heb) => c.l || (heb ? "heb." : "gr.");
 function textoConClaves(t, ks, heb){
-  if(!ks || !ks.length) return htmlVerso(t);
+  if(!ks || !ks.length) return htmlRango(t, 0, t.length);
   const tabla = CLAVES[heb?"h":"g"], marcas=[], u = t.replace(/\{YHWH\}/g, s=>"·".repeat(s.length));
   // cada palabra original tantas veces como está en el manuscrito de este versículo
   let pend = ks.filter(k=>tabla[k]).sort((a,b)=>tabla[a].p-tabla[b].p);
@@ -443,15 +567,15 @@ function textoConClaves(t, ks, heb){
   let h="", p=0;
   for(const x of marcas){
     const c=tabla[x.k];
-    h += htmlVerso(t.slice(p,x.ini)) + `<span class="clave" tabindex="0" role="button" data-k="${esc(x.k)}" data-t="${heb?"h":"g"}"><span class="orig"><abbr title="${IDIOMA[abrev(c,heb)]}">${abrev(c,heb)}</abbr> <bdi>${esc(c.o)}</bdi> (${esc(c.tr)})</span><span class="es">${htmlVerso(t.slice(x.ini,x.fin))}</span></span>`;
+    h += htmlRango(t,p,x.ini) + `<span class="clave${enRojo(x.ini,x.fin)?" jr":""}" tabindex="0" role="button" data-k="${esc(x.k)}" data-t="${heb?"h":"g"}"><span class="orig"><abbr title="${IDIOMA[abrev(c,heb)]}">${abrev(c,heb)}</abbr> <bdi>${esc(c.o)}</bdi> (${esc(c.tr)})</span><span class="es">${htmlVerso(t.slice(x.ini,x.fin))}</span></span>`;
     p=x.fin;
   }
-  return h + htmlVerso(t.slice(p));
+  return h + htmlRango(t, p, t.length);
 }
-function mostrarClave(t,k){
+function mostrarClave(t,k,arc){
   const c=CLAVES[t][k]; if(!c) return;
   const ab = abrev(c, t==="h");
-  $("tarjeta").innerHTML = `<button aria-label="Cerrar">✕</button><div class="o" dir="${t==="h"?"rtl":"ltr"}">${esc(c.o)}</div><div class="tr">${ab} ${IDIOMA[ab]} · pronunciación: (${esc(c.tr)})</div><div>${esc(c.s)}</div>`
+  $("tarjeta").innerHTML = `<button aria-label="Cerrar">✕</button><div class="o" dir="${t==="h"?"rtl":"ltr"}">${esc(c.o)}</div><div class="tr">${ab} ${IDIOMA[ab]} · pronunciación: (${esc(c.tr)})</div>${arc?notaArc(arc):""}<div>${esc(c.s)}</div>`
     + (c.nv ? `<div class="tr">Aparece ${c.nv} ${c.nv===1?"vez":"veces"} · primera vez: ${esc(c.pr)}</div>` : "");
   $("tarjeta").classList.add("ver");
   $("tarjeta").querySelector("button").onclick=()=>$("tarjeta").classList.remove("ver");
@@ -485,34 +609,34 @@ function textoInterlineal(t, fila, usaM, heb){
   const partes = []; let p = 0;
   for(const [s,e,w] of segs){
     if(s < p || e > t.length || !ws[w]) return null;
-    partes.push({hueco: t.slice(p,s), s, e, w}); p = e;
+    partes.push({hueco: t.slice(p,s), hs: p, s, e, w}); p = e;
   }
-  const final = t.slice(p);
+  const final = t.slice(p), fs = p;
   partes.forEach((q,i)=>{
     const m = q.hueco.match(/^[^\s«“(¡¿\[]+/);
-    if(m && i>0){ partes[i-1].tras = (partes[i-1].tras||"") + m[0]; q.hueco = q.hueco.slice(m[0].length); }
+    if(m && i>0){ partes[i-1].tras = (partes[i-1].tras||"") + m[0]; q.hueco = q.hueco.slice(m[0].length); q.hs += m[0].length; }
     const n = q.hueco.match(/[«“(¡¿\[]+$/);
     if(n){ q.ante = n[0]; q.hueco = q.hueco.slice(0, -n[0].length); }
   });
-  let resto = final;
+  let resto = final, rs = fs;
   const mf = final.match(/^[^\s«“(¡¿\[]+/);
-  if(mf && partes.length){ partes[partes.length-1].tras = (partes[partes.length-1].tras||"") + mf[0]; resto = final.slice(mf[0].length); }
+  if(mf && partes.length){ partes[partes.length-1].tras = (partes[partes.length-1].tras||"") + mf[0]; resto = final.slice(mf[0].length); rs = fs + mf[0].length; }
   let h = "";
   for(const q of partes){
     const x = ws[q.w];
     const lang = heb ? (x[3]===1 ? "arc" : "he") : "grc";
     const ab = lang==="he" ? "heb." : lang==="arc" ? "aram." : "gr.", cl = claveDe(x[2]||"");
-    h += htmlVerso(q.hueco) + `<span class="il${cl&&cl.cur?" k":""}" tabindex="0" role="button" data-v="${fila[0]}" data-w="${q.w}"><span class="io"><bdi lang="${lang}">${esc(x[0])}</bdi><small><abbr title="${IDIOMA[ab]}">${ab}</abbr> (${esc(x[1])})</small></span><span class="ie">${htmlVerso((q.ante||"") + t.slice(q.s,q.e) + (q.tras||""))}</span></span>`;
+    h += htmlRango(t, q.hs, q.hs + q.hueco.length) + `<span class="il${cl&&cl.cur?" k":""}${enRojo(q.s,q.e)?" jr":""}" tabindex="0" role="button" data-v="${fila[0]}" data-w="${q.w}"><span class="io"><bdi lang="${lang}">${esc(x[0])}</bdi><small><abbr title="${IDIOMA[ab]}">${ab}</abbr> (${esc(x[1])})</small></span><span class="ie">${htmlVerso((q.ante||"") + t.slice(q.s,q.e) + (q.tras||""))}</span></span>`;
   }
-  return h + htmlVerso(resto);
+  return h + htmlRango(t, rs, t.length);
 }
-async function mostrarPalabra(vnum, w){
+async function mostrarPalabra(vnum, w, arc){
   const fila = FILAS.get(Number(vnum)); if(!fila) return;
   const x = fila[1][w]; if(!x) return;
   const t = (x[2]||"H")[0]==="H" ? "h" : "g";
   const idioma = t==="h" ? (x[3]===1 ? "arameo" : "hebreo") : "griego";
   const tar = $("tarjeta");
-  tar.innerHTML = `<button aria-label="Cerrar">✕</button><div class="o" dir="${t==="h"?"rtl":"ltr"}">${esc(x[0])}</div><div class="tr">Pronunciación: ${esc(x[1])} · ${idioma}</div><div class="lx"><div>Cargando…</div></div>`;
+  tar.innerHTML = `<button aria-label="Cerrar">✕</button><div class="o" dir="${t==="h"?"rtl":"ltr"}">${esc(x[0])}</div><div class="tr">Pronunciación: ${esc(x[1])} · ${idioma}</div>${arc?notaArc(arc):""}<div class="lx"><div>Cargando…</div></div>`;
   tar.classList.add("ver");
   tar.querySelector("button").onclick = ()=>tar.classList.remove("ver");
   let lex; try{ lex = await cargarLex(t); }catch(e){ tar.querySelector(".lx").innerHTML = "<div>No se pudo cargar el diccionario.</div>"; return; }
@@ -600,6 +724,28 @@ function ponerVersion(v){
   version = v; guardar("version", v);
   $("vMod").setAttribute("aria-pressed", v==="moderno"); $("vAnt").setAttribute("aria-pressed", v==="antiguo");
 }
+// ---------- Testimonios antiguos de los versículos que no están en el Sinaítico (datos/testimonios.json) ----------
+let TESTIMONIOS = null;
+async function cargarTestimonios(){
+  if(TESTIMONIOS===null){ try{ const r = await fetch("datos/testimonios.json?v="+VD); TESTIMONIOS = r.ok ? await r.json() : false; }catch(e){ TESTIMONIOS = false; } }
+  return TESTIMONIOS;
+}
+function testimonio(clave){
+  const T = TESTIMONIOS && TESTIMONIOS.t; if(!T || !T[clave]) return null;
+  const e = T[clave];
+  return e.ver ? Object.assign({}, T[e.ver], {tipo: e.tipo || T[e.ver].tipo}) : e;
+}
+function cuadroTestimonio(e){
+  if(!e) return "";
+  let h = `<aside class="testimonio" aria-label="Testimonios antiguos"><div class="ts-cab">📜 Lo que dicen los manuscritos y los escritores antiguos</div>`;
+  if(e.resumen) h += `<p>${esc(e.resumen)}</p>`;
+  if(e.mss) h += `<p><b>Manuscritos:</b> ${esc(e.mss)}</p>`;
+  if(e.escritores && e.escritores.length)
+    h += `<ul class="ts-esc">` + e.escritores.map(([q,d,f])=>`<li><b>${esc(q)}</b>: ${esc(d)}<span class="ts-f">Fuente: ${esc(f)}</span></li>`).join("") + `</ul>`;
+  if(e.paralelos && e.paralelos.length)
+    h += `<p><b>Compara con:</b> ` + e.paralelos.map(([n,r])=>`<a href="#${esc(r)}" data-ir="${esc(r)}">${esc(n)}</a>`).join(" · ") + `</p>`;
+  return h + `<p class="ts-fg">Fuentes generales: ${esc(TESTIMONIOS.fuentes||"")}</p></aside>`;
+}
 async function pintar(){
   detener();
   cont.innerHTML = '<p class="cargando">Cargando…</p>';
@@ -609,6 +755,7 @@ async function pintar(){
   const ch = datos.caps[cap-1], heb = datos.idioma!=="griego"; esHeb = heb;
   const ilDatos = $("chkClaves").checked ? await cargarIL(libro.id) : null;
   const jos = await cargarJosefo();
+  if(!heb && ch.versos.some(v=>v.sin)) await cargarTestimonios();
   FILAS = new Map(((ilDatos && ilDatos.c[cap-1]) || []).filter(f=>f.length>2).map(f=>[f[0], f]));
   fondo(datos, INDICE.findIndex(b=>b.id===libro.id));
   const hayMod = ch.versos.some(v=>v.m);
@@ -629,11 +776,16 @@ async function pintar(){
   const cerrarGrupo = ()=>{
     if(!grupo.length) return;
     const a = grupo[0].v, z = grupo[grupo.length-1].v;
-    h += `<details class="sin-grupo"><summary><b>${grupo.length>1?"Versículos "+a+"–"+z:"Versículo "+a}</b>: no ${grupo.length>1?"están":"está"} en el Códice Sinaítico, por eso no ${grupo.length>1?"forman":"forma"} parte del texto. Toca para ver lo que añadieron manuscritos posteriores.</summary>${grupo.map(g=>g.html).join("")}</details>`;
+    const ts = testimonio(`${libro.id}.${cap}.${a}`), pl = grupo.length>1, nom = pl ? "Versículos "+a+"–"+z : "Versículo "+a;
+    const resumen = ts && ts.tipo==="descuido"
+      ? `<b>${nom}</b>: el copista original del Códice Sinaítico no ${pl?"los":"lo"} escribió; ${pl?"los":"lo"} completó un corrector del mismo códice. Toca para ver el texto y lo que dicen los demás manuscritos y los escritores antiguos.`
+      : `<b>${nom}</b>: no ${pl?"están":"está"} en el Códice Sinaítico, por eso no ${pl?"forman":"forma"} parte del texto. Toca para ver el texto que tienen otros manuscritos y lo que dijeron los escritores antiguos.`;
+    h += `<details class="sin-grupo"><summary>${resumen}</summary>${grupo.map(g=>g.html).join("")}${cuadroTestimonio(ts)}</details>`;
     grupo = [];
   };
   ch.versos.forEach((v,i)=>{
     const texto = usaMod && v.m ? v.m : v.t;
+    ARC = !(usaMod && v.m); ROJO = heb ? null : tramosRojo(v, usaMod && v.m, texto);
     const notasArr = usaMod && v.m ? (v.nm||[]) : (v.n||[]);
     const notas = notasArr.map(x=>`<p>${htmlTexto(x)}</p>`).join("");
     const sin = v.sin && !(usaMod && v.m);
@@ -648,6 +800,8 @@ async function pintar(){
     h += html;
   });
   cerrarGrupo();
+  ARC = false; ROJO = null;
+  $("selVer").innerHTML = `<option value="">Versículo…</option>` + ch.versos.map(v=>`<option value="${v.v}">Versículo ${v.v}</option>`).join("");
   const idx = INDICE.findIndex(b=>b.id===libro.id);
   const prev = cap>1 ? [libro.id,cap-1] : idx>0 ? [INDICE[idx-1].id, INDICE[idx-1].caps] : null;
   const next = cap<libro.caps ? [libro.id,cap+1] : idx<INDICE.length-1 ? [INDICE[idx+1].id,1] : null;
@@ -657,14 +811,21 @@ async function pintar(){
   separarEtiquetas();
   if(prev) $("ant").onclick=()=>irA(...prev);
   if(next) $("sig").onclick=()=>irA(...next);
+  CAP_ANT = prev; CAP_SIG = next;
+  const nomCap = x => { const b = INDICE.find(y=>y.id===x[0]); return b ? b.nombre+" "+x[1] : ""; };
+  $("flechaAnt").disabled = !prev; $("flechaSig").disabled = !next;
+  $("flechaAnt").title = prev ? "Capítulo anterior: "+nomCap(prev) : "Es el primer capítulo";
+  $("flechaSig").title = next ? "Capítulo siguiente: "+nomCap(next) : "Es el último capítulo";
   try{ history.replaceState(null,"","#"+libro.id+"-"+cap); }catch(e){}
   guardar("ultimo", libro.id+"-"+cap);
   window.scrollTo(0,0);
 }
 cont.addEventListener("click", e=>{
   const a=e.target.closest("a[data-ir]"); if(a){ e.preventDefault(); const m=a.dataset.ir.match(/^(.+)-(\d+)$/); irA(m[1],m[2]); return; }
-  const r=e.target.closest(".clave"); if(r){ mostrarClave(r.dataset.t, r.dataset.k); return; }
-  const il=e.target.closest(".il"); if(il){ mostrarPalabra(il.dataset.v, Number(il.dataset.w)); return; }
+  const ar=e.target.closest(".arc"), arc = ar ? ar.textContent : (e.target.closest(".il,.clave")||{querySelector:()=>null}).querySelector(".arc")?.textContent;
+  const r=e.target.closest(".clave"); if(r){ mostrarClave(r.dataset.t, r.dataset.k, arc); return; }
+  const il=e.target.closest(".il"); if(il){ mostrarPalabra(il.dataset.v, Number(il.dataset.w), arc); return; }
+  if(ar){ mostrarArcaica(ar.textContent); return; }
   const b=e.target.closest("button"); if(!b) return;
   if(b.dataset.n!==undefined) $("n"+b.dataset.n).classList.toggle("ver");
   if(b.dataset.i!==undefined) reproducir(Number(b.dataset.i));
@@ -703,9 +864,46 @@ $("formIr").addEventListener("submit", e=>{
   const b = INDICE.find(x=>normal(x.nombre)===q) || INDICE.find(x=>normal(x.nombre).startsWith(q)) || INDICE.find(x=>x.id.startsWith(q));
   if(!b){ $("ir").value=""; $("ir").placeholder="No encontrado"; return; }
   irA(b.id, m[2]);
-  if(m[3]) setTimeout(()=>{ const el=[...document.querySelectorAll(".num")].find(x=>x.textContent===m[3]); if(el){ const v=el.parentElement; v.classList.add("activo"); v.scrollIntoView({block:"center"}); setTimeout(()=>v.classList.remove("activo"),2500);} },400);
+  if(m[3]) setTimeout(()=>irVerso(m[3]), 400);
   $("ir").blur();
 });
+// ---------- Versículo, flechas, tamaño de letra y palabras de Jesús ----------
+let CAP_ANT = null, CAP_SIG = null;
+function irVerso(n){
+  const el = [...cont.querySelectorAll(".num")].find(x=>x.textContent===String(n)); if(!el) return;
+  const v = el.parentElement, d = v.closest("details"); if(d) d.open = true;
+  v.classList.add("activo"); v.scrollIntoView({block:"center", behavior:"smooth"});
+  setTimeout(()=>v.classList.remove("activo"), 3000);
+}
+$("selVer").onchange = e=>{ if(e.target.value) irVerso(e.target.value); e.target.blur(); };
+$("flechaAnt").onclick = ()=>{ if(CAP_ANT) irA(...CAP_ANT); };
+$("flechaSig").onclick = ()=>{ if(CAP_SIG) irA(...CAP_SIG); };
+document.addEventListener("keydown", e=>{
+  if($("lector").hidden || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test((e.target.tagName||""))) return;
+  if(e.key==="ArrowLeft" && CAP_ANT){ e.preventDefault(); irA(...CAP_ANT); }
+  if(e.key==="ArrowRight" && CAP_SIG){ e.preventDefault(); irA(...CAP_SIG); }
+});
+let escala = Math.min(1.8, Math.max(0.8, Number(leer("letra")) || 1));
+function aplicarEscala(){
+  cont.style.setProperty("--escala", escala.toFixed(2));
+  $("letraMenos").disabled = escala <= 0.8; $("letraMas").disabled = escala >= 1.8;
+  guardar("letra", escala.toFixed(2));
+}
+$("letraMenos").onclick = ()=>{ escala = Math.max(0.8, Math.round((escala-0.1)*10)/10); aplicarEscala(); };
+$("letraMas").onclick = ()=>{ escala = Math.min(1.8, Math.round((escala+0.1)*10)/10); aplicarEscala(); };
+aplicarEscala();
+$("chkRojo").checked = leer("rojo")==="1"; cont.classList.toggle("rojo", $("chkRojo").checked);
+$("chkRojo").onchange = e=>{ cont.classList.toggle("rojo", e.target.checked); guardar("rojo", e.target.checked?"1":"0"); };
+$("btnMas").onclick = ()=>{ const ab = $("barra").classList.toggle("abierta"); $("btnMas").setAttribute("aria-expanded", ab); };
+// en el teléfono la barra se esconde al bajar leyendo y vuelve al subir un poco
+let yAnt = 0;
+addEventListener("scroll", ()=>{
+  const y = scrollY, barra = $("barra");
+  if(innerWidth > 700 || barra.classList.contains("abierta") || $("lector").hidden){ barra.classList.remove("oculta"); yAnt = y; return; }
+  if(y > yAnt + 8 && y > 160) barra.classList.add("oculta");
+  else if(y < yAnt - 8 || y < 160) barra.classList.remove("oculta");
+  yAnt = y;
+}, {passive:true});
 $("selLibro").onchange = e=>irA(e.target.value,1);
 $("selCap").onchange = e=>irA(libro.id, e.target.value);
 $("vMod").onclick = ()=>{ ponerVersion("moderno"); pintar(); };
@@ -754,7 +952,7 @@ function siguiente(){
 }
 function reproducir(desde){
   if(!sintesis || !cache[libro.id]) return;
-  sintesis.cancel(); sonando=true; enPausa=false;
+  sintesis.cancel(); sonando=true; enPausa=false; bajarMusica(true);
   $("btnPausa").disabled=false; $("btnStop").disabled=false; $("btnPausa").textContent="⏸ Pausa"; $("btnPlay").textContent="🔊 Escuchando…";
   if(!desde){
     actual=-1;
@@ -764,11 +962,32 @@ function reproducir(desde){
   } else { actual=desde-1; siguiente(); }
 }
 function detener(){
+  if(sonando && typeof bajarMusica==="function") bajarMusica(false);
   sonando=false; enPausa=false; actual=-1;
   if(sintesis) sintesis.cancel();
   document.querySelectorAll(".verso.activo").forEach(x=>x.classList.remove("activo"));
   $("btnPausa").disabled=true; $("btnStop").disabled=true; $("btnPausa").textContent="⏸ Pausa"; $("btnPlay").textContent="🔊 Escuchar";
 }
+// ---------- Instrumental hebreo de fondo (audio/instrumental-hebreo.mp3, música original) ----------
+const musica = new Audio(); musica.loop = true; musica.preload = "none";
+let musicaFade = null, musicaMeta = 0.45;
+function volumenMusica(meta, ms){
+  clearInterval(musicaFade); const ini = musica.volume, pasos = Math.max(1, Math.round((ms||600)/40)); let k = 0;
+  musicaFade = setInterval(()=>{ k++; musica.volume = Math.max(0, Math.min(1, ini + (meta-ini)*k/pasos)); if(k>=pasos){ clearInterval(musicaFade); if(meta===0) musica.pause(); } }, 40);
+}
+function ponerMusica(si){
+  if(si){
+    if(!musica.src) musica.src = "audio/instrumental-hebreo.mp3?v=1";
+    musica.volume = 0; const p = musica.play(); if(p && p.catch) p.catch(()=>{});
+    volumenMusica(sonando ? 0.12 : musicaMeta, 1500);
+  } else volumenMusica(0, 700);
+  guardar("musica", si ? "1" : "0");
+  $("btnMusica").setAttribute("aria-pressed", si); $("btnMusica").textContent = si ? "🎵 Música ✓" : "🎵 Música";
+}
+$("btnMusica").onclick = ()=> ponerMusica($("btnMusica").getAttribute("aria-pressed")!=="true");
+$("entrarMusica").onclick = ()=>{ ponerMusica(true); abrirUltimo(); };
+function bajarMusica(abajo){ if($("btnMusica").getAttribute("aria-pressed")==="true") volumenMusica(abajo ? 0.12 : musicaMeta, 500); }
+$("chkSonidos").checked = !(window.BibliaSonidos && !window.BibliaSonidos.activo());
 $("btnPlay").onclick=()=>reproducir(0);
 $("btnStop").onclick=detener;
 $("btnPausa").onclick=()=>{ if(!sonando) return;
@@ -822,7 +1041,8 @@ window.Biblia = {
 };
 }
 </script>
-<script src="extras.js?v=2026-12-02-8"></script>
+<script src="sonidos.js?v=1"></script>
+<script src="extras.js?v=2026-12-03-1"></script>
 <script src="offline.js?v=1"></script>
 </body>
 </html>

@@ -6,7 +6,18 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buscar descendencia: personajes de la Biblia de la A a la Z · Biblia Rollo y Códice</title>
-<meta name="description" content="Todos los personajes de la Biblia de la A a la Z con su descendencia completa, linaje, años de vida, función, reinado, siglo y reyes de su tiempo.">
+<meta name="description" content="Personajes de la Biblia de la A a la Z con su origen completo, sus padres, hijos y descendencia, años de vida, función y época, con citas.">
+<link rel="canonical" href="https://davidgarcia-star.github.io/luisdavidgarcia/biblia/descendencia.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biblia Rollo y Códice · MIPROAA">
+<meta property="og:url" content="https://davidgarcia-star.github.io/luisdavidgarcia/biblia/descendencia.html">
+<meta property="og:title" content="Buscar descendencia: personajes de la Biblia de la A a la Z · Biblia Rollo y Códice">
+<meta property="og:description" content="Personajes de la Biblia de la A a la Z con su origen completo, sus padres, hijos y descendencia, años de vida, función y época, con citas.">
+<meta property="og:image" content="https://davidgarcia-star.github.io/luisdavidgarcia/biblia/img/portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_DO">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="img/logo-miproaa.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#08132D">
@@ -62,6 +73,7 @@
   .controles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
   .controles button{min-height:38px;padding:4px 12px}
   .nota{font-size:14px;color:var(--suave)}
+  @media(max-width:600px){header .volver{position:static;display:inline-block;margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -83,7 +95,7 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const VD = "2026-12-02-7";
+const VD = "2026-12-03-1";
 const sinAcento = t => String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 let P = [], LIBROS = {}, letra = "A", actual = null;
 const nombre = i => P[i] ? P[i].n + (P[i].q ? ` (${P[i].q})` : "") : "";
@@ -191,6 +203,7 @@ let tq; $("q").oninput = ()=>{ clearTimeout(tq); tq = setTimeout(()=>{ lista(); 
 })();
 }
 </script>
+<script src="sonidos.js?v=1"></script>
 <script src="offline.js?v=1"></script>
 </body>
 </html>

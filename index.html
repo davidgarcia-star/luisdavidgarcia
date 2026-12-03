@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.youtube.com https://s.ytimg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; media-src 'self' data: blob:; connect-src 'self' https://abacus.jasoncameron.dev https://firestore.googleapis.com https://noembed.com https://api.web3forms.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <script>/* Protección: que nadie meta esta página dentro de otra (clickjacking) */if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = 'none'; } }</script>
 <script>/* Equipos modestos (poca memoria, Android viejo): sin desenfoques de fondo, que son lo que más traba la pantalla en esos teléfonos */(function(){try{var n=navigator,u=n.userAgent||'',a=+((u.match(/Android (\d+)/)||[])[1]||0),m=n.deviceMemory||0,c=n.hardwareConcurrency||0;if((m&&m<=3)||(a&&a<=9)||(/Android/.test(u)&&c&&c<=4))document.documentElement.classList.add('equipo-modesto')}catch(e){}})()</script>
@@ -12,7 +11,7 @@
     <meta name="theme-color" content="#040B1D">
     <meta name="color-scheme" content="dark">
     <title>MIPROAA – Ministerio Profético Ardiendo por el Avivamiento | Evangelista Luis David García</title>
-    <meta name="description" content="Sitio oficial de MIPROAA y del Evangelista Luis David García (República Dominicana): prédicas, biografía, Biblia Rollo y Códice, petición de oración y 5 juegos bíblicos gratis.">
+    <meta name="description" content="Sitio oficial de MIPROAA y del Evangelista Luis David García (RD): prédicas, biografía, petición de oración, la Biblia Rollo y Códice y 5 juegos bíblicos gratis.">
     <meta name="keywords" content="MIPROAA, BIBLIXIA 3, biblixia 3, Ministerio Profético Ardiendo Por El Avivamiento, Ministerio Profetico Ardiendo por el Avivamiento, Ardiendo por el Avivamiento, Luis David García, Luis David Esteban García, Evangelista Luis David García, Profeta Luis David García, República Dominicana, Desafío Bíblico RD, Desafío Bíblico RD 2, Desafio Biblico RD 2, BIBLIXIA, BIBLIXIA 2, juego bíblico, juego biblico, juegos bíblicos, juegos biblicos, juego de la Biblia, juegos de la Biblia, juego de la Biblia gratis, desafío bíblico, desafio biblico, juego bíblico gratis, juegos bíblicos gratis, juego bíblico online, juego bíblico para niños, juego bíblico para jóvenes, juego bíblico para la iglesia, juego cristiano, juegos cristianos, trivia bíblica, preguntas bíblicas, preguntas y respuestas de la Biblia, juego bíblico dominicano">
     <meta name="author" content="Luis David Esteban García – MIPROAA">
     <meta name="robots" content="index, follow, max-image-preview:large">
@@ -226,8 +225,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&family=Newsreader:ital,wght@1,400;1,500&family=Cinzel:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&family=Newsreader:ital,wght@1,400;1,500&family=Cinzel:wght@600;700&display=swap"></noscript>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer"></noscript>
+
+    <link rel="stylesheet" href="iconos.css?v=1">
 
     <script>document.documentElement.classList.add('js');</script>
 
@@ -1475,10 +1474,13 @@
         .more summary::-webkit-details-marker { display: none; }
 
         .more summary::after {
-            content: "\f078";
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
-            font-size: .8rem;
+            content: "";
+            display: inline-block;
+            width: .8rem;
+            height: .8rem;
+            background: currentColor;
+            -webkit-mask: var(--fa-chevron-down) center/contain no-repeat;
+            mask: var(--fa-chevron-down) center/contain no-repeat;
             transition: transform .25s ease;
         }
 
@@ -3260,7 +3262,7 @@
                     </a>
                     <div class="game-body">
                         <h3>BIBLIXIA 3 <span class="tag-nuevo">¡Nuevo!</span></h3>
-                        <p>La Carrera de la Fe, en 3D realista: corre, salta, agáchate, vuela con tu manto, saca la espada y monta a caballo por el Edén, el desierto del Éxodo, el Jordán, Jericó, Jerusalén, el mar de Galilea y los nuevos mundos de noche: Belén y Getsemaní. Toma los pergaminos y lee 96 versículos. Se desbloquea al terminar BIBLIXIA 2.</p>
+                        <p>La Carrera de la Fe, en 3D realista: corre, salta, agáchate, vuela con tu manto, saca la espada y monta a caballo por el Edén, el desierto del Éxodo, el Jordán, Jericó, Jerusalén, el mar de Galilea y los nuevos mundos de noche: Belén y Getsemaní. Toma los pergaminos y lee 96 versículos. Se desbloquea al aprobar un viaje de cada nivel de BIBLIXIA 2.</p>
                         <ul class="game-tags" aria-label="Contenido">
                             <li>8 mundos</li><li>32 niveles</li><li>96 versículos</li><li>Biblia LBLA</li>
                         </ul>

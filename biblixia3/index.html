@@ -7,7 +7,7 @@
 <script>/* Protección: que nadie meta esta página dentro de otra (clickjacking) */if (window.top !== window.self) { try { window.top.location.replace(window.self.location.href); } catch (e) { document.documentElement.style.display = 'none'; } }</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>BIBLIXIA 3 – La Carrera de la Fe | Juego bíblico 3D</title>
-<meta name="description" content="BIBLIXIA 3 – La Carrera de la Fe: juego bíblico en 3D. Corre por 8 mundos bíblicos realistas (de día y de noche), monta tu caballo, salta obstáculos y recolecta 96 versículos de la Biblia (LBLA). Creado por Luis David Esteban García.">
+<meta name="description" content="BIBLIXIA 3 – La Carrera de la Fe: juego bíblico gratis en 3D. Corre, salta y monta a caballo por 8 mundos bíblicos de día y de noche y recoge versículos.">
 <meta name="keywords" content="biblixia 3, biblixia, juego bíblico, juego bíblico 3D, juego cristiano, versículos bíblicos, juego de la Biblia, Moriah Church, San Cristóbal, República Dominicana">
 <meta name="author" content="Luis David Esteban García">
 <meta name="robots" content="index,follow">
@@ -102,6 +102,7 @@ h2{font-family:Georgia,"Times New Roman",serif;color:var(--gold);margin:8px 0 12
  #sMenu .foot{font-size:9.5px;margin-top:6px}
  .chars{margin-top:auto}
 }
+h1.logo{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -129,7 +130,7 @@ h2{font-family:Georgia,"Times New Roman",serif;color:var(--gold);margin:8px 0 12
 </div>
 
 <div class="screen" id="sMenu">
- <div class="brand"><div class="logo">BIBLIXIA <span>3</span></div>
+ <div class="brand"><h1 class="logo">BIBLIXIA <span>3</span></h1>
  <div class="sub">La Carrera de la Fe</div>
  <div class="tag">¡Aprende, juega y vive la Biblia!</div></div>
  <div class="menuBtns">
@@ -193,7 +194,7 @@ h2{font-family:Georgia,"Times New Roman",serif;color:var(--gold);margin:8px 0 12
 
 <div id="loading"><div class="lt">BIBLIXIA 3</div><div id="ltxt">Cargando…</div><div class="lbar"><i id="lbar"></i></div></div>
 <div id="noGL"><h2>Tu navegador no puede mostrar gráficos 3D</h2><p>Abre el juego en Google Chrome actualizado o activa la aceleración por hardware.</p></div>
-<div id="banner">MODO DE PRUEBA: todos los niveles abiertos. En tu sitio se exige terminar BIBLIXIA 2 y los niveles se abren en orden.</div>
+<div id="banner">MODO DE PRUEBA: todos los niveles abiertos. En tu sitio se exige aprobar un viaje de cada nivel de BIBLIXIA 2 y los niveles se abren en orden.</div>
 <script>
 'use strict';
 /* =====================================================================
@@ -1790,7 +1791,7 @@ document.getElementById('lockLogin').onclick=()=>{if(window.CuentaJugador){Cuent
 boot().catch(e=>{console.error(e);setLoading(false);const n=document.getElementById('noGL');n.querySelector('p').textContent='Error al iniciar: '+e.message;n.classList.add('on')});
 
 </script>
-<script src="../cuenta.js?v=11" data-pantallas="#sLock,#sMenu"></script>
+<script src="../cuenta.js?v=12" data-pantallas="#sLock,#sMenu"></script>
 <script src="../compartir.js?v=3" data-titulo="BIBLIXIA 3" data-url="https://davidgarcia-star.github.io/luisdavidgarcia/biblixia3/" data-en="#sMenu"></script>
 <script src="../descargar.js?v=1" data-titulo="BIBLIXIA 3" data-sw="../sw.js" data-en="#sMenu"></script>
 <script>/* Caché para abrir más rápido desde la segunda visita */if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../sw.js').catch(function(){})},1500)})}</script>

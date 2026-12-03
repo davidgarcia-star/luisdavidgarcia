@@ -30,6 +30,15 @@ Texto hebreo del Códice de Leningrado (año 1008), comparado en las notas con l
 - En las palabras clave (espíritu, alma, gracia, pacto, fe…) aparece encima la palabra original con su pronunciación entre paréntesis, solo si esa palabra está de verdad en el original de ese versículo (máximo 2 por versículo). Al tocarla se ve su significado.
 - Notas (†), audio con la voz del dispositivo, búsqueda «Ir a», nombre de Dios según el manuscrito (Antiguo Testamento: Yahweh; Nuevo Testamento: Theós y Kýrios, como en el griego), contador de visitantes y fondo de manuscrito antiguo que cambia según el libro.
 
+## Lectura (novedades de diciembre de 2026)
+
+- **Versículos que no están en el Códice Sinaítico:** dentro de su recuadro se muestra qué manuscritos antiguos los tienen o no y **lo que dijeron los escritores cristianos antiguos** (Ireneo, Justino, Tertuliano, Orígenes, Eusebio, Jerónimo, Agustín…), cada uno con su fuente. Datos: `datos/testimonios.json` (se genera con `herramientas/testimonios.py`).
+- **Palabras de Jesús en rojo** (opción en «⚙️ Más»). Qué parte de cada versículo dice Jesús se toma de la marca `<wj>` de la Biblia «Palabra de Dios para ti» (CC BY-SA 4.0) y, si falta, de la World English Bible (dominio público); solo la ubicación, no el texto (`herramientas/palabras_de_jesus.py` → `v.j` y `v.jm` en cada libro).
+- **Selector de versículo**, **flechas** abajo a la izquierda y a la derecha para cambiar de capítulo (también con las flechas del teclado) y **tamaño de letra** A− / A+.
+- **Palabras antiguas** de la Reina-Valera 1909 (término, heredad, mancebo…) con su significado de hoy al tocarlas.
+- **Sonidos al tocar** (`sonidos.js`: pergamino, arpa y eco de templo, hechos con Web Audio) y **instrumental hebreo** de fondo (`audio/instrumental-hebreo.mp3`, música original en la escala Ahavá Rabá, generada con `herramientas/instrumental.py`).
+- `herramientas/corregir_nombres.py` arregla nombres propios que se habían cortado (Acab salía «Ach», Belén «Beth») o quedado en inglés, y pasa los nombres a la ortografía de hoy en el diccionario, los mapas y «Buscar descendencia».
+
 ## Herramientas de la portada
 
 - **🗺️ Mapas bíblicos** (`mapas.html`) — 18 mapas de Génesis a Apocalipsis, ordenados por época. Fondo a elegir (relieve antiguo, satélite, tierra y mar, mapa actual), nombres bíblicos, actuales o ambos, comparación lado a lado, pantalla completa, viajes con flechas, distancias en km y botón «▶ Recorrer el viaje». Cada lugar dice qué tan segura es su identificación. Fuente: OpenBible.info Bible Geocoding Data (CC BY 4.0).

@@ -6,7 +6,18 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diccionario bíblico hebreo, arameo y griego · Biblia Rollo y Códice</title>
-<meta name="description" content="Todas las palabras de la Biblia en hebreo, arameo y griego: pronunciación, significado, cómo se traduce, dónde aparece, familia de palabras, personas y lugares, con las fuentes originales (BDB, Abbott-Smith, Strong).">
+<meta name="description" content="Todas las palabras de la Biblia en hebreo, arameo y griego: pronunciación, significado, cómo se traduce, dónde aparece y de qué palabra viene.">
+<link rel="canonical" href="https://davidgarcia-star.github.io/luisdavidgarcia/biblia/diccionario.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biblia Rollo y Códice · MIPROAA">
+<meta property="og:url" content="https://davidgarcia-star.github.io/luisdavidgarcia/biblia/diccionario.html">
+<meta property="og:title" content="Diccionario bíblico hebreo, arameo y griego · Biblia Rollo y Códice">
+<meta property="og:description" content="Todas las palabras de la Biblia en hebreo, arameo y griego: pronunciación, significado, cómo se traduce, dónde aparece y de qué palabra viene.">
+<meta property="og:image" content="https://davidgarcia-star.github.io/luisdavidgarcia/biblia/img/portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_DO">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="icon" href="img/logo-miproaa.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#08132D">
@@ -93,6 +104,7 @@
   .pie li{margin:4px 0}
   @media(min-width:700px){.barra{position:sticky;top:0}}
   @media(max-width:600px){.o{font-size:25px;min-width:2.6em}.s{font-size:17px}.fila-ent{grid-template-columns:auto 1fr;padding:10px}.lado{grid-column:1/-1;flex-direction:row;justify-content:flex-start}}
+  @media(max-width:600px){header .volver{position:static;display:inline-block;margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -143,7 +155,7 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const VD = "2026-12-02-8";
+const VD = "2026-12-03-1";
 const ALEF = "אבגדהוזחטיכלמנסעפצקרשת".split("");
 const N_HEB = ["Álef","Bet","Guímel","Dálet","He","Vav","Zayin","Jet","Tet","Yod","Kaf","Lámed","Mem","Nun","Sámej","Ayin","Pe","Tsade","Qof","Resh","Shin","Tav"];
 const GRIEGO = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ".split("");
@@ -377,6 +389,7 @@ async function irA(k){
 addEventListener("hashchange", ()=>{ const k = decodeURIComponent(location.hash.slice(1)); if(/^[HGhg]\d+$/.test(k)) irA(k); });
 }
 </script>
+<script src="sonidos.js?v=1"></script>
 <script src="offline.js?v=1"></script>
 </body>
 </html>
