@@ -1319,7 +1319,7 @@
            brillo que la recorre, tejido, costuras y sombra. Lleva enlaces a todo el sitio. */
         .cintas { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overflow: visible; }
         /* luz que circula alrededor de la cinta soltando chispas de fuego */
-        .chispas-cinta { position: absolute; left: 0; top: -44px; width: 100%; height: calc(100% + 88px); z-index: 6; pointer-events: none; }
+        .chispas-cinta { position: absolute; left: 0; top: -44px; width: 100%; height: calc(100% + 120px); z-index: 6; pointer-events: none; }
         .cinta-frente {
             isolation: isolate; padding: 1.1rem 0;
             background:
@@ -4840,7 +4840,8 @@ var cx=cv.getContext('2d'),cinta=cv.parentNode.querySelector('.cinta'),M=44,W=0,
 function tam(){R=Math.min(window.devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.round(W*R);cv.height=Math.round(H*R);cx.setTransform(R,0,0,R,0,0)}
 function punto(f){var h=cinta.offsetHeight,y0=M+3,y1=M+h-3,L=2*W+2*(y1-y0),d=((f%1)+1)%1*L;
  if(d<W)return{x:d,y:y0,dx:1,dy:0,ny:-1};d-=W;if(d<y1-y0)return{x:W,y:y0+d,dx:0,dy:1,ny:0};d-=y1-y0;if(d<W)return{x:W-d,y:y1,dx:-1,dy:0,ny:1};d-=W;return{x:0,y:y1-d,dx:0,dy:-1,ny:0}}
-function chispa(p,fuerte){var a=Math.random()*Math.PI*2,v=40+Math.random()*(fuerte?190:120);P.push({x:p.x,y:p.y,vx:Math.cos(a)*v*.55-p.dx*70,vy:Math.sin(a)*v*.5+p.ny*(50+Math.random()*90)-30,v:0,max:.6+Math.random()*1.1,s:.8+Math.random()*2.2})}
+// cada chispa nace en un punto un poco distinto y se apaga a su propia distancia del borde: así no se ven en filas ni cortadas en línea recta
+function chispa(p,fuerte){var a=Math.random()*Math.PI*2,v=40+Math.random()*(fuerte?190:120);P.push({x:p.x+(Math.random()-.5)*7,y:p.y+(Math.random()-.5)*5,vx:Math.cos(a)*v*.55-p.dx*70*(.6+Math.random()*.8),vy:Math.sin(a)*v*.5+p.ny*(50+Math.random()*90)-30,v:Math.random()*.12,max:.45+Math.random()*1.35,s:.6+Math.random()*2.4,fb:8+Math.random()*30,g:110+Math.random()*70,ar:.975+Math.random()*.02})}
 function paso(ts){raf=0;if(!vis)return;if(!t0)t0=ts;var dt=Math.min((ts-(last||ts))/1000,.05);last=ts;var t=(ts-t0)/1000;
  cx.globalCompositeOperation='source-over';cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
  var vuelta=Math.max(6,W/220);
@@ -4849,9 +4850,9 @@ function paso(ts){raf=0;if(!vis)return;if(!t0)t0=ts;var dt=Math.min((ts-(last||t
   for(var j=1;j<=40;j++){var q=punto(f-j*.0022),al=(1-j/40)*.7;cx.fillStyle='rgba(255,'+(200-j*4)+','+(90-j*3)+','+al.toFixed(3)+')';cx.beginPath();cx.arc(q.x,q.y,4*(1-j/44),0,6.283);cx.fill()}
   var g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,34);g.addColorStop(0,'rgba(255,255,240,1)');g.addColorStop(.18,'rgba(255,225,140,.95)');g.addColorStop(.45,'rgba(255,140,40,.45)');g.addColorStop(1,'rgba(255,80,0,0)');
   cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,34,0,6.283);cx.fill();
-  var n=5+(Math.random()*3|0);for(var e=0;e<n;e++)chispa(p,e===0)}
+  var n=5+(Math.random()*3|0);for(var e=0;e<n;e++)chispa(e?punto(f-Math.random()*dt/vuelta):p,e===0)}
  cx.globalCompositeOperation='source-over';for(var i=P.length-1;i>=0;i--){var c=P[i];c.v+=dt;if(c.v>c.max){P.splice(i,1);continue}
-  c.vy+=140*dt;c.vx*=.985;c.x+=c.vx*dt;c.y+=c.vy*dt;var u=c.v/c.max,gg=Math.round(225-165*u),bb=Math.round(90-90*u),al=Math.min(1,1.25*(1-u)*(1-u)+.08);
+  c.vy+=c.g*dt;c.vx*=c.ar;c.x+=c.vx*dt;c.y+=c.vy*dt;var bd=Math.min(c.y,H-c.y,c.x+20,W+20-c.x);if(bd<=0){P.splice(i,1);continue}var u=c.v/c.max,gg=Math.round(225-165*u),bb=Math.round(90-90*u),al=Math.min(1,1.25*(1-u)*(1-u)+.08)*Math.min(1,bd/c.fb);
   cx.strokeStyle='rgba(255,'+gg+','+Math.max(bb,0)+','+al.toFixed(3)+')';cx.lineWidth=c.s;cx.lineCap='round';cx.beginPath();cx.moveTo(c.x,c.y);cx.lineTo(c.x-c.vx*.03,c.y-c.vy*.03);cx.stroke()}
  if(P.length>900)P.splice(0,P.length-900);
  raf=requestAnimationFrame(paso)}
