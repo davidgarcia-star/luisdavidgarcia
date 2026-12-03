@@ -119,6 +119,9 @@ const QUESTIONS = {
     Q("¿Qué evangelio fue escrito por un médico?", "Lucas", "Mateo", "Marcos", "Juan", "Colosenses 4:14"),
     Q("¿Cuál es el primer libro del Nuevo Testamento?", "Mateo", "Marcos", "Hechos", "Romanos", "Mateo 1:1"),
     Q("¿Qué día vino el Espíritu Santo sobre los discípulos en Jerusalén?", "El día de Pentecostés", "La Pascua", "Los Tabernáculos", "El Día de la Expiación", "Hechos 2:1-4"),
+    Q("¿De qué tribu de Israel era el apóstol Pablo?", "Benjamín", "Judá", "Leví", "Efraín", "Filipenses 3:5"),
+    Q("¿Cuántas piedras lisas escogió David del arroyo antes de enfrentar a Goliat?", "Cinco", "Una", "Tres", "Siete", "1 Samuel 17:40"),
+    Q("¿Qué nombre le puso Moisés a su primer hijo, nacido en Madián?", "Gersón", "Eliezer", "Gedeón", "Josué", "Éxodo 2:22"),
   ],
 
   avanzado: [
