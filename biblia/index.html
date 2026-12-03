@@ -2,6 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://server.arcgisonline.com https://*.basemaps.cartocdn.com https://unpkg.com; media-src 'self' data: blob:; connect-src 'self' https://abacus.jasoncameron.dev https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://server.arcgisonline.com https://*.basemaps.cartocdn.com; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Biblia Rollo y Códice</title>
 <meta name="description" content="Biblia Rollo y Códice: Biblia en español extraída de los manuscritos más antiguos (Códice Sinaítico, papiros griegos, Códice de Leningrado y Rollos del Mar Muerto). Lenguaje moderno y lenguaje antiguo, palabras clave en hebreo y griego, notas y audio.">
@@ -14,6 +16,9 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo-miproaa.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#08132D">
+<link rel="apple-touch-icon" href="img/icono-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Serif+Hebrew:wght@500&family=Noto+Serif:wght@500&display=swap" rel="stylesheet">
@@ -301,6 +306,7 @@
     <button data-panel="descendencia"><span class="ico" aria-hidden="true">🌳</span><b>Buscar descendencia</b><span>Personajes de la A a la Z: su origen completo y sus descendientes</span></button>
     <button data-panel="diccionario"><span class="ico" aria-hidden="true">📖</span><b>Diccionario bíblico</b><span>Hebreo, arameo y griego: significado, cómo se traduce, dónde aparece y la fuente original</span></button>
   </div>
+  <div id="offlineCaja" aria-live="polite"></div>
   <p class="ya completas">Versiones completas a pantalla entera: <a href="mapas.html">mapas bíblicos interactivos</a> · <a href="descendencia.html">descendencia de 3068 personajes</a> · <a href="diccionario.html">diccionario hebreo, arameo y griego</a>.</p>
   <p class="ya regla">En el Nuevo Testamento manda el <b>Códice Sinaítico</b>: lo que no está en él no forma parte del texto y solo se muestra en las notas.</p>
   <p class="ya" id="yaModerno"></p>
@@ -817,5 +823,6 @@ window.Biblia = {
 }
 </script>
 <script src="extras.js?v=2026-12-02-8"></script>
+<script src="offline.js?v=1"></script>
 </body>
 </html>

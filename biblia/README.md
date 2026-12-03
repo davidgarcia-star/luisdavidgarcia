@@ -82,3 +82,12 @@ cd herramientas/portada
 python3 textos_portada.py   # extrae los textos
 python3 render.py ancho && python3 render.py alto && python3 exportar.py
 ```
+
+## Sin internet
+
+La Biblia funciona sin conexión (`sw.js` + `offline.js`):
+
+- En la primera visita se guardan solas las páginas, las imágenes y el texto de los 66 libros (unos 6 MB).
+- En la portada, el botón **«Descargar todo para usar sin internet»** guarda el resto (palabras originales, diccionario, descendencia, Josefo, letras, Leaflet y el relieve de los mapas de las tierras bíblicas).
+- Se puede instalar como aplicación (`manifest.webmanifest`).
+- Después de cambiar los datos: ejecutar `python3 herramientas/lista_offline.py` (actualiza `datos/offline.json`) y subir `VD` como siempre. Si se agrega una página nueva, añadirla a `PAGINAS` en `sw.js` y subir su `VERSION`.
