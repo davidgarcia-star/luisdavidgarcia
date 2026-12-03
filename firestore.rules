@@ -68,6 +68,8 @@ service cloud.firestore {
         && jugador(request.resource.data.h)
         && (!('g' in request.resource.data) || jugador(request.resource.data.g))
         // el segundo jugador solo entra si el lugar está libre; después solo actualiza su propio marcador
+        // nadie puede cambiar el nombre del creador de la partida
+        && request.resource.data.h.nom == resource.data.h.nom
         && (!('g' in resource.data) || request.resource.data.g.nom == resource.data.g.nom);
       allow list, delete: if false;
     }
