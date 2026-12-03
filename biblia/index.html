@@ -757,7 +757,12 @@ function mostrarClave(t,k,arc){
 }
 $("tarjeta").addEventListener("click", e=>{
   const a=e.target.closest("a[data-dic]"); if(!a || !window.BibliaExtras) return;
-  e.preventDefault(); $("tarjeta").classList.remove("ver"); detener(); mostrarPortada(); window.BibliaExtras.abrir("diccionario", a.dataset.dic);
+  e.preventDefault(); $("tarjeta").classList.remove("ver"); detener();
+  // se guarda dónde se estaba leyendo para regresar ahí al volver (botón «Atrás» o «← Biblia»)
+  try{ history.replaceState(null,"","#"+libro.id+"-"+cap); const alto = ($("barra")?.getBoundingClientRect().height||0) + 8;
+    const vis = [...cont.querySelectorAll('[id^="v"]')].find(x=>/^v\d+$/.test(x.id) && x.getBoundingClientRect().bottom > alto);
+    sessionStorage.setItem("biblia-volver", JSON.stringify({l:libro.id, c:cap, y:Math.round(scrollY), v:vis?vis.id:null, t:vis?Math.round(vis.getBoundingClientRect().top):0})); }catch(_){}
+  window.BibliaExtras.abrir("diccionario", a.dataset.dic);
 });
 
 // ---------- Palabra original encima de cada palabra (toda la Biblia) ----------
@@ -937,7 +942,7 @@ function cuadroTestimonio(e){
   return h + `<p class="ts-fg">Fuentes generales: ${esc(TESTIMONIOS.fuentes||"")}</p></aside>`;
 }
 async function pintar(){
-  detener();
+  detener(); $("tarjeta").classList.remove("ver");
   cont.innerHTML = '<p class="cargando">Cargando…</p>';
   let datos;
   try{ datos = await cargarLibro(libro.id); }
@@ -1010,6 +1015,19 @@ async function pintar(){
   try{ history.replaceState(null,"","#"+libro.id+"-"+cap); }catch(e){}
   guardar("ultimo", libro.id+"-"+cap);
   window.scrollTo(0,0);
+  // al volver del diccionario: regresar al mismo lugar donde se estaba leyendo
+  try{ const vv = JSON.parse(sessionStorage.getItem("biblia-volver")||"null");
+    if(vv && vv.l===libro.id && String(vv.c)===String(cap)){
+      sessionStorage.removeItem("biblia-volver");
+      // se vuelve al versículo que se estaba leyendo (y se reajusta mientras termina de acomodarse la página)
+      const ir = ()=>{ const el = vv.v && document.getElementById(vv.v);
+        if(el) window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (vv.t||0));
+        else window.scrollTo(0, vv.y||0); };
+      let tocado = false; const parar = ()=>{ tocado = true; };
+      addEventListener("touchstart", parar, {once:true, passive:true}); addEventListener("wheel", parar, {once:true, passive:true});
+      requestAnimationFrame(ir); [250, 700, 1500].forEach(t=>setTimeout(()=>{ if(!tocado) ir(); }, t));
+    }
+  }catch(e){}
 }
 cont.addEventListener("click", e=>{
   const a=e.target.closest("a[data-ir]"); if(a){ e.preventDefault(); const m=a.dataset.ir.match(/^(.+)-(\d+)$/); irA(m[1],m[2]); return; }

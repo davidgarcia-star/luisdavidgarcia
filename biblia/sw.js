@@ -9,7 +9,7 @@
    - El instrumental hebreo (audio/…mp3) se toma de internet; se guarda entero la primera vez que se descarga
      completo (botón «Descargar todo») y, sin conexión, se entrega desde el teléfono, también por partes.
    Al cambiar algo en esta lista de páginas, subir el número de VERSION. */
-const VERSION = "8";
+const VERSION = "9";
 const APP = "biblia-app-v" + VERSION;
 const DATOS = "biblia-datos";
 const EXT = "biblia-ext";

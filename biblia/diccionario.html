@@ -109,7 +109,7 @@
 </head>
 <body>
 <header>
-  <a class="volver" href="./">← Biblia</a>
+  <a class="volver" id="volverBiblia" href="./">← Biblia</a>
   <h1>Diccionario bíblico</h1>
   <p>Cada palabra de la Biblia en hebreo, arameo y griego: su pronunciación, su significado, cómo se tradujo, dónde aparece, de qué palabra viene y qué palabras salen de ella. Con el texto de las fuentes originales.</p>
 </header>
@@ -391,5 +391,9 @@ addEventListener("hashchange", ()=>{ const k = decodeURIComponent(location.hash.
 </script>
 <script src="sonidos.js?v=1"></script>
 <script src="offline.js?v=1"></script>
+<script>
+/* «← Biblia»: regresa al capítulo y al lugar donde se estaba leyendo */
+(function(){ try{ var v=JSON.parse(sessionStorage.getItem("biblia-volver")||"null"); if(v&&v.l) document.getElementById("volverBiblia").href="./#"+v.l+"-"+v.c; }catch(e){} })();
+</script>
 </body>
 </html>
