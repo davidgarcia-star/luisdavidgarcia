@@ -100,6 +100,10 @@ h2{font-family:Georgia,"Times New Roman",serif;color:var(--gold);margin:8px 0 12
  #sMenu .logo{margin-top:0;font-size:clamp(40px,8vw,72px)}#sMenu .tag{margin-bottom:0}
  #sMenu .menuBtns{flex:0 1 330px;margin-top:0}#sMenu .btn{padding:9px 14px;margin:4px auto;font-size:13px}
  #sMenu .foot{font-size:9.5px;margin-top:6px}
+ #sMenu .logo{font-size:clamp(36px,6.4vw,64px);white-space:nowrap}
+ #sMenu .shr-flot,#sMenu .dsc-flot{top:6px;padding:6px 10px;font-size:15px}
+ #sMenu .shr-flot span,#sMenu .dsc-flot span{display:none}
+ #sMenu .shr-flot{right:auto;left:10px}#sMenu .dsc-flot{right:auto;left:58px}
  .chars{margin-top:auto}
 }
 h1.logo{margin-bottom:0}
@@ -1791,7 +1795,7 @@ document.getElementById('lockLogin').onclick=()=>{if(window.CuentaJugador){Cuent
 boot().catch(e=>{console.error(e);setLoading(false);const n=document.getElementById('noGL');n.querySelector('p').textContent='Error al iniciar: '+e.message;n.classList.add('on')});
 
 </script>
-<script src="../cuenta.js?v=12" data-pantallas="#sLock,#sMenu"></script>
+<script src="../cuenta.js?v=13" data-pantallas="#sLock,#sMenu"></script>
 <script src="../compartir.js?v=3" data-titulo="BIBLIXIA 3" data-url="https://davidgarcia-star.github.io/luisdavidgarcia/biblixia3/" data-en="#sMenu"></script>
 <script src="../descargar.js?v=3" data-titulo="BIBLIXIA 3" data-sw="../sw.js" data-en="#sMenu"></script>
 <script>/* Caché para abrir más rápido desde la segunda visita */if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',function(){setTimeout(function(){navigator.serviceWorker.register('../sw.js').catch(function(){})},1500)})}</script>
