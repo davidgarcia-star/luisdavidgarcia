@@ -1,0 +1,15 @@
+/* ===== RENDIMIENTO (dic. 2026): el juego se ve igual pero corre más fluido en teléfonos =====
+   - Sin desenfoque de fondo (backdrop-filter): era lo más pesado; los paneles quedan un poco más opacos.
+   - Sin desenfoques ni resplandores (filter) en piezas que se mueven todo el tiempo.
+   - Las piezas animadas van en su propia capa (will-change) para que el teléfono no redibuje la pantalla. */
+*, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.panel, .card { background: linear-gradient(160deg, rgba(24, 42, 94, .94), rgba(10, 20, 48, .96)) !important; }
+.feedback { background-color: rgba(10, 20, 48, .9); }
+.particle i, .btn-juego .brillo::before, .aura-chispas i, .aura-anillo, .aura-rayos { filter: none !important; }
+.btn-juego .brillo.halo { filter: none !important; opacity: .55; }
+.particle, .aura-rayos, .aura-anillo, .aura-chispas, .aura-halo, .logo-aura, .btn-juego .brillo::before { will-change: transform; }
+.question { text-shadow: none; }
+@media (max-width: 700px) {
+  /* en el teléfono, menos chispas a la vez */
+  .particle:nth-child(n+5) { display: none; }
+}

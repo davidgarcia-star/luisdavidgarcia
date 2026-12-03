@@ -37,7 +37,7 @@
   *{box-sizing:border-box;min-width:0}
   html{scroll-padding-top:120px}
   body{margin:0;background:var(--fondo);color:var(--tinta);font:18px/1.6 "Newsreader",Georgia,serif;overflow-x:clip;
-    background-attachment:fixed;background-size:520px auto}
+    background-size:520px auto}
   button,select,input{font:inherit;font-size:16px;border:1px solid var(--linea);border-radius:10px;background:var(--papel);color:var(--tinta);padding:8px 12px;min-height:44px}
   button{cursor:pointer}
   :focus-visible{outline:3px solid var(--oro);outline-offset:2px}
@@ -477,6 +477,22 @@
     #selLibro{max-width:9.5em}
   }
   @media(prefers-reduced-motion:reduce){.barra{transition:none}}
+
+  /* ---------- RENDIMIENTO (dic. 2026): logo sin brillo, solo un movimiento suave; portada ligera ---------- */
+  .logo-aura{animation:bob 4s ease-in-out infinite;will-change:transform}
+  .logo-aura .logo-plate,.logo-aura.small .logo-plate{box-shadow:0 0 0 2px #f4b73f99,0 4px 12px rgba(0,0,0,.35)!important}
+  .aura-halo,.aura-rayos,.aura-anillo,.aura-chispas{display:none!important}
+  .portada::before{animation:none}
+  .portada::after{animation:none}
+  .t3d::after{animation:none;background-position:-150% 0,50% 42%,0 0}
+  .titulo-portada .t3d{filter:none}
+  .titulo-portada small{animation:none;background-position:-160% 0,50% 42%,0 0;filter:drop-shadow(0 1px 0 rgba(20,10,0,.75))}
+  .escena::before{animation:none;filter:none;opacity:.8}
+  .escena img{will-change:transform;filter:none}
+  .entrar .b1::before{animation:none;display:none}
+  .entrar .b2{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(16,34,74,.55)}
+  .verso{content-visibility:auto;contain-intrinsic-size:auto 60px}
+  html{-webkit-text-size-adjust:100%}
 </style>
 </head>
 <body>
@@ -484,7 +500,7 @@
 <!-- ================= PORTADA ================= -->
 <section class="portada" id="portada" aria-label="Portada">
   <a class="ir-sitio" href="../" title="Volver al sitio web de Luis David Esteban García">🏠 Volver al sitio web</a>
-  <div class="logo"><a class="logo-sitio logo-aura" href="../" title="Ir al sitio web de MIPROAA"><span class="aura-halo" aria-hidden="true"></span><span class="aura-rayos" aria-hidden="true"></span><span class="aura-anillo" aria-hidden="true"></span><span class="aura-chispas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="logo-plate"><img src="img/logo-miproaa.png" alt="Logo de MIPROAA — ir al sitio web" width="72" height="72"></span></a><span>MIPROAA<br>Ministerio Profético Ardiendo por el Avivamiento</span></div>
+  <div class="logo"><a class="logo-sitio logo-aura" href="../" title="Ir al sitio web de MIPROAA"><span class="logo-plate"><img src="img/logo-miproaa.png" alt="Logo de MIPROAA — ir al sitio web" width="72" height="72"></span></a><span>MIPROAA<br>Ministerio Profético Ardiendo por el Avivamiento</span></div>
 
   <h1 class="titulo-portada" id="nombreBiblia"><small>BIBLIA</small><span class="t3d" data-t="ROLLO Y CÓDICE">ROLLO Y CÓDICE</span></h1>
   <p class="lema-portada">De los rollos del Mar Muerto a los códices Sinaítico y de Leningrado</p>
@@ -550,7 +566,7 @@
       <dt>Versión moderna<small>en progreso</small></dt>
       <dd>Traducción nueva, hecha directamente de los manuscritos con ayuda de inteligencia artificial (Claude, de Anthropic). Se completa capítulo por capítulo y está en revisión.</dd>
     </dl>
-    <p class="obra"><a class="logo-sitio logo-aura" href="../" title="Ir al sitio web de MIPROAA"><span class="aura-halo" aria-hidden="true"></span><span class="aura-rayos" aria-hidden="true"></span><span class="aura-anillo" aria-hidden="true"></span><span class="aura-chispas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="logo-plate"><img src="img/logo-miproaa.png" alt="Logo de MIPROAA — ir al sitio web" width="54" height="54"></span></a>Una obra de <b>MIPROAA</b> — Ministerio Profético Ardiendo por el Avivamiento. Creada por <b>Luis David Esteban García</b>.</p>
+    <p class="obra"><a class="logo-sitio logo-aura" href="../" title="Ir al sitio web de MIPROAA"><span class="logo-plate"><img src="img/logo-miproaa.png" alt="Logo de MIPROAA — ir al sitio web" width="54" height="54"></span></a>Una obra de <b>MIPROAA</b> — Ministerio Profético Ardiendo por el Avivamiento. Creada por <b>Luis David Esteban García</b>.</p>
     <p class="obra-lic">Todas las fuentes y sus licencias: <a href="../creditos.html">Créditos y licencias</a> · <a href="../privacidad.html">Política de privacidad</a></p>
   </section>
 </section>
@@ -835,6 +851,7 @@ function cuadroJosefo(J, ref){
 // ---------- Fondo de manuscrito antiguo según el libro ----------
 const GRUPOS = [[0,4,"#e8d3a9","#3a2c1a"],[5,16,"#ead9b4","#35291b"],[17,21,"#efd8c0","#3b2a22"],[22,26,"#e6c896","#3d2b16"],[27,38,"#dfd4a8","#33301c"],
   [39,42,"#efe2c2","#342b1d"],[43,43,"#e9dcc0","#30291f"],[44,56,"#e4dccb","#2d2a24"],[57,64,"#e7d9bd","#312a20"],[65,65,"#e2c3a4","#3a2219"]];
+const FONDOS = {}; let FONDO_ACTUAL = "";
 function fondo(datos, idx){
   const tema = document.documentElement.dataset.theme;
   const oscuro = tema==="dark" || (tema!=="light" && matchMedia("(prefers-color-scheme: dark)").matches);
@@ -860,7 +877,21 @@ function fondo(datos, idx){
     <g fill="${tinta}" opacity="${oscuro?.10:.13}" font-family="serif">${txt}</g>
     ${at?"":`<g stroke="${tinta}" opacity=".08">${Array.from({length:cols-1},(_,c)=>`<line x1="${(c+1)*ac}" y1="0" x2="${(c+1)*ac}" y2="${H}"/>`).join("")}</g>`}
   </svg>`;
-  document.body.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  const clave = idx+"|"+oscuro;
+  if(FONDOS[clave]){ document.body.style.backgroundImage = FONDOS[clave]; }
+  else{
+    const url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+    document.body.style.backgroundImage = url; FONDOS[clave] = url;
+    // se convierte a PNG una sola vez: así el navegador no recalcula los filtros al desplazarse
+    const im = new Image();
+    im.onload = ()=>{ try{
+      const c = document.createElement("canvas"); c.width=W; c.height=H; c.getContext("2d").drawImage(im,0,0);
+      c.toBlob(b=>{ if(!b) return; const u = `url("${URL.createObjectURL(b)}")`; FONDOS[clave]=u;
+        if(FONDO_ACTUAL===clave) document.body.style.backgroundImage = u; }, "image/png");
+    }catch(e){} };
+    im.src = "data:image/svg+xml,"+encodeURIComponent(svg);
+  }
+  FONDO_ACTUAL = clave;
   cont.classList.toggle("rollo-at", at);
 }
 
@@ -912,9 +943,10 @@ async function pintar(){
   try{ datos = await cargarLibro(libro.id); }
   catch(e){ cont.innerHTML = '<p class="cargando">No se pudo cargar el libro. Revisa tu conexión.</p>'; return; }
   const ch = datos.caps[cap-1], heb = datos.idioma!=="griego"; esHeb = heb;
-  const ilDatos = $("chkClaves").checked ? await cargarIL(libro.id) : null;
-  const jos = await cargarJosefo();
-  if(!heb && ch.versos.some(v=>v.sin)) await cargarTestimonios();
+  const [ilDatos, jos] = await Promise.all([
+    $("chkClaves").checked ? cargarIL(libro.id) : null,
+    cargarJosefo(),
+    (!heb && ch.versos.some(v=>v.sin)) ? cargarTestimonios() : null]);
   FILAS = new Map(((ilDatos && ilDatos.c[cap-1]) || []).filter(f=>f.length>2).map(f=>[f[0], f]));
   fondo(datos, INDICE.findIndex(b=>b.id===libro.id));
   const hayMod = ch.versos.some(v=>v.m);
@@ -1186,5 +1218,6 @@ window.Biblia = {
 <script src="sonidos.js?v=1"></script>
 <script src="extras.js?v=2026-12-03-2"></script>
 <script src="offline.js?v=2"></script>
+<script src="estudio.js?v=1"></script>
 </body>
 </html>

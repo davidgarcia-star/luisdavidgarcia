@@ -39,6 +39,16 @@ Texto hebreo del Códice de Leningrado (año 1008), comparado en las notas con l
 - **Sonidos al tocar** (`sonidos.js`: pergamino, arpa y eco de templo, hechos con Web Audio) y **instrumental hebreo** de fondo (`audio/instrumental-hebreo.mp3`, música original en la escala Ahavá Rabá, generada con `herramientas/instrumental.py`).
 - `herramientas/corregir_nombres.py` arregla nombres propios que se habían cortado (Acab salía «Ach», Belén «Beth») o quedado en inglés, y pasa los nombres a la ortografía de hoy en el diccionario, los mapas y «Buscar descendencia».
 
+## Herramientas de estudio y velocidad (3 de diciembre de 2026) — `estudio.js`
+- **Número del versículo**: al tocarlo sale un menú con ▶ Escuchar, ☆ Guardar, ⧉ Copiar y ↗ Compartir.
+- **Mis versículos**: los versículos guardados quedan en el teléfono (también sin internet).
+- **Buscar en la Biblia**: cualquier palabra o frase en los 66 libros (antigua y moderna, sin importar tildes).
+- **Versículo del día** en la portada.
+- **Más rápida**: el logo ya no tiene brillo (solo un movimiento suave); se quitaron las animaciones pesadas de la portada
+  (haces que giraban, polvo, destellos, desenfoques); el fondo de pergamino se dibuja una sola vez como imagen y ya no
+  es «fijo» (era lo que trababa el desplazamiento); los versículos fuera de pantalla no se dibujan hasta que llegan;
+  los datos de cada capítulo se cargan en paralelo.
+
 ## Herramientas de la portada
 
 - **🗺️ Mapas bíblicos** (`mapas.html`) — 18 mapas de Génesis a Apocalipsis, ordenados por época. Fondo a elegir (relieve antiguo, satélite, tierra y mar, mapa actual), nombres bíblicos, actuales o ambos, comparación lado a lado, pantalla completa, viajes con flechas, distancias en km y botón «▶ Recorrer el viaje». Cada lugar dice qué tan segura es su identificación. Fuente: OpenBible.info Bible Geocoding Data (CC BY 4.0).
