@@ -95,6 +95,9 @@
   .creditos dd{margin:0;font-size:16px;line-height:1.55}
   .creditos .obra{margin:22px 0 0;padding-top:16px;border-top:1px solid #d9c7a4;text-align:center;font-size:16px}
   .creditos .obra img{width:54px;height:54px;border-radius:50%;vertical-align:middle;margin-right:8px;background:#fff;padding:5px;object-fit:contain}
+  .logo-sitio{display:inline-block;border-radius:50%;line-height:0;transition:transform .2s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+  .logo-sitio:hover,.logo-sitio:focus-visible{transform:scale(1.08);box-shadow:0 0 0 3px #f4b73f;outline:none}
+  .logo-sitio:active{transform:scale(.95)}
   @media(max-width:640px){.entrar{grid-template-columns:minmax(0,1fr)}.creditos dl{grid-template-columns:minmax(0,1fr)}.creditos dt{margin-top:6px}
     .logo span{font-size:13px}}
 
@@ -328,7 +331,7 @@
 <!-- ================= PORTADA ================= -->
 <section class="portada" id="portada" aria-label="Portada">
   <a class="ir-sitio" href="../" title="Volver al sitio web de Luis David Esteban García">🏠 Volver al sitio web</a>
-  <div class="logo"><img src="img/logo-miproaa.png" alt="Logo de MIPROAA" width="72" height="72"><span>MIPROAA<br>Ministerio Profético Ardiendo por el Avivamiento</span></div>
+  <div class="logo"><a class="logo-sitio" href="../" title="Ir al sitio web de MIPROAA"><img src="img/logo-miproaa.png" alt="Logo de MIPROAA — ir al sitio web" width="72" height="72"></a><span>MIPROAA<br>Ministerio Profético Ardiendo por el Avivamiento</span></div>
 
   <h1 class="titulo-portada" id="nombreBiblia"><small>BIBLIA</small><span class="t3d" data-t="ROLLO Y CÓDICE">ROLLO Y CÓDICE</span></h1>
   <p class="lema-portada">De los rollos del Mar Muerto a los códices Sinaítico y de Leningrado</p>
@@ -392,7 +395,7 @@
       <dt>Versión moderna<small>en progreso</small></dt>
       <dd>Traducción nueva, hecha directamente de los manuscritos con ayuda de inteligencia artificial (Claude, de Anthropic). Se completa capítulo por capítulo y está en revisión.</dd>
     </dl>
-    <p class="obra"><img src="img/logo-miproaa.png" alt="" width="54" height="54">Una obra de <b>MIPROAA</b> — Ministerio Profético Ardiendo por el Avivamiento. Creada por <b>Luis David Esteban García</b>.</p>
+    <p class="obra"><a class="logo-sitio" href="../" title="Ir al sitio web de MIPROAA"><img src="img/logo-miproaa.png" alt="Logo de MIPROAA — ir al sitio web" width="54" height="54"></a>Una obra de <b>MIPROAA</b> — Ministerio Profético Ardiendo por el Avivamiento. Creada por <b>Luis David Esteban García</b>.</p>
   </section>
 </section>
 
