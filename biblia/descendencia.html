@@ -95,7 +95,7 @@
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s??"").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const VD = "2026-12-03-1";
+const VD = "2026-12-03-2";
 const sinAcento = t => String(t||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 let P = [], LIBROS = {}, letra = "A", actual = null;
 const nombre = i => P[i] ? P[i].n + (P[i].q ? ` (${P[i].q})` : "") : "";

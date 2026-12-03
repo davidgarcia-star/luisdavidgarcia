@@ -9,7 +9,7 @@
    - El instrumental hebreo (audio/…mp3) se toma de internet; se guarda entero la primera vez que se descarga
      completo (botón «Descargar todo») y, sin conexión, se entrega desde el teléfono, también por partes.
    Al cambiar algo en esta lista de páginas, subir el número de VERSION. */
-const VERSION = "6";
+const VERSION = "7";
 const APP = "biblia-app-v" + VERSION;
 const DATOS = "biblia-datos";
 const EXT = "biblia-ext";
@@ -19,7 +19,7 @@ const ESPERA_HTML = 3500;
 
 const PAGINAS = ["./", "index.html", "mapas.html", "diccionario.html", "descendencia.html",
   "manifest.webmanifest", "img/logo-miproaa.png", "img/oro.jpg", "img/icono-192.png", "img/icono-512.png",
-  "img/escena-alta-600.webp", "img/escena-alta.webp", "img/escena-ancha-1000.webp", "img/escena-ancha.webp",
+  "img/rollo-700.webp", "img/rollo.webp", "img/rollo.png",
   "offline.js", "sonidos.js"];
 
 const BASE = new URL("./", self.location).href;

@@ -13,7 +13,8 @@ def preparar(ruta):
     g=rng.normal(0,0.011,im.shape[:2]).astype(np.float32)
     im[...,:3]=np.clip(im[...,:3]+g[...,None],0,1)
     return Image.fromarray((im*255+.5).astype(np.uint8),"RGBA")
-for nombre,src,anchos in (("escena-ancha","escena_ancho.png",(1000,)),("escena-alta","escena_alto.png",(600,))):
+# Desde diciembre de 2026 la portada lleva solo el rollo (python3 render.py rollo). Las escenas con el códice ya no se usan.
+for nombre,src,anchos in (("rollo","/home/claude/portada/escena_rollo.png",(700,)),):
     im=preparar(src); W,H=im.size
     im.save(OUT+nombre+".webp",quality=86,method=6)
     for w in anchos:

@@ -326,6 +326,17 @@ class Codice:
         d = np.sqrt(dx * dx + dy * dy)
         return 1 - 0.6 * np.exp(-d / 0.9)
 
+# ---------------------------------------------------------------- objeto vacío
+class Nada:
+    """Sustituye al códice cuando la escena lleva solo el rollo (modo «rollo»)."""
+    def cruzar(s, O, D, pasos=0):
+        n = O.shape[0]
+        return np.full(n, INF, np.float32), np.zeros(n, np.int8)
+    def sombrea(s, P, tipo, sel):
+        raise RuntimeError("Nada no se dibuja")
+    def ao_mesa(s, P):
+        return np.ones(len(P), np.float32)
+
 # ---------------------------------------------------------------- escena
 class Escena:
     def __init__(s, rollo, codice, luz=(-0.55, -0.45, 0.70), centro=(0, 0), radio_foco=70):
@@ -453,6 +464,13 @@ if __name__ == "__main__":
         cod = Codice(cx=25, cy=15, ang_deg=-15, ppc=30 if modo == "ancho" else 15)
         obj, elev, azim, dist = (4, 0, 0), 37, 5, 260
         pts = [(-50, -22, 0), (-50, 6, 9), (16, -22, 0), (16, 6, 9), (-2, 26, 3), (54, 0, 3), (40, 36, 3), (0, 6, 3)]
+    elif modo.startswith("rollo"):
+        # solo el rollo (portada desde diciembre de 2026): mismo rollo y misma cámara que la escena alta, sin el códice
+        Wf, Hf = (1500, 640) if modo == "rollo" else (600, 256)
+        rollo = Rollo(cx=0, y0=-24, ppc=30 if modo == "rollo" else 12)
+        cod = Nada()
+        obj, elev, azim, dist = (0, -11, 2), 52, 3, 300
+        pts = [(-34, -25, 0), (34, -25, 0), (-34, 3, 9), (34, 3, 9)]
     else:
         Wf, Hf = 1000, 1150
         rollo = Rollo(cx=0, y0=-24, ppc=24)
