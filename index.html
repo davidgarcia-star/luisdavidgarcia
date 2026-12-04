@@ -2669,6 +2669,68 @@
             /* con el menú abierto, la cápsula queda sólida para que no se vea la portada detrás */
             .site-header.open .wrap.nav { background: #040B1D; -webkit-backdrop-filter: none; backdrop-filter: none; }
         }
+        /* Celular: menú como escalera digital de red; cada opción baja un peldaño y entra de arriba hacia abajo */
+        @media (max-width: 1080px) {
+            .menu {
+                --g: 7px; --paso: 9px;
+                gap: var(--g);
+                padding: .9rem .8rem 1rem;
+                background: radial-gradient(420px circle at 85% 0, rgba(29, 107, 255, .22), transparent 60%), #040B1D;
+                border-color: rgba(90, 160, 255, .35);
+            }
+            .menu li { position: relative; margin-left: calc(var(--i) * var(--paso)); }
+            .menu li:nth-child(1) { --i: 0; } .menu li:nth-child(2) { --i: 1; } .menu li:nth-child(3) { --i: 2; }
+            .menu li:nth-child(4) { --i: 3; } .menu li:nth-child(5) { --i: 4; } .menu li:nth-child(6) { --i: 5; }
+            .menu li:nth-child(7) { --i: 6; } .menu li:nth-child(8) { --i: 7; } .menu li:nth-child(9) { --i: 8; }
+            .menu li:nth-child(10) { --i: 9; }
+            /* cable que baja desde el nodo anterior y gira hacia este */
+            .menu li::before {
+                content: "";
+                position: absolute;
+                left: calc(var(--paso) * -1);
+                top: calc(-50% - var(--g));
+                width: var(--paso);
+                height: calc(100% + var(--g));
+                border-left: 1px solid rgba(90, 160, 255, .65);
+                border-bottom: 1px solid rgba(90, 160, 255, .65);
+                pointer-events: none;
+            }
+            .menu li:first-child::before { display: none; }
+            /* nodo luminoso */
+            .menu li::after {
+                content: "";
+                position: absolute;
+                left: -4px;
+                top: calc(50% - 4px);
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #8fd0ff;
+                box-shadow: 0 0 10px #3b8bff, 0 0 2px #fff;
+                pointer-events: none;
+            }
+            .menu li:nth-child(even)::after { background: var(--gold); box-shadow: 0 0 10px rgba(244, 183, 63, .9), 0 0 2px #fff; }
+            .menu a:not(.btn), .menu .menu-visitas a {
+                display: flex;
+                align-items: center;
+                width: 100%;
+                margin: 0;
+                padding: .8rem 1rem .8rem 1.3rem;
+                border: 1px solid rgba(90, 160, 255, .22);
+                border-radius: 12px;
+                background: linear-gradient(90deg, rgba(29, 107, 255, .16), rgba(255, 255, 255, .03));
+                font-size: 1.02rem;
+            }
+            .menu a.is-current:not(:hover):not(:focus-visible) { border-color: rgba(244, 183, 63, .6); background: linear-gradient(90deg, rgba(244, 183, 63, .22), rgba(255, 255, 255, .03)); }
+            .menu .menu-cta .btn { margin: 0; }
+            .menu.open li { animation: peldano .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 70ms); }
+            .menu.open li::before { animation: cable .5s ease both; animation-delay: calc(var(--i) * 70ms); transform-origin: top; }
+            @keyframes peldano { from { opacity: 0; transform: translate(-18px, -16px); } to { opacity: 1; transform: none; } }
+            @keyframes cable { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+        }
+        @media (max-width: 1080px) and (prefers-reduced-motion: reduce) { .menu.open li, .menu.open li::before { animation: none; } }
+        html.a11y-still .menu.open li, html.a11y-still .menu.open li::before { animation: none !important; }
+
         /* La barra de inicio (logo MIPROAA y menú) queda siempre fija arriba. En la vista principal (Inicio) se ve
            de su tamaño normal; al bajar, subir o ir a otra sección se ve un poco más pequeña (sin transparencia,
            con fondo sólido para que se lea bien) y así no tapa el contenido */
