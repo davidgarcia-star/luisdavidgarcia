@@ -1191,7 +1191,7 @@
 
         /* Foto 3D: se inclina con el mouse, borde de luz azul veloz y destello que la recorre */
         @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-        .hero-photo::before { display: none; }
+        .foto-predicas { width: min(100%, 520px); aspect-ratio: 1; margin: 2.2rem auto 2.8rem; }
         .foto3d {
             --rx: 0deg; --ry: 0deg;
             position: relative;
@@ -1237,10 +1237,11 @@
             background: #050a1c;
             box-shadow: inset 0 0 0 1px rgba(143, 208, 255, .25);
         }
-        .hero-photo .foto-marco img {
-            -webkit-mask-image: none;
-            mask-image: none;
-            object-position: 50% 50%;
+        .foto-marco img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
         .luz-azul {
             position: absolute;
@@ -3138,16 +3139,11 @@
             </div>
 
             <div class="hero-photo">
-                <div class="foto3d" id="foto3d">
-                    <div class="foto-marco">
-                        <picture><source type="image/webp" srcset="./img/hero-en-vivo-700.webp 700w, ./img/hero-en-vivo.webp 1024w" sizes="(max-width: 728px) 92vw, 560px"><img id="heroImg" src="./img/hero-en-vivo.jpg"
-                             alt="Evangelista Luis David García con el micrófono en un escenario de luces azules y doradas"
-                             width="1024" height="1024" fetchpriority="high" decoding="async"></picture>
-                        <span class="luz-azul" aria-hidden="true"></span>
-                        <span class="luz-azul luz-azul-2" aria-hidden="true"></span>
-                        <span class="brillo-mouse" aria-hidden="true"></span>
-                    </div>
-                </div>
+                <picture><source type="image/webp" srcset="./img/predicando-escenario-700.webp 700w, ./img/predicando-escenario.webp 1300w" sizes="(max-width: 728px) 92vw, 600px"><img id="heroImg" src="./img/predicando-escenario.jpg"
+                     alt="Evangelista Luis David García predicando con el micrófono en la mano"
+                     width="1300" height="1300" fetchpriority="high" decoding="async"></picture>
+                <span class="ring-dots" aria-hidden="true"></span>
+                <span class="ring" aria-hidden="true"><span class="ring-arc"></span></span>
             </div>
         </div>
 
@@ -3422,6 +3418,19 @@
     <section class="section dark" id="predicas">
         <div class="wrap">
             <h2 class="section-title reveal"><span class="wipe-text">Prédicas recientes</span></h2>
+
+            <div class="foto-predicas reveal">
+                <div class="foto3d" id="foto3d">
+                    <div class="foto-marco">
+                        <picture><source type="image/webp" srcset="./img/hero-en-vivo-700.webp 700w, ./img/hero-en-vivo.webp 1024w" sizes="(max-width: 728px) 92vw, 520px"><img src="./img/hero-en-vivo.jpg"
+                             alt="Evangelista Luis David García con el micrófono en un escenario de luces azules y doradas"
+                             width="1024" height="1024" loading="lazy" decoding="async"></picture>
+                        <span class="luz-azul" aria-hidden="true"></span>
+                        <span class="luz-azul luz-azul-2" aria-hidden="true"></span>
+                        <span class="brillo-mouse" aria-hidden="true"></span>
+                    </div>
+                </div>
+            </div>
 
             <div class="banner-wrap reveal">
                 <picture><source type="image/webp" srcset="./img/banner-miproaa-tv-800.webp 800w, ./img/banner-miproaa-tv.webp 1600w" sizes="(max-width: 1280px) 94vw, 1240px"><img class="channel-banner" src="./img/banner-miproaa-tv.jpg" alt="MIPROAA TV: canal del ministerio en WhatsApp, Instagram, Facebook, YouTube y TikTok" width="1600" height="640" loading="lazy" decoding="async"></picture>
