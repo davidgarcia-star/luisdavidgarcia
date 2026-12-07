@@ -1,9 +1,8 @@
 /* Biblia Rollo y Códice — herramientas de estudio (dic. 2026)
-   - Al tocar el número de un versículo: Escuchar, Guardar ★, Copiar y Compartir.
-   - «Mis versículos» guardados en el teléfono (funciona sin internet).
+   - Al tocar el número de un versículo: Escuchar, Copiar y Compartir.
    - Buscar palabras en toda la Biblia (versión antigua y moderna).
    - Versículo del día en la portada.
-   Todo se guarda solo en este dispositivo (localStorage). */
+   */
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
@@ -25,14 +24,12 @@ css.textContent = `
 .menu-v{position:fixed;z-index:60;background:var(--papel);color:var(--tinta);border:1px solid var(--linea);border-radius:12px;box-shadow:0 10px 30px #0005;padding:6px;display:flex;gap:4px;flex-wrap:wrap;max-width:calc(100vw - 16px)}
 .menu-v button{min-height:40px;padding:6px 10px;font-size:15px;border-radius:9px;background:none;border:1px solid transparent}
 .menu-v button:hover,.menu-v button:focus-visible{border-color:var(--linea);background:var(--resalte)}
-.verso.guardado>.num{color:#fff;background:var(--dorado);border-radius:6px}
 .aviso-flot{position:fixed;left:50%;bottom:84px;translate:-50% 0;z-index:70;background:#10224A;color:#f7ecd4;padding:10px 16px;border-radius:999px;font-size:15px;box-shadow:0 6px 20px #0006;pointer-events:none}
 .est-lista{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .est-lista li{border:1px solid var(--linea);border-left:4px solid var(--dorado);border-radius:10px;padding:10px 12px;background:var(--papel)}
 .est-lista a{color:var(--acento);font-weight:700;text-decoration:none}
 .est-lista p{margin:4px 0 0;line-height:1.5}
 .est-lista mark{background:var(--resalte);color:inherit;border-radius:3px}
-.est-lista .quitar{float:right;min-height:0;padding:2px 8px;font-size:13px}
 .est-form{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .est-form input{flex:1 1 220px}
 .est-nota{color:var(--suave);font-size:15px}
@@ -44,19 +41,6 @@ css.textContent = `
 document.head.appendChild(css);
 
 const avisar = t => { const a = document.createElement("div"); a.className = "aviso-flot"; a.setAttribute("role", "status"); a.textContent = t; document.body.appendChild(a); setTimeout(() => a.remove(), 1800); };
-
-/* ---------- favoritos ---------- */
-let FAV = leer("favoritos", []);
-const claveV = (id, c, v) => id + "." + c + "." + v;
-const esFav = k => FAV.some(f => f.k === k);
-function marcarGuardados() {
-  const a = actual(); if (!a) return;
-  document.querySelectorAll("#contenido .verso").forEach(el => {
-    const n = el.querySelector(".num"); if (!n) return;
-    el.classList.toggle("guardado", esFav(claveV(a.id, a.cap, n.textContent)));
-  });
-}
-new MutationObserver(marcarGuardados).observe($("contenido"), { childList: true });
 
 /* ---------- menú del número de versículo ---------- */
 let menu = null, pasar = false;
@@ -77,15 +61,13 @@ async function datosVerso(n) {
   const d = await libroDatos(a.id);
   const v = d.caps[a.cap - 1].versos.find(x => String(x.v) === String(n)); if (!v) return null;
   const ref = `${d.nombre} ${a.cap}:${n}`;
-  return { a, v, ref, texto: textoVerso(v, moderno()), k: claveV(a.id, a.cap, n) };
+  return { a, v, ref, texto: textoVerso(v, moderno()) };
 }
 function abrirMenu(b) {
   cerrarMenu();
   const n = b.textContent, a = actual(); if (!a) return;
-  const k = claveV(a.id, a.cap, n);
   menu = document.createElement("div"); menu.className = "menu-v"; menu.setAttribute("role", "menu");
   menu.innerHTML = `<button data-a="oir" role="menuitem">▶ Escuchar</button>
-    <button data-a="fav" role="menuitem">${esFav(k) ? "★ Quitar" : "☆ Guardar"}</button>
     <button data-a="copiar" role="menuitem">⧉ Copiar</button>
     <button data-a="compartir" role="menuitem">↗ Compartir</button>`;
   document.body.appendChild(menu); yMenu = scrollY;
@@ -99,11 +81,7 @@ function abrirMenu(b) {
     if (acc === "oir") { pasar = true; b.click(); return; }
     const d = await datosVerso(n).catch(() => null); if (!d) return;
     const cita = `«${d.texto}» — ${d.ref} (Biblia Rollo y Códice)`;
-    if (acc === "fav") {
-      if (esFav(d.k)) { FAV = FAV.filter(f => f.k !== d.k); avisar("Se quitó de Mis versículos"); }
-      else { FAV.unshift({ k: d.k, id: d.a.id, c: d.a.cap, v: n, ref: d.ref, t: d.texto, f: Date.now() }); avisar("★ Guardado en Mis versículos"); }
-      guardar("favoritos", FAV); marcarGuardados();
-    } else if (acc === "copiar") {
+    if (acc === "copiar") {
       try { await navigator.clipboard.writeText(cita); avisar("Versículo copiado"); }
       catch (_) { avisar("No se pudo copiar"); }
     } else if (acc === "compartir") {
@@ -114,7 +92,7 @@ function abrirMenu(b) {
   };
 }
 
-/* ---------- paneles: Mis versículos y Buscar en la Biblia ---------- */
+/* ---------- panel: Buscar en la Biblia ---------- */
 function panel(titulo, html) {
   // usa el panel de extras.js si existe; si no, una ventana propia
   const p = $("panel"), c = $("panelCuerpo"), t = $("panelTitulo");
@@ -127,16 +105,6 @@ function cerrarPanel() { const p = $("panel"); if (!p.hidden) { p.hidden = true;
 function ir(id, c, v) {
   cerrarPanel();
   setTimeout(() => B().ir(nombreLibro(id) + " " + c + (v ? ":" + v : "")), 30);
-}
-function abrirFavoritos() {
-  const c = panel("★ Mis versículos", FAV.length
-    ? `<p class="est-nota">Guardados en este teléfono: ${FAV.length}. Toca el número de cualquier versículo para guardar más.</p><ul class="est-lista">` +
-      FAV.map((f, i) => `<li><button class="quitar" data-q="${i}">Quitar</button><a href="#${esc(f.id)}-${f.c}" data-id="${esc(f.id)}" data-c="${f.c}" data-v="${esc(f.v)}">${esc(f.ref)}</a><p>${esc(f.t)}</p></li>`).join("") + `</ul>`
-    : `<p class="est-nota">Todavía no has guardado versículos. Mientras lees, toca el número de un versículo y elige «☆ Guardar».</p>`);
-  c.onclick = e => {
-    const q = e.target.closest("[data-q]"); if (q) { FAV.splice(+q.dataset.q, 1); guardar("favoritos", FAV); abrirFavoritos(); return; }
-    const a = e.target.closest("a[data-id]"); if (a) { e.preventDefault(); ir(a.dataset.id, a.dataset.c, a.dataset.v); }
-  };
 }
 let buscando = 0;
 function abrirBuscar(q0) {
@@ -179,16 +147,13 @@ async function buscar(q, donde) {
 const herr = document.querySelector(".herr");
 if (herr) {
   herr.insertAdjacentHTML("beforeend",
-    `<button type="button" id="estBuscar"><span class="ico" aria-hidden="true">🔎</span><b>Buscar en la Biblia</b><span>Cualquier palabra o frase en los 66 libros</span></button>
-     <button type="button" id="estFav"><span class="ico" aria-hidden="true">★</span><b>Mis versículos</b><span>Los versículos que guardaste, para leerlos de nuevo</span></button>`);
+    `<button type="button" id="estBuscar"><span class="ico" aria-hidden="true">🔎</span><b>Buscar en la Biblia</b><span>Cualquier palabra o frase en los 66 libros</span></button>`);
   $("estBuscar").onclick = e => { e.stopPropagation(); abrirBuscar(); };
-  $("estFav").onclick = e => { e.stopPropagation(); abrirFavoritos(); };
 }
 const masOpc = $("masOpc");
 if (masOpc) {
-  masOpc.insertAdjacentHTML("beforeend", `<button type="button" id="estBuscar2">🔎 Buscar palabras</button><button type="button" id="estFav2">★ Mis versículos</button>`);
+  masOpc.insertAdjacentHTML("beforeend", `<button type="button" id="estBuscar2">🔎 Buscar palabras</button>`);
   $("estBuscar2").onclick = () => abrirBuscar();
-  $("estFav2").onclick = () => abrirFavoritos();
 }
 
 /* ---------- versículo del día ---------- */

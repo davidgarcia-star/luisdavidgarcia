@@ -40,8 +40,7 @@ Texto hebreo del Códice de Leningrado (año 1008), comparado en las notas con l
 - `herramientas/corregir_nombres.py` arregla nombres propios que se habían cortado (Acab salía «Ach», Belén «Beth») o quedado en inglés, y pasa los nombres a la ortografía de hoy en el diccionario, los mapas y «Buscar descendencia».
 
 ## Herramientas de estudio y velocidad (3 de diciembre de 2026) — `estudio.js`
-- **Número del versículo**: al tocarlo sale un menú con ▶ Escuchar, ☆ Guardar, ⧉ Copiar y ↗ Compartir.
-- **Mis versículos**: los versículos guardados quedan en el teléfono (también sin internet).
+- **Número del versículo**: al tocarlo sale un menú con ▶ Escuchar, ⧉ Copiar y ↗ Compartir.
 - **Buscar en la Biblia**: cualquier palabra o frase en los 66 libros (antigua y moderna, sin importar tildes).
 - **Versículo del día** en la portada.
 - **Más rápida**: el logo ya no tiene brillo (solo un movimiento suave); se quitaron las animaciones pesadas de la portada
